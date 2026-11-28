@@ -25,15 +25,17 @@ const HIDDEN_BLOCKS = [
  * Drops comments, scripts and styles, repeating until nothing changes so a
  * block rebuilt by nesting (`<scr<script>…</script>ipt>`) is dropped too.
  */
-export const withoutHiddenBlocks = (src, replacement) => {
+export const withoutHiddenBlocks = (src, replacement) =>
+  untilStable(src, (html) =>
+    HIDDEN_BLOCKS.reduce((out, block) => out.replace(block, replacement), html)
+  );
+
+const untilStable = (src, step) => {
   let previous;
   let current = src;
   do {
     previous = current;
-    current = HIDDEN_BLOCKS.reduce(
-      (html, block) => html.replace(block, replacement),
-      previous
-    );
+    current = step(previous);
   } while (current !== previous);
   return current;
 };
@@ -86,7 +88,7 @@ export const htmlUnits = (src) => {
   return shown
     .split(PRE)
     .flatMap((part) =>
-      /^<pre\b/i.test(part) ? [part.replace(TAG, "")] : texts(part)
+      /^<pre\b/i.test(part) ? [untilStable(part, (pre) => pre.replace(TAG, ""))] : texts(part)
     )
     .map((text) => normalize(decodeEntities(text)))
     .filter((text) => SHOWS_SOMETHING.test(text));
