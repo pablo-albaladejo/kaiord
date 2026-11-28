@@ -4,6 +4,23 @@ import { describe, it } from "node:test";
 import { markdownUnits, sectionLines, surfaceUnits } from "./claims-units.mjs";
 
 describe("claims-units", () => {
+  it("should drop hidden blocks in markdown even when nesting rebuilds one", () => {
+    // Arrange
+    const md = [
+      "Shown",
+      "",
+      "<scr<script>x</script>ipt>hidden</script>",
+      "",
+      "<!-- a --!>Also shown",
+    ].join("\n");
+
+    // Act
+    const { units } = surfaceUnits({ file: "a.md" }, md);
+
+    // Assert
+    assert.deepEqual(units, ["Shown", "Also shown"]);
+  });
+
   it("should cut markdown into headings, list items, table rows and paragraphs", () => {
     // Arrange
     const lines = [
