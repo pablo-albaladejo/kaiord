@@ -83,9 +83,13 @@ const texts = (html) =>
     .split(TAG)
     .flatMap((part) => (part.startsWith("<") ? tagTexts(part) : [part]));
 
-// A literal `<` in a code example is written `&lt;` and decoded afterwards,
-// so any raw `<` left after the tags are stripped is markup, never text.
-const preText = (pre) => pre.replace(TAG, "").replace(/</g, "");
+// The text of a code example is what sits between its tags; a literal `<`
+// in it is written `&lt;` and decoded afterwards.
+const preText = (pre) =>
+  pre
+    .split(TAG)
+    .filter((part) => !part.startsWith("<"))
+    .join("");
 
 export const htmlUnits = (src) => {
   const shown = withoutHiddenBlocks(src, " ");
