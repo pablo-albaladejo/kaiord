@@ -1,5 +1,6 @@
 ---
-status: accepted
+status: superseded by ADR-0005
+supersededBy: "0005"
 ---
 
 # KRD is the internal canonical model, not FIT

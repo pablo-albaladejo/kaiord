@@ -1,6 +1,6 @@
 # Kaiord
 
-Kaiord gathers an athlete's training and health data from the platforms where it is scattered and lets them plan, convert and move it between those platforms. It keeps no accounts and stores no user data on its own infrastructure.
+All of an athlete's training and health data is theirs: what they planned, what they did, their notes and their health. Kaiord lets them bring it from anywhere and take it anywhere. It keeps no accounts and stores no user data on its own infrastructure.
 
 ## Language
 
@@ -15,7 +15,7 @@ The browser application an athlete uses to see, plan and move their data, togeth
 _Avoid_: Cockpit, editor, SPA, platform
 
 **Athlete**:
-The person whose training and health data Kaiord handles; any athlete whose data is scattered across several platforms.
+The person whose training and health data Kaiord handles: an athlete who plans and manages their own training, with or without a coach.
 _Avoid_: User, customer, client, profile
 
 **Day**:
@@ -71,6 +71,12 @@ _Avoid_: Structured, planned
 The Workout has been sent and the Platform holds it for that Day. If it was edited afterwards, the athlete sees one notice: it changed since it was sent.
 _Avoid_: Pushed, synced, scheduled, stale, modified
 
+Before an Export to a format that cannot carry everything, the athlete reads one more notice:
+
+**Loss notice**:
+What the Kaiord App tells the athlete before an Export to a format that cannot carry all of their data: exactly what will be lost. An Export to KRD never shows one, because KRD loses nothing.
+_Avoid_: Warning, compatibility warning, data-loss alert
+
 A Connection either works, in which case no notice is shown, or shows one of four fixes, each with a single wording shared by the Kaiord App and the extensions: **Install**, **Update**, **Sign in to** the Platform, **Try again**. A cause that was not verified is never stated: when it is not known, the notice says the Platform is not answering and the fix is Try again.
 
 One verb per goal:
@@ -81,12 +87,26 @@ One verb per goal:
 **Save as template**: keep a Workout as a Template. _Avoid_: Save to library
 **Match**: pair a Coaching Activity with a Workout or an Activity. _Avoid_: Link
 **Connect**: authorise a Connection to a Platform. _Avoid_: Link, pair
+**Import**: bring data into the Kaiord App, where it is kept on the athlete's device and appears on its Days. _Avoid_: Upload, load, sync
+**Export**: take data out of Kaiord as a file. _Avoid_: Download, send, back up
 
 ### Data
 
 **KRD**:
-The canonical representation every piece of training and health data is converted into and exported from inside the Kaiord SDK. It is an internal model, not a standard offered to third parties.
-_Avoid_: Kaiord format, open standard, interchange format
+The canonical representation every piece of training and health data is converted into and out of: what the athlete planned, what they did, their notes and their health. It is a public, versioned standard with its own specification, schema and format version, separate from the versions of the Kaiord SDK; a KRD file stays readable forever, even if Kaiord disappears. Kaiord is its reference implementation.
+_Avoid_: Kaiord format, open standard, interchange format, internal model
+
+**Full export**:
+Everything Kaiord holds for an athlete, taken out at once as KRD: what they planned, what they did, their notes and their health. It loses nothing.
+_Avoid_: Backup, takeout, dump, archive, data export
+
+**Platform export**:
+The athlete's own data as a Platform hands it over when asked, such as Garmin's "Export your data": a ZIP or a folder of FIT, TCX or ZWO files. Kaiord reads it whole; the extensions are a shortcut to the same data.
+_Avoid_: Takeout, dump, bulk import, archive
+
+**Convert only**:
+Turning data from one format into another without importing it: the input goes in, the output comes out, and nothing stays in the browser. The athlete chooses between Convert only and Import.
+_Avoid_: Pass-through, quick convert, stateless mode, temporary import
 
 **Round-trip**:
 Converting data from a format into KRD and back with every value preserved within the declared tolerances.
