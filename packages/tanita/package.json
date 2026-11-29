@@ -1,6 +1,6 @@
 {
   "name": "@kaiord/tanita",
-  "version": "10.5.2",
+  "version": "10.6.0",
   "description": "MyTANITA export-csv health adapter for the Kaiord SDK",
   "type": "module",
   "main": "./dist/index.js",
