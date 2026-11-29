@@ -28,6 +28,20 @@ describe("claims-html", () => {
     ]);
   });
 
+  it("should drop a script whose end tag carries attributes and a comment closed by --!>", () => {
+    // Arrange
+    const html = [
+      '<script>var a = "x";</script foo="bar"><p>Shown</p>',
+      "<!-- a --!><p>Also shown</p>",
+    ].join("");
+
+    // Act
+    const units = htmlUnits(html);
+
+    // Assert
+    assert.deepEqual(units, ["Shown", "Also shown"]);
+  });
+
   it("should keep a code example as one unit", () => {
     // Arrange
     const html = "<pre><code>const a = 1;\nconst b = 2;</code></pre>";
