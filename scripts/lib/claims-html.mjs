@@ -13,11 +13,32 @@ import { decodeEntities, normalize } from "./claims-text.mjs";
 const TAG = /(<(?:[^>"']|"[^"]*"|'[^']*')*>)/g;
 const ATTRIBUTE = /([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
 
+// An end tag may carry attributes and a comment may close with `--!>`, as
+// browsers accept both.
 const HIDDEN_BLOCKS = [
-  /<!--[\s\S]*?-->/g,
-  /<script\b[\s\S]*?<\/script\s*>/gi,
-  /<style\b[\s\S]*?<\/style\s*>/gi,
+  /<!--[\s\S]*?--!?>/g,
+  /<script\b[\s\S]*?<\/script\b[^>]*>/gi,
+  /<style\b[\s\S]*?<\/style\b[^>]*>/gi,
 ];
+
+/**
+ * Drops comments, scripts and styles, repeating until nothing changes so a
+ * block rebuilt by nesting (`<scr<script>…</script>ipt>`) is dropped too.
+ */
+export const withoutHiddenBlocks = (src, replacement) =>
+  untilStable(src, (html) =>
+    HIDDEN_BLOCKS.reduce((out, block) => out.replace(block, replacement), html)
+  );
+
+const untilStable = (src, step) => {
+  let previous;
+  let current = src;
+  do {
+    previous = current;
+    current = step(previous);
+  } while (current !== previous);
+  return current;
+};
 
 const TEXT_ALTERNATIVES = [
   "aria-label",
@@ -62,15 +83,20 @@ const texts = (html) =>
     .split(TAG)
     .flatMap((part) => (part.startsWith("<") ? tagTexts(part) : [part]));
 
+// The text of a code example is what sits between its tags; a literal `<`
+// in it is written `&lt;` and decoded afterwards.
+const preText = (pre) =>
+  pre
+    .split(TAG)
+    .filter((part) => !part.startsWith("<"))
+    .join("");
+
 export const htmlUnits = (src) => {
-  const shown = HIDDEN_BLOCKS.reduce(
-    (html, block) => html.replace(block, " "),
-    src
-  );
+  const shown = withoutHiddenBlocks(src, " ");
   return shown
     .split(PRE)
     .flatMap((part) =>
-      /^<pre\b/i.test(part) ? [part.replace(TAG, "")] : texts(part)
+      /^<pre\b/i.test(part) ? [preText(part)] : texts(part)
     )
     .map((text) => normalize(decodeEntities(text)))
     .filter((text) => SHOWS_SOMETHING.test(text));

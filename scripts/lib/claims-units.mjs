@@ -8,7 +8,7 @@
 // blocks are dropped. HTML: claims-html.mjs, plus claims-jsonld.mjs for the
 // JSON-LD. JSON (named keys, or a keyless translation file): claims-json.mjs.
 
-import { htmlUnits } from "./claims-html.mjs";
+import { htmlUnits, withoutHiddenBlocks } from "./claims-html.mjs";
 import { jsonUnits } from "./claims-json.mjs";
 import { jsonLdUnits } from "./claims-jsonld.mjs";
 import { normalize } from "./claims-text.mjs";
@@ -17,9 +17,8 @@ const LIST_ITEM = /^\s*(?:[-*+•]|\d+[.)])\s+/;
 const HEADING = /^#{1,6}\s+/;
 const TABLE_SEPARATOR = /^\|[\s:|-]+\|$/;
 
-const HIDDEN = /<!--[\s\S]*?-->|<(script|style)\b[\s\S]*?<\/\1\s*>/gi;
 const HAS_TAG = /<\/?[a-z][^>]*>/i;
-const withoutHidden = (src) => src.replace(HIDDEN, "");
+const withoutHidden = (src) => withoutHiddenBlocks(src, "");
 
 const withoutFrontMatter = (src) =>
   src.startsWith("---\n") ? src.replace(/^---\n[\s\S]*?\n---\n/, "") : src;
