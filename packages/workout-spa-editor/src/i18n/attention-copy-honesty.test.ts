@@ -14,11 +14,11 @@
  * weakened into uselessness fails here instead of passing quietly; the pins
  * turn any change to the shipped words into a reviewed change.
  */
+import type { NamespaceDictionary } from "@kaiord/i18n";
 import {
   connectionNotice,
   type ConnectionState,
-  type NamespaceDictionary,
-} from "@kaiord/i18n";
+} from "@kaiord/i18n/connection-notices";
 import { describe, expect, it } from "vitest";
 
 const MODULES = import.meta.glob<NamespaceDictionary>("./locales/*/*.json", {
@@ -68,7 +68,7 @@ const PINNED: Readonly<Record<string, Readonly<Record<string, string>>>> = {
     "connections:banner.many": "{{count}} fuentes necesitan atención",
     "common:sourceHealth.several": "Cada una muestra su arreglo en Conexiones.",
     "notice:not-answering":
-      "Garmin no responde, así que ahora mismo no puedes usarlo en Kaiord. · Reintentar",
+      "Garmin no responde, así que ahora mismo no puedes usar Garmin en Kaiord. · Reintentar",
   },
 };
 

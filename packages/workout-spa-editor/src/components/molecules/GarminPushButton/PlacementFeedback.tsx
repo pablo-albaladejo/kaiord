@@ -7,6 +7,7 @@ import type { GarminRemovalEntry } from "../../../types/garmin-removal-entry";
 import { AttentionMark } from "../../atoms/AttentionMark";
 import { Button } from "../../atoms/Button";
 import { GarminConnectionNotice } from "../ConnectionNotice/GarminConnectionNotice";
+import { ReloadAppButton } from "../ReloadAppButton";
 import { formatDateLabel } from "../TemplatePickerDialog/format-date-label";
 import {
   placementConnection,
@@ -68,6 +69,9 @@ export const PlacementFeedback: React.FC<PlacementFeedbackProps> = (props) => {
         <Link className="underline" href={CONNECTIONS_HREF}>
           {t("placement.openConnections")}
         </Link>
+      )}
+      {result.kind === "failed" && result.reason === "app-part-not-loaded" && (
+        <ReloadAppButton />
       )}
       {removable.map((e) => (
         <Button
