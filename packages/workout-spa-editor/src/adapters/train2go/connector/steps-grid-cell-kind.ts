@@ -33,9 +33,15 @@ const iconKind = (inner: string): CellKind | null | undefined => {
   return ICONS.find(([start]) => path.startsWith(start))?.[1];
 };
 
+// The cell's text is what sits between its icons and tags.
+const MARKUP = /(<svg[\s\S]*?<\/svg>|<[^>]+>)/;
+
 const textOf = (inner: string): string =>
   decodeEntities(
-    inner.replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<[^>]+>/g, "")
+    inner
+      .split(MARKUP)
+      .filter((part) => !part.startsWith("<"))
+      .join("")
   )
     .replace(/\s+/g, " ")
     .trim();
