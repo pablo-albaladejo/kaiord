@@ -40,12 +40,12 @@ export const TERMS = [
   {
     term: "open standard",
     pattern: /\bopen standards?\b|\best[áa]ndar(?:es)? abiertos?\b/i,
-    why: `${RETIRED}: KRD is an internal model, not a standard`,
+    why: `${RETIRED}: KRD is a public standard (ADR 0005); say "public standard"`,
   },
   {
     term: "interchange format",
     pattern: /\binterchange formats?\b|\bformatos? de intercambio\b/i,
-    why: `${RETIRED}: KRD is an internal model`,
+    why: `${RETIRED}: KRD is a public standard (ADR 0005); say "public standard"`,
   },
   {
     term: "platform (for Kaiord itself)",
