@@ -79,6 +79,10 @@ flags:
     paths:
       - packages/zwo/src/
     carryforward: true
+  gpx:
+    paths:
+      - packages/gpx/src/
+    carryforward: true
   garmin:
     paths:
       - packages/garmin/src/

@@ -1,0 +1,65 @@
+{
+  "name": "@kaiord/gpx",
+  "version": "10.5.2",
+  "description": "GPX format adapter for the Kaiord SDK",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "test": "vitest --run",
+    "test:coverage": "vitest --run --coverage",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit && eslint . && prettier --check src",
+    "lint:fix": "eslint . --fix && prettier --write src",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@kaiord/core": "workspace:^",
+    "fast-xml-parser": "^5.11.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "@vitest/coverage-v8": "^5.0.5",
+    "tsdown": "^0.23.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.5"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pablo-albaladejo/kaiord.git",
+    "directory": "packages/gpx"
+  },
+  "homepage": "https://www.npmjs.com/package/@kaiord/gpx",
+  "bugs": {
+    "url": "https://github.com/pablo-albaladejo/kaiord/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "kaiord",
+    "gpx",
+    "route",
+    "course",
+    "converter",
+    "cycling",
+    "gpx-parser",
+    "gps-exchange-format"
+  ],
+  "author": "Kaiord Contributors",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

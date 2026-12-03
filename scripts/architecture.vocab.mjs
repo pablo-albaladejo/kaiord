@@ -47,6 +47,7 @@ export const PACKAGE_DEPS = {
   fit: ["@kaiord/core"],
   tcx: ["@kaiord/core"],
   zwo: ["@kaiord/core"],
+  gpx: ["@kaiord/core"],
   garmin: ["@kaiord/core"],
   whoop: ["@kaiord/core"],
   tanita: ["@kaiord/core"],

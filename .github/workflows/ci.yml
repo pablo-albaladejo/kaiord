@@ -66,6 +66,8 @@ jobs:
               - 'packages/tcx/**'
             zwo:
               - 'packages/zwo/**'
+            gpx:
+              - 'packages/gpx/**'
             garmin_connect:
               - 'packages/garmin-connect/**'
             cli:
@@ -216,6 +218,7 @@ jobs:
              [[ "${{ steps.changed-files.outputs.fit_any_changed }}" == "false" ]] && \
              [[ "${{ steps.changed-files.outputs.tcx_any_changed }}" == "false" ]] && \
              [[ "${{ steps.changed-files.outputs.zwo_any_changed }}" == "false" ]] && \
+             [[ "${{ steps.changed-files.outputs.gpx_any_changed }}" == "false" ]] && \
              [[ "${{ steps.changed-files.outputs.garmin_any_changed }}" == "false" ]] && \
              [[ "${{ steps.changed-files.outputs.garmin_connect_any_changed }}" == "false" ]] && \
              [[ "${{ steps.changed-files.outputs.cli_any_changed }}" == "false" ]] && \
@@ -573,6 +576,7 @@ jobs:
             "fit",
             "tcx",
             "zwo",
+            "gpx",
             "garmin",
             "garmin-connect",
             "mcp",
@@ -647,7 +651,7 @@ jobs:
           # (pnpm lint) fails if one is lowered or removed.
           case "${{ matrix.package }}" in
             garmin-bridge|train2go-bridge|whoop-bridge|trainingpeaks-bridge|tanita-bridge) THRESHOLD=60 ;;
-            core|fit|tcx|zwo|garmin|garmin-connect|mcp|ai|tanita) THRESHOLD=80 ;;
+            core|fit|tcx|zwo|gpx|garmin|garmin-connect|mcp|ai|tanita) THRESHOLD=80 ;;
             whoop) THRESHOLD=94 ;;
             trainingpeaks) THRESHOLD=83 ;;
             *) THRESHOLD=80 ;;
@@ -717,7 +721,7 @@ jobs:
         # source — they have no `build` script and produce no dist/, so
         # they are intentionally excluded.
         run: |
-          for pkg in core fit tcx zwo garmin garmin-connect cli mcp ai i18n whoop tanita trainingpeaks landing workout-spa-editor; do
+          for pkg in core fit tcx zwo gpx garmin garmin-connect cli mcp ai i18n whoop tanita trainingpeaks landing workout-spa-editor; do
             if [ ! -d "packages/$pkg/dist" ]; then
               echo "::error::@kaiord/$pkg build output not found"
               exit 1

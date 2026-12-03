@@ -9,6 +9,7 @@ test-fixtures/
 ├── fit/          # FIT binary files for testing
 ├── tcx/          # TCX XML files for testing
 ├── zwo/          # ZWO (Zwift) XML files for testing
+├── gpx/          # GPX XML files for testing (synthetic only)
 ├── gcn/          # GCN (Garmin Connect) JSON files for testing
 └── krd/          # KRD JSON files for testing
 ```
