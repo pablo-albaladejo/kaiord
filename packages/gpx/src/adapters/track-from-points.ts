@@ -1,16 +1,30 @@
-import type { KRDTrack, KRDTrackPoint } from "@kaiord/core";
+import type { KRDTrack } from "@kaiord/core";
 
-import type { GpxPoint } from "./gpx-document";
+import type { GpxPoint } from "./gpx-point";
 import { haversineMeters } from "./haversine";
 
-/** Adds to each point the meters travelled from the first one. */
-export const convertGpxPointsToTrack = (points: GpxPoint[]): KRDTrack => {
-  const track: KRDTrackPoint[] = [];
+export const JUMP_METERS = 200;
+
+export type JoinedTrack = { track: KRDTrack; jumps: number };
+
+/**
+ * Joins the parts into one path and adds to each point the meters travelled
+ * from the first one. The straight line between two parts counts as distance;
+ * `jumps` is how many of those lines are longer than {@link JUMP_METERS}.
+ */
+export const convertGpxPartsToTrack = (parts: GpxPoint[][]): JoinedTrack => {
+  const track: KRDTrack = [];
   let distance = 0;
-  points.forEach((point, i) => {
-    const before = points[i - 1];
-    if (before) distance += haversineMeters(before, point);
-    track.push({ ...point, distance });
-  });
-  return track;
+  let jumps = 0;
+  let before: GpxPoint | undefined;
+  for (const part of parts) {
+    part.forEach((point, i) => {
+      const step = before ? haversineMeters(before, point) : 0;
+      if (i === 0 && step > JUMP_METERS) jumps += 1;
+      distance += step;
+      track.push({ ...point, distance });
+      before = point;
+    });
+  }
+  return { track, jumps };
 };
