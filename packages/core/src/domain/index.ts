@@ -10,20 +10,27 @@ export type {
 } from "./managed-data-type";
 export { MANAGED_DATA_REGISTRY, managedDataTypes } from "./managed-data-type";
 export { describeRoute } from "./route/describe-route";
+export type { ReliefClass } from "./route/relief-class";
+export { reliefClassSchema } from "./route/relief-class";
 export type {
-  ReliefClass,
   RouteDescription,
   RouteRelief,
   RouteShape,
 } from "./route/route-description";
 export {
-  reliefClassSchema,
   routeDescriptionSchema,
   routeReliefSchema,
   routeShapeSchema,
 } from "./route/route-description";
 export type { RouteStretch, StretchKind } from "./route/route-stretch";
 export { routeStretchSchema, stretchKindSchema } from "./route/route-stretch";
+export type { TerrainTrait, TerrainTraitId } from "./route/terrain-trait";
+export {
+  TERRAIN_TRAIT_IDS,
+  TERRAIN_TRAIT_LIST_VERSION,
+  terrainTraitIdSchema,
+  terrainTraitSchema,
+} from "./route/terrain-trait";
 export type {
   Activity,
   ActivitySummary,

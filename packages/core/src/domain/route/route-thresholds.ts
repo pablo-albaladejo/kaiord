@@ -80,3 +80,21 @@ export const GRADIENT_SMOOTHING_STEPS = 1;
  * as long as the whole still averages inside the band.
  */
 export const MAX_STRETCH_INTERRUPTION_M = 100;
+
+/**
+ * Tight turns. They are counted from the shape of the path alone, so they
+ * need no altitude.
+ */
+
+/** A tight turn changes the heading by at least this many degrees, */
+export const TIGHT_TURN_MIN_HEADING_CHANGE_DEG = 90;
+
+/** and does it within this length of path. */
+export const TIGHT_TURN_MAX_LENGTH_M = 25;
+
+/**
+ * Headings are read between points at least this far apart along the path:
+ * two points closer than this are within GPS error of each other, and the
+ * line between them points anywhere.
+ */
+export const TURN_MIN_POINT_SPACING_M = 5;

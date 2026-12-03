@@ -5,6 +5,8 @@ import {
   course,
   flat,
   loop,
+  repeat,
+  turn,
   withJitter,
   withoutAltitude,
   withoutAltitudeOnOnePoint,
@@ -13,6 +15,8 @@ import type { KRD } from "../schemas/krd";
 import { RouteDescriptionError } from "../types/errors";
 import { describeRoute } from "./describe-route";
 import type { RouteRelief } from "./route-description";
+import { routeDescriptionSchema } from "./route-description";
+import { TERRAIN_TRAIT_IDS, TERRAIN_TRAIT_LIST_VERSION } from "./terrain-trait";
 
 type KnownRelief = Extract<RouteRelief, { status: "known" }>;
 
@@ -207,6 +211,8 @@ describe("describeRoute", () => {
         shape: "point_to_point",
         relief: { status: "unknown" },
         stretches: [],
+        traits: [],
+        traitListVersion: 1,
       });
     });
 
@@ -223,6 +229,8 @@ describe("describeRoute", () => {
         shape: "loop",
         relief: { status: "unknown" },
         stretches: [],
+        traits: [],
+        traitListVersion: 1,
       });
     });
 
@@ -698,6 +706,350 @@ describe("describeRoute", () => {
       // Assert
       expect(relief).toEqual({ status: "unknown" });
       expect(stretches).toEqual([]);
+    });
+  });
+
+  describe("terrain traits", () => {
+    it("should state version 1 of the Terrain trait list", () => {
+      // Arrange
+      const route = course(flat({ km: 3 }));
+
+      // Act
+      const description = describeRoute(route);
+
+      // Assert
+      expect(description.traitListVersion).toBe(1);
+    });
+
+    it.each([
+      { percent: 0.4, relief: "flat" },
+      { percent: 0.7, relief: "rolling" },
+      { percent: 1.2, relief: "hilly" },
+      { percent: 2, relief: "mountainous" },
+    ])(
+      "should give a course at $percent % the $relief trait and no other relief class",
+      ({ percent, relief }) => {
+        // Arrange
+        const route = course(at({ percent, km: 10 }));
+        const reliefClasses = ["flat", "rolling", "hilly", "mountainous"];
+
+        // Act
+        const { traits } = describeRoute(route);
+
+        // Assert
+        const present = traits.filter(({ id }) => reliefClasses.includes(id));
+        expect(present).toEqual([{ id: relief }]);
+      }
+    );
+
+    it("should give one trait per kind of Stretch present, measured by the longest Stretch of that kind", () => {
+      // Arrange
+      const route = course(
+        at({ percent: 5, km: 1 }),
+        flat({ km: 1 }),
+        at({ percent: 5, km: 2 }),
+        flat({ km: 1 }),
+        at({ percent: -5, m: 800 }),
+        flat({ km: 1 }),
+        at({ percent: 6, m: 300 }),
+        flat({ km: 1 }),
+        at({ percent: 6, m: 200 }),
+        flat({ km: 1 }),
+        at({ percent: 2, m: 600 }),
+        flat({ km: 1 })
+      );
+      const kinds = [
+        "sustained_climb",
+        "short_climb",
+        "sustained_descent",
+        "gentle_grade",
+      ];
+
+      // Act
+      const { traits } = describeRoute(route);
+
+      // Assert
+      const ofStretches = traits.filter(({ id }) => kinds.includes(id));
+      expect(ofStretches).toEqual([
+        { id: "sustained_climb", measure: 2000 },
+        { id: "short_climb", measure: 300 },
+        { id: "sustained_descent", measure: 800 },
+        { id: "gentle_grade", measure: 600 },
+      ]);
+    });
+
+    it("should give a flat course no trait for any kind of Stretch", () => {
+      // Arrange
+      const route = course(flat({ km: 5 }));
+
+      // Act
+      const { traits } = describeRoute(route);
+
+      // Assert
+      expect(traits).toEqual([{ id: "flat" }]);
+    });
+
+    it("should count four turns of 90° within 25 m as four tight turns", () => {
+      // Arrange
+      const rightTurn = turn({ degrees: 90, within: { m: 25 } });
+      const route = course(
+        flat({ m: 300 }),
+        repeat({ times: 4 }, rightTurn, flat({ m: 300 }))
+      );
+
+      // Act
+      const { traits } = describeRoute(route);
+
+      // Assert
+      expect(traits).toContainEqual({ id: "tight_turns", measure: 4 });
+    });
+
+    it("should count tight turns, and give no relief or Stretch trait, when relief is unknown", () => {
+      // Arrange
+      const rightTurn = turn({ degrees: 90, within: { m: 25 } });
+      const climbing = at({ percent: 5, m: 600 });
+      const route = withoutAltitude(
+        course(climbing, repeat({ times: 4 }, rightTurn, climbing))
+      );
+
+      // Act
+      const { relief, traits } = describeRoute(route);
+
+      // Assert
+      expect(relief).toEqual({ status: "unknown" });
+      expect(traits).toEqual([{ id: "tight_turns", measure: 4 }]);
+    });
+
+    it("should count a sharp corner at a single point as a tight turn", () => {
+      // Arrange
+      const corner = turn({ degrees: 90 });
+      const route = course(flat({ m: 300 }), corner, flat({ m: 300 }));
+
+      // Act
+      const { traits } = describeRoute(route);
+
+      // Assert
+      expect(traits).toContainEqual({ id: "tight_turns", measure: 1 });
+    });
+
+    it.each([
+      {
+        case: "89° within 25 m",
+        bend: turn({ degrees: 89, within: { m: 25 } }),
+      },
+      {
+        case: "90° within 30 m",
+        bend: turn({ degrees: 90, within: { m: 30 } }),
+      },
+      {
+        case: "180° within 100 m",
+        bend: turn({ degrees: 180, within: { m: 100 } }),
+      },
+    ])("should not call a turn of $case tight", ({ bend }) => {
+      // Arrange
+      const route = course(flat({ m: 300 }), bend, flat({ m: 300 }));
+
+      // Act
+      const { traits } = describeRoute(route);
+
+      // Assert
+      expect(traits).toEqual([{ id: "flat" }]);
+    });
+
+    it("should give a course that curves gently all the way round no tight turns", () => {
+      // Arrange
+      const route = loop(flat({ km: 10 }));
+
+      // Act
+      const { traits } = describeRoute(route);
+
+      // Assert
+      expect(traits).toEqual([{ id: "flat" }]);
+    });
+
+    it("should count a hairpin of 180° within 25 m as one tight turn", () => {
+      // Arrange
+      const hairpin = turn({ degrees: 180, within: { m: 25 } });
+      const route = course(flat({ m: 300 }), hairpin, flat({ m: 300 }));
+
+      // Act
+      const { traits } = describeRoute(route);
+
+      // Assert
+      expect(traits).toContainEqual({ id: "tight_turns", measure: 1 });
+    });
+
+    it("should count a U-turn made of two corners 20 m apart as one tight turn", () => {
+      // Arrange
+      const corner = turn({ degrees: 90 });
+      const route = course(
+        flat({ m: 300 }),
+        corner,
+        flat({ m: 20 }),
+        corner,
+        flat({ m: 300 })
+      );
+
+      // Act
+      const { traits } = describeRoute(route);
+
+      // Assert
+      expect(traits).toContainEqual({ id: "tight_turns", measure: 1 });
+    });
+
+    it("should count a turn to the right straight into one to the left as two tight turns", () => {
+      // Arrange
+      const route = course(
+        flat({ m: 300 }),
+        turn({ degrees: 90 }),
+        flat({ m: 20 }),
+        turn({ degrees: -90 }),
+        flat({ m: 300 })
+      );
+
+      // Act
+      const { traits } = describeRoute(route);
+
+      // Assert
+      expect(traits).toContainEqual({ id: "tight_turns", measure: 2 });
+    });
+
+    it("should count two corners the same way 40 m apart as two tight turns", () => {
+      // Arrange
+      const corner = turn({ degrees: 90 });
+      const route = course(
+        flat({ m: 300 }),
+        corner,
+        flat({ m: 40 }),
+        corner,
+        flat({ m: 300 })
+      );
+
+      // Act
+      const { traits } = describeRoute(route);
+
+      // Assert
+      expect(traits).toContainEqual({ id: "tight_turns", measure: 2 });
+    });
+
+    it.each([
+      { side: "right", degrees: 120 },
+      { side: "left", degrees: -120 },
+    ])(
+      "should count both turns of a course that turns $side past due south",
+      ({ degrees }) => {
+        // Arrange
+        const corner = turn({ degrees });
+        const route = course(
+          flat({ m: 300 }),
+          corner,
+          flat({ m: 300 }),
+          corner,
+          flat({ m: 300 })
+        );
+
+        // Act
+        const { traits } = describeRoute(route);
+
+        // Assert
+        expect(traits).toContainEqual({ id: "tight_turns", measure: 2 });
+      }
+    );
+
+    it("should not count a wobble of 60° left then right as a tight turn", () => {
+      // Arrange
+      const route = course(
+        flat({ m: 300 }),
+        turn({ degrees: -60 }),
+        flat({ m: 20 }),
+        turn({ degrees: 60 }),
+        flat({ m: 300 })
+      );
+
+      // Act
+      const { traits } = describeRoute(route);
+
+      // Assert
+      expect(traits).toEqual([{ id: "flat" }]);
+    });
+
+    it("should count the same tight turns when every point of the track is recorded twice", () => {
+      // Arrange
+      const rightTurn = turn({ degrees: 90, within: { m: 25 } });
+      const route = course(
+        flat({ m: 300 }),
+        repeat({ times: 4 }, rightTurn, flat({ m: 300 }))
+      );
+      const recordedTwice: KRD = {
+        ...route,
+        track: (route.track ?? []).flatMap((point) => [point, point]),
+      };
+
+      // Act
+      const { traits } = describeRoute(recordedTwice);
+
+      // Assert
+      expect(traits).toContainEqual({ id: "tight_turns", measure: 4 });
+    });
+
+    it("should export the closed list of Terrain trait identifiers and its version", () => {
+      // Arrange
+      const expected = [
+        "flat",
+        "rolling",
+        "hilly",
+        "mountainous",
+        "sustained_climb",
+        "short_climb",
+        "sustained_descent",
+        "gentle_grade",
+        "tight_turns",
+      ];
+
+      // Act
+      const exported = {
+        ids: [...TERRAIN_TRAIT_IDS],
+        version: TERRAIN_TRAIT_LIST_VERSION,
+      };
+
+      // Assert
+      expect(exported).toEqual({ ids: expected, version: 1 });
+    });
+
+    it.each([...TERRAIN_TRAIT_IDS])(
+      "should name the %s trait in snake_case, not as display text",
+      (id) => {
+        // Arrange
+        const snakeCase = /^[a-z]+(_[a-z]+)*$/;
+
+        // Act
+        const isSnakeCase = snakeCase.test(id);
+
+        // Assert
+        expect(isSnakeCase).toBe(true);
+      }
+    );
+
+    it("should return a description that only names traits from the exported list", () => {
+      // Arrange
+      const route = course(
+        at({ percent: 5, km: 2 }),
+        turn({ degrees: 90 }),
+        at({ percent: -5, km: 2 })
+      );
+
+      // Act
+      const description = describeRoute(route);
+
+      // Assert
+      const parsed = routeDescriptionSchema.safeParse(description);
+      expect(parsed.success).toBe(true);
+      expect(description.traits.map(({ id }) => id)).toEqual([
+        "mountainous",
+        "sustained_climb",
+        "sustained_descent",
+        "tight_turns",
+      ]);
     });
   });
 

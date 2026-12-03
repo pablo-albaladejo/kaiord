@@ -1,6 +1,7 @@
 import type { AltitudeProfile } from "./altitude-profile";
 import { elevationChangeOf } from "./elevation-change";
-import type { ReliefClass, RouteRelief } from "./route-description";
+import type { ReliefClass } from "./relief-class";
+import type { RouteRelief } from "./route-description";
 import { RELIEF_CLASS_FROM_GAIN_PER_KM } from "./route-thresholds";
 
 const reliefClassOf = (gainPerKm: number): ReliefClass =>

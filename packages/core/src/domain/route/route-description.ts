@@ -1,21 +1,16 @@
 import { z } from "zod";
 
+import { reliefClassSchema } from "./relief-class";
 import { routeStretchSchema } from "./route-stretch";
+import {
+  TERRAIN_TRAIT_LIST_VERSION,
+  terrainTraitSchema,
+} from "./terrain-trait";
 
 /** A Route is a loop when it ends close to where it starts. */
 export const routeShapeSchema = z.enum(["loop", "point_to_point"]);
 
 export type RouteShape = z.infer<typeof routeShapeSchema>;
-
-/** How much a Route climbs for its length, from gain per kilometre. */
-export const reliefClassSchema = z.enum([
-  "flat",
-  "rolling",
-  "hilly",
-  "mountainous",
-]);
-
-export type ReliefClass = z.infer<typeof reliefClassSchema>;
 
 /**
  * The relief of a Route. It is `known` only when the file carries enough
@@ -49,6 +44,13 @@ export const routeDescriptionSchema = z.object({
   relief: routeReliefSchema,
   /** in Route order, never overlapping; empty when relief is unknown */
   stretches: z.array(routeStretchSchema),
+  /**
+   * The Terrain traits of the Route, in the order of the trait list. The
+   * relief class and the Stretch kinds are absent when relief is unknown.
+   */
+  traits: z.array(terrainTraitSchema),
+  /** the version of the Terrain trait list that `traits` was drawn from */
+  traitListVersion: z.literal(TERRAIN_TRAIT_LIST_VERSION),
 });
 
 export type RouteDescription = z.infer<typeof routeDescriptionSchema>;

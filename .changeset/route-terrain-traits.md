@@ -1,0 +1,5 @@
+---
+"@kaiord/core": minor
+---
+
+`describeRoute(krd)` now gives the Route's Terrain traits in `traits`, and states in `traitListVersion` which version of the trait list produced them (version 1). A trait is `{ id, measure? }`, where `id` comes from a closed list and is an identifier to match and translate, never text to show. The list is: one relief class (`flat`, `rolling`, `hilly`, `mountainous`), present exactly once when relief is known; one trait per kind of Stretch the Route has (`sustained_climb`, `short_climb`, `sustained_descent`, `gentle_grade`), whose `measure` is the length in metres of the longest Stretch of that kind; and `tight_turns`, whose `measure` is how many turns change the heading by at least 90° within 25 m of path. A trait the Route does not have is absent, so a Route with no tight turn has no `tight_turns` trait. Turns are counted from the shape of the path, so they are reported even when relief is `unknown`. A hairpin counts once; an S-bend counts twice. `TERRAIN_TRAIT_IDS`, `TERRAIN_TRAIT_LIST_VERSION`, `terrainTraitIdSchema`, `terrainTraitSchema` and the `TerrainTrait` and `TerrainTraitId` types are exported.

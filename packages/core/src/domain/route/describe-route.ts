@@ -6,6 +6,9 @@ import type { RouteDescription } from "./route-description";
 import { routeReliefOf } from "./route-relief";
 import { stretchesOf } from "./route-stretches";
 import { LOOP_CLOSURE_M } from "./route-thresholds";
+import { TERRAIN_TRAIT_LIST_VERSION } from "./terrain-trait";
+import { terrainTraitsOf } from "./terrain-traits";
+import { countTightTurns } from "./tight-turns";
 
 const trackOf = (krd: KRD): KRDTrack => {
   if (krd.type !== "course") throw createRouteDescriptionError("not_a_course");
@@ -15,12 +18,18 @@ const trackOf = (krd: KRD): KRDTrack => {
 
 /**
  * Describes a Route from its KRD course alone: how long it is, whether it
- * is a loop, how much it climbs, and its Stretches: the climbs, descents
- * and gentle grades along it. Pure: no I/O, no network, no clock.
+ * is a loop, how much it climbs, its Stretches (the climbs, descents and
+ * gentle grades along it) and its Terrain traits. Pure: no I/O, no network,
+ * no clock.
  *
  * Relief is `known` only when the track carries enough altitude to speak
  * for the whole Route; otherwise it is `unknown`, carries no figure, and
  * the Route has no Stretches.
+ *
+ * `traits` holds identifiers from the closed list `TERRAIN_TRAIT_IDS`, and
+ * `traitListVersion` says which version of that list they come from. Tight
+ * turns are counted from the path alone, so they are reported even when
+ * relief is unknown.
  *
  * @throws {RouteDescriptionError} when the KRD is not a course, has no
  * `track`, or its total distance is zero.
@@ -29,8 +38,9 @@ const trackOf = (krd: KRD): KRDTrack => {
  * ```typescript
  * import { describeRoute } from '@kaiord/core';
  *
- * const { distance, shape, relief } = describeRoute(course);
+ * const { distance, shape, relief, traits } = describeRoute(course);
  * if (relief.status === 'known') console.log(relief.gain, relief.class);
+ * const turns = traits.find(({ id }) => id === 'tight_turns')?.measure ?? 0;
  * ```
  */
 export const describeRoute = (krd: KRD): RouteDescription => {
@@ -43,10 +53,14 @@ export const describeRoute = (krd: KRD): RouteDescription => {
   }
   const closure = greatCircleDistance(first, last);
   const profile = altitudeProfileOf(track);
+  const relief = routeReliefOf(profile, distance);
+  const stretches = stretchesOf(profile);
   return {
     distance,
     shape: closure <= LOOP_CLOSURE_M ? "loop" : "point_to_point",
-    relief: routeReliefOf(profile, distance),
-    stretches: stretchesOf(profile),
+    relief,
+    stretches,
+    traits: terrainTraitsOf(relief, stretches, countTightTurns(track)),
+    traitListVersion: TERRAIN_TRAIT_LIST_VERSION,
   };
 };
