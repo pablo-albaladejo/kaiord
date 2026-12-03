@@ -9,12 +9,10 @@ const reliefTraits = (relief: RouteRelief): TerrainTrait[] =>
 /** One trait per kind of Stretch present, measured by its longest Stretch. */
 const stretchTraits = (stretches: RouteStretch[]): TerrainTrait[] =>
   stretchKindSchema.options.flatMap((kind) => {
-    const lengths = stretches
+    const longest = stretches
       .filter((stretch) => stretch.kind === kind)
-      .map(({ length }) => length);
-    return lengths.length > 0
-      ? [{ id: kind, measure: Math.max(...lengths) }]
-      : [];
+      .reduce((most, { length }) => Math.max(most, length), 0);
+    return longest > 0 ? [{ id: kind, measure: longest }] : [];
   });
 
 const turnTraits = (tightTurns: number): TerrainTrait[] =>

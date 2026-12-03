@@ -94,7 +94,7 @@ A KRD document SHALL contain:
 - `laps` (array, optional): Lap/interval data. Present for workout/activity/course types; SHALL be absent or empty for the six health types.
 - `records` (array, optional): Time-series data points. Present for recorded activities; SHALL be absent or empty for the six health types.
 - `events` (array, optional): Workout events. Present for workout/activity types; SHALL be absent or empty for the six health types.
-- `track` (array, optional): The path of a Route, for `type: "course"`. SHALL be absent for the six health types. See the Route Track requirement.
+- `track` (array, optional): The path of a Route, for `type: "course"`. SHALL be absent for every other type. See the Route Track requirement.
 - `extensions` (object, optional): Tagged discriminated namespace store. See the modified Extension Namespaces requirement.
 
 #### Scenario: Missing required top-level field rejected
@@ -126,9 +126,9 @@ A KRD of `type: "course"` MAY carry the path of a Route in a top-level `track` (
 
 A point SHALL NOT carry a time. A planned Route was never ridden, so its path has no times to record; `records` is not used for it because every record requires a `timestamp`.
 
-A document that carries `track` SHALL declare `version` `"2.1"` or later. A `"2.1"` document without `track` is valid. `track` SHALL be rejected on the six health types.
+A document that carries `track` SHALL declare `version` `"2.1"` or later. A `"2.1"` document without `track` is valid. `track` SHALL be rejected on every `type` other than `"course"`: on `structured_workout`, on `recorded_activity` and on the six health types. The rule starts strict because every published file stays readable: a type can be allowed a `track` in a later format version, but one allowed now could never be refused.
 
-The published JSON Schema (`packages/core/schema/krd.json`) SHALL describe `track`. It cannot express the non-decreasing `distance` rule, the version rule or the health-type rule; those are enforced by `krdSchema`.
+The published JSON Schema (`packages/core/schema/krd.json`) SHALL describe `track`. It cannot express the non-decreasing `distance` rule, the version rule or the course-only rule; those are enforced by `krdSchema`.
 
 #### Scenario: Course with a track validates
 
@@ -157,6 +157,12 @@ The published JSON Schema (`packages/core/schema/krd.json`) SHALL describe `trac
 #### Scenario: Health type with a track rejected
 
 - **GIVEN** a KRD with `type: "sleep_record"` and a `track`
+- **WHEN** parsed by `krdSchema`
+- **THEN** validation fails with an issue on `track`
+
+#### Scenario: Workout or activity with a track rejected
+
+- **GIVEN** a KRD with `version: "2.1"`, `type: "structured_workout"` or `type: "recorded_activity"`, and a `track`
 - **WHEN** parsed by `krdSchema`
 - **THEN** validation fails with an issue on `track`
 

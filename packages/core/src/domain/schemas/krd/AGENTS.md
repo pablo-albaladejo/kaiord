@@ -18,7 +18,7 @@ The KRD envelope — Zod schemas for the canonical `application/vnd.kaiord+json`
 | `record.ts`          | `krdRecordSchema` — single time-series sample (1Hz+): `timestamp`, optional `position {lat, lon}`, altitude, heartRate, cadence, power, speed, distance, temperature, running dynamics (verticalOscillation, stanceTime, stepLength).                      |
 | `event.ts`           | `krdEventSchema` — workout/lap event records: `timestamp`, `eventType` enum (event_start/stop/pause/resume/lap/marker/timer/workout_step_change/session_start/activity_start), optional `eventGroup`/`data`/`message`.                                     |
 | `track.ts`           | `krdTrackSchema` + `krdTrackPointSchema` — the path of a Route on a `course` (format version 2.1): two or more points with `lat`, `lon`, cumulative never-decreasing `distance`, optional `altitude`, and no time.                                         |
-| `track-placement.ts` | `checkTrackPlacement` — document-level rules run from the `krdSchema` refinement: no health type carries `track`, and a document carrying it declares version 2.1 or later.                                                                                |
+| `track-placement.ts` | `checkTrackPlacement` — document-level rules run from the `krdSchema` refinement: only type `course` carries `track`, and a document carrying it declares version 2.1 or later.                                                                            |
 
 ## For AI Agents
 

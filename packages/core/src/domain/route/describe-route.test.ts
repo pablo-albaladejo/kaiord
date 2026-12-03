@@ -838,6 +838,16 @@ describe("describeRoute", () => {
         bend: turn({ degrees: 89, within: { m: 25 } }),
       },
       {
+        case: "89.5° within 25 m",
+        bend: turn({ degrees: 89.5, within: { m: 25 } }),
+      },
+      { case: "89.5° at a single point", bend: turn({ degrees: 89.5 }) },
+      {
+        case: "89.7° within 25 m",
+        bend: turn({ degrees: 89.7, within: { m: 25 } }),
+      },
+      { case: "89.7° at a single point", bend: turn({ degrees: 89.7 }) },
+      {
         case: "90° within 30 m",
         bend: turn({ degrees: 90, within: { m: 30 } }),
       },
@@ -990,6 +1000,45 @@ describe("describeRoute", () => {
 
       // Assert
       expect(traits).toContainEqual({ id: "tight_turns", measure: 4 });
+    });
+
+    it("should find no tight turn on a straight track across the antimeridian", () => {
+      // Arrange
+      const stepMetres = 22.24;
+      const dueEastAlongTheEquator = [
+        { lon: 179.9994 },
+        { lon: 179.9996 },
+        { lon: 179.9998 },
+        { lon: 180 },
+        { lon: -179.9998 },
+        { lon: -179.9996 },
+        { lon: -179.9994 },
+      ];
+      const track = dueEastAlongTheEquator.map(({ lon }, i) => ({
+        lat: 0,
+        lon,
+        distance: i * stepMetres,
+      }));
+      const route: KRD = { ...course(flat({ km: 1 })), track };
+
+      // Act
+      const { traits } = describeRoute(route);
+
+      // Assert
+      expect(traits).toEqual([]);
+    });
+
+    it("should describe a Route whose one climb runs for thousands of kilometres", () => {
+      // Arrange
+      const steady = { percent: 3, km: 5000 };
+      const route = course(at(steady));
+
+      // Act
+      const { stretches } = describeRoute(route);
+
+      // Assert
+      expect(stretches.map(({ kind }) => kind)).toEqual(["sustained_climb"]);
+      expect(stretches[0]?.maxGradient).toBeCloseTo(steady.percent);
     });
 
     it("should export the closed list of Terrain trait identifiers and its version", () => {

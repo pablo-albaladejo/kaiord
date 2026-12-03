@@ -10,6 +10,7 @@ export type {
 } from "./managed-data-type";
 export { MANAGED_DATA_REGISTRY, managedDataTypes } from "./managed-data-type";
 export { describeRoute } from "./route/describe-route";
+export { greatCircleDistance } from "./route/great-circle-distance";
 export type { ReliefClass } from "./route/relief-class";
 export { reliefClassSchema } from "./route/relief-class";
 export type {
@@ -167,6 +168,7 @@ export {
 } from "./step-note";
 export { isRepetitionBlock } from "./type-guards";
 export type {
+  GpxParsingReason,
   RouteDescriptionRejection,
   ToleranceViolation,
   ValidationError,
@@ -174,6 +176,7 @@ export type {
 export {
   createFitParsingError,
   createGarminParsingError,
+  createGpxParsingError,
   createKrdValidationError,
   createMissingFtpError,
   createMissingMaxHeartRateError,
@@ -187,6 +190,7 @@ export {
   createZwiftValidationError,
   FitParsingError,
   GarminParsingError,
+  GpxParsingError,
   KrdValidationError,
   MissingFtpError,
   MissingMaxHeartRateError,

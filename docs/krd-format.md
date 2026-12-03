@@ -728,7 +728,8 @@ every record requires a `timestamp`.
 - `distance` never decreases from one point to the next. Two points may
   share a distance.
 - A document that carries `track` declares version `"2.1"` or later.
-- The six health types never carry `track`.
+- Only type `course` carries `track`. A `structured_workout`, a
+  `recorded_activity` and the six health types never do.
 
 A validation error names the point and the field, for example the path
 `track`, `1`, `lat` for a latitude out of range in the second point.

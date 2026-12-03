@@ -147,6 +147,23 @@ describe("krdSchema — track of a 2.1 course", () => {
 });
 
 describe("krdSchema — where a track may appear", () => {
+  it.each(["structured_workout", "recorded_activity"])(
+    "should reject a %s document that carries a track",
+    (type) => {
+      // Arrange
+      const input = { ...course, type, track: points };
+
+      // Act
+      const result = krdSchema.safeParse(input);
+
+      // Assert
+      expect(result.success).toBe(false);
+      expect(result.error?.issues.map((issue) => issue.path)).toEqual([
+        ["track"],
+      ]);
+    }
+  );
+
   it.each(healthFileTypes)(
     "should reject a %s document that carries a track",
     (type) => {

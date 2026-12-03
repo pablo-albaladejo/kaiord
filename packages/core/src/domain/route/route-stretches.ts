@@ -12,17 +12,15 @@ import { runsInBand } from "./stretch-runs";
 
 const measure = (profile: AltitudeProfile, run: Span): StretchMeasure => {
   const start = profile.distances[run.from] ?? 0;
-  const steps = Array.from(
-    { length: run.to - run.from },
-    (_, i) => run.from + i
-  );
+  let maxGradient = -Infinity;
+  for (let step = run.from; step < run.to; step++) {
+    maxGradient = Math.max(maxGradient, smoothedGradient(profile, step, run));
+  }
   return {
     start,
     length: (profile.distances[run.to] ?? 0) - start,
     averageGradient: gradientBetween(profile, run),
-    maxGradient: Math.max(
-      ...steps.map((step) => smoothedGradient(profile, step, run))
-    ),
+    maxGradient,
   };
 };
 

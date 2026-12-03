@@ -6,11 +6,17 @@ import {
   TURN_MIN_POINT_SPACING_M,
 } from "./route-thresholds";
 
+// A corner of exactly the minimum, read back from coordinates, can come out
+// a rounding error short. This is arithmetic slack, not a threshold to tune.
+const ROUNDING_SLACK_DEG = 1e-6;
+const MIN_HEADING_CHANGE_DEG =
+  TIGHT_TURN_MIN_HEADING_CHANGE_DEG - ROUNDING_SLACK_DEG;
+
 /** A point where the path changes heading: where it is and by how much. */
 type Bend = { at: number; change: number };
 
 /** A counted turn: which way it went and where the path is clear of it. */
-type Turn = { direction: number; until: number };
+type Turn = { direction: -1 | 1; until: number };
 
 /** Points too close to the one before say nothing reliable about heading. */
 const spacedPoints = (track: KRDTrack): KRDTrack => {
@@ -37,8 +43,7 @@ const bendsOf = (track: KRDTrack): Bend[] => {
 /**
  * The tight turn that completes at bend `last`, looking back no further
  * than bend `first` and no longer than a tight turn may be. The heading
- * change is the net of the bends, so a wobble left then right is no turn,
- * and it is read to the whole degree.
+ * change is the net of the bends, so a wobble left then right is no turn.
  */
 const turnEndingAt = (
   bends: Bend[],
@@ -51,9 +56,9 @@ const turnEndingAt = (
     const bend = bends[i];
     if (!bend || end - bend.at > TIGHT_TURN_MAX_LENGTH_M) return undefined;
     change += bend.change;
-    if (Math.round(Math.abs(change)) >= TIGHT_TURN_MIN_HEADING_CHANGE_DEG) {
+    if (Math.abs(change) >= MIN_HEADING_CHANGE_DEG) {
       return {
-        direction: Math.sign(change),
+        direction: change < 0 ? -1 : 1,
         until: bend.at + TIGHT_TURN_MAX_LENGTH_M,
       };
     }
