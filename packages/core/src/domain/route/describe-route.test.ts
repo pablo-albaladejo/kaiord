@@ -206,6 +206,7 @@ describe("describeRoute", () => {
         distance: 10000,
         shape: "point_to_point",
         relief: { status: "unknown" },
+        stretches: [],
       });
     });
 
@@ -221,6 +222,7 @@ describe("describeRoute", () => {
         distance: 10000,
         shape: "loop",
         relief: { status: "unknown" },
+        stretches: [],
       });
     });
 
@@ -275,6 +277,427 @@ describe("describeRoute", () => {
       // Assert
       expect(relief.gain).toBeCloseTo(levelAcrossTheGap.gain);
       expect(relief.loss).toBeCloseTo(levelAcrossTheGap.loss);
+    });
+  });
+
+  describe("stretches", () => {
+    const placesOf = (krd: KRD) =>
+      describeRoute(krd).stretches.map(({ kind, start, length }) => ({
+        kind,
+        start,
+        length,
+      }));
+
+    const kindsOf = (krd: KRD) =>
+      describeRoute(krd).stretches.map(({ kind }) => kind);
+
+    it("should find 2 km at 5 % as one sustained climb with its start, length and gradients", () => {
+      // Arrange
+      const route = course(
+        flat({ km: 3 }),
+        at({ percent: 5, km: 2 }),
+        flat({ km: 1 })
+      );
+
+      // Act
+      const { stretches } = describeRoute(route);
+
+      // Assert
+      expect(stretches).toEqual([
+        {
+          kind: "sustained_climb",
+          start: 3000,
+          length: 2000,
+          averageGradient: 5,
+          maxGradient: 5,
+        },
+      ]);
+    });
+
+    it("should find 1.5 km at -5 % as one sustained descent starting where the descent begins", () => {
+      // Arrange
+      const route = course(
+        flat({ km: 2 }),
+        at({ percent: -5, km: 1.5 }),
+        flat({ km: 1 })
+      );
+
+      // Act
+      const { stretches } = describeRoute(route);
+
+      // Assert
+      expect(stretches).toEqual([
+        {
+          kind: "sustained_descent",
+          start: 2000,
+          length: 1500,
+          averageGradient: -5,
+          maxGradient: -5,
+        },
+      ]);
+    });
+
+    it("should find 300 m at 6 % between flat parts as one short climb and no sustained climb", () => {
+      // Arrange
+      const route = course(
+        flat({ km: 1 }),
+        at({ percent: 6, m: 300 }),
+        flat({ km: 1 })
+      );
+
+      // Act
+      const { stretches } = describeRoute(route);
+
+      // Assert
+      expect(stretches).toEqual([
+        {
+          kind: "short_climb",
+          start: 1000,
+          length: 300,
+          averageGradient: 6,
+          maxGradient: 6,
+        },
+      ]);
+    });
+
+    it.each([{ percent: 1 }, { percent: 2 }, { percent: 2.9 }])(
+      "should find 200 m at $percent % as one gentle grade",
+      ({ percent }) => {
+        // Arrange
+        const route = course(
+          flat({ km: 1 }),
+          at({ percent, m: 200 }),
+          flat({ km: 1 })
+        );
+
+        // Act
+        const { stretches } = describeRoute(route);
+
+        // Assert
+        expect(stretches).toEqual([
+          {
+            kind: "gentle_grade",
+            start: 1000,
+            length: 200,
+            averageGradient: percent,
+            maxGradient: percent,
+          },
+        ]);
+      }
+    );
+
+    it("should find 2 km at 3.2 % as one sustained climb and no gentle grade", () => {
+      // Arrange
+      const route = course(
+        flat({ km: 1 }),
+        at({ percent: 3.2, km: 2 }),
+        flat({ km: 1 })
+      );
+
+      // Act
+      const { stretches } = describeRoute(route);
+
+      // Assert
+      expect(stretches).toEqual([
+        {
+          kind: "sustained_climb",
+          start: 1000,
+          length: 2000,
+          averageGradient: 3.2,
+          maxGradient: 3.2,
+        },
+      ]);
+    });
+
+    it.each([
+      { road: "150 m at 2 %", percent: 2, m: 150 },
+      { road: "75 m at 8 %", percent: 8, m: 75 },
+      { road: "300 m at 3.5 %", percent: 3.5, m: 300 },
+      { road: "1 km at 0.5 %", percent: 0.5, m: 1000 },
+      { road: "1 km at -2 %", percent: -2, m: 1000 },
+      { road: "400 m at -6 %", percent: -6, m: 400 },
+    ])("should find no Stretch in $road", ({ percent, m }) => {
+      // Arrange
+      const route = course(
+        flat({ km: 1 }),
+        at({ percent, m }),
+        flat({ km: 1 })
+      );
+
+      // Act
+      const { stretches } = describeRoute(route);
+
+      // Assert
+      expect(stretches).toEqual([]);
+    });
+
+    it.each([
+      { m: 475, kind: "short_climb" },
+      { m: 500, kind: "sustained_climb" },
+    ])("should call $m m at 5 % a $kind", ({ m, kind }) => {
+      // Arrange
+      const route = course(
+        flat({ km: 1 }),
+        at({ percent: 5, m }),
+        flat({ km: 1 })
+      );
+
+      // Act
+      const kinds = kindsOf(route);
+
+      // Assert
+      expect(kinds).toEqual([kind]);
+    });
+
+    it("should call 600 m at exactly 3 % a sustained climb wherever it starts", () => {
+      // Arrange
+      const route = course(
+        flat({ m: 990 }),
+        at({ percent: 3, m: 600 }),
+        flat({ km: 1 })
+      );
+
+      // Act
+      const { stretches } = describeRoute(route);
+
+      // Assert
+      expect(stretches).toMatchObject([
+        { kind: "sustained_climb", averageGradient: 3 },
+      ]);
+    });
+
+    it("should list Stretches in Route order, each starting where the one before it has ended", () => {
+      // Arrange
+      const route = course(
+        flat({ km: 1 }),
+        at({ percent: 2, m: 400 }),
+        at({ percent: 6, km: 1 }),
+        flat({ m: 500 }),
+        at({ percent: -5, km: 1 }),
+        flat({ m: 500 }),
+        at({ percent: 7, m: 200 }),
+        flat({ m: 500 })
+      );
+
+      // Act
+      const places = placesOf(route);
+
+      // Assert
+      expect(places).toEqual([
+        { kind: "gentle_grade", start: 1000, length: 400 },
+        { kind: "sustained_climb", start: 1400, length: 1000 },
+        { kind: "sustained_descent", start: 2900, length: 1000 },
+        { kind: "short_climb", start: 4400, length: 200 },
+      ]);
+    });
+
+    it("should keep a short climb between two descents apart from both", () => {
+      // Arrange
+      const route = course(
+        at({ percent: -8, m: 600 }),
+        at({ percent: 5, m: 100 }),
+        at({ percent: -8, m: 600 })
+      );
+
+      // Act
+      const places = placesOf(route);
+
+      // Assert
+      expect(places).toEqual([
+        { kind: "sustained_descent", start: 0, length: 600 },
+        { kind: "short_climb", start: 600, length: 100 },
+        { kind: "sustained_descent", start: 700, length: 600 },
+      ]);
+    });
+
+    it("should never let two Stretches overlap on a road that keeps changing", () => {
+      // Arrange
+      const route = withJitter(
+        course(
+          at({ percent: 4, m: 300 }),
+          at({ percent: 7, m: 300 }),
+          at({ percent: 2, m: 150 }),
+          at({ percent: 8, m: 400 }),
+          at({ percent: -1, m: 200 }),
+          at({ percent: -6, m: 800 }),
+          at({ percent: -2, m: 150 }),
+          at({ percent: -7, m: 600 }),
+          at({ percent: 1.5, m: 600 }),
+          at({ percent: 3.5, m: 200 }),
+          at({ percent: 1.5, m: 300 }),
+          at({ percent: 12, m: 150 }),
+          flat({ m: 500 })
+        ),
+        { m: 0.5 }
+      );
+
+      // Act
+      const places = placesOf(route);
+
+      // Assert
+      const overlaps = places.filter((place, i) => {
+        const before = places[i - 1];
+        return before && place.start < before.start + before.length;
+      });
+      expect(places.length).toBeGreaterThan(1);
+      expect(overlaps).toEqual([]);
+    });
+
+    it("should find no Stretch on a flat road whose altitude jitters by 1 m", () => {
+      // Arrange
+      const route = withJitter(course(flat({ km: 5 })), { m: 1 });
+
+      // Act
+      const { stretches } = describeRoute(route);
+
+      // Assert
+      expect(stretches).toEqual([]);
+    });
+
+    it("should find one sustained climb in 2 km at 5 % whose altitude jitters by 1 m", () => {
+      // Arrange
+      const road = { start: 1000, length: 2000, gradient: 5 };
+      const tolerance = { metres: 100, gradient: 0.5 };
+      const route = withJitter(
+        course(flat({ km: 1 }), at({ percent: 5, km: 2 }), flat({ km: 1 })),
+        { m: 1 }
+      );
+
+      // Act
+      const { stretches } = describeRoute(route);
+      const [climb] = stretches;
+
+      // Assert
+      expect(stretches).toMatchObject([{ kind: "sustained_climb" }]);
+      expect(Math.abs((climb?.start ?? 0) - road.start)).toBeLessThanOrEqual(
+        tolerance.metres
+      );
+      expect(Math.abs((climb?.length ?? 0) - road.length)).toBeLessThanOrEqual(
+        tolerance.metres
+      );
+      expect(
+        Math.abs((climb?.averageGradient ?? 0) - road.gradient)
+      ).toBeLessThanOrEqual(tolerance.gradient);
+    });
+
+    it.each([
+      { percent: 3.5, kind: "sustained_climb" },
+      { percent: -3.5, kind: "sustained_descent" },
+    ])(
+      "should find one $kind in 2 km at $percent % whose altitude jitters by 1 m",
+      ({ percent, kind }) => {
+        // Arrange
+        const road = { length: 2000 };
+        const tolerance = { metres: 100 };
+        const route = withJitter(
+          course(flat({ m: 1337 }), at({ percent, km: 2 }), flat({ km: 1 })),
+          { m: 1 }
+        );
+
+        // Act
+        const { stretches } = describeRoute(route);
+
+        // Assert
+        expect(stretches).toMatchObject([{ kind }]);
+        expect(
+          Math.abs((stretches[0]?.length ?? 0) - road.length)
+        ).toBeLessThanOrEqual(tolerance.metres);
+      }
+    );
+
+    it("should read a climb with 50 m of flat road in it as one sustained climb", () => {
+      // Arrange
+      const route = course(
+        flat({ km: 1 }),
+        at({ percent: 6, m: 600 }),
+        flat({ m: 50 }),
+        at({ percent: 6, m: 600 }),
+        flat({ km: 1 })
+      );
+
+      // Act
+      const places = placesOf(route);
+
+      // Assert
+      expect(places).toEqual([
+        { kind: "sustained_climb", start: 1000, length: 1250 },
+      ]);
+    });
+
+    it("should read two climbs 300 m of flat road apart as two sustained climbs", () => {
+      // Arrange
+      const route = course(
+        at({ percent: 6, m: 600 }),
+        flat({ m: 300 }),
+        at({ percent: 6, m: 600 })
+      );
+
+      // Act
+      const places = placesOf(route);
+
+      // Assert
+      expect(places).toEqual([
+        { kind: "sustained_climb", start: 0, length: 600 },
+        { kind: "sustained_climb", start: 900, length: 600 },
+      ]);
+    });
+
+    it("should keep a sustained climb whole when joining the next rise would bring its average under 3 %", () => {
+      // Arrange
+      const route = course(
+        at({ percent: 3.2, m: 500 }),
+        flat({ m: 50 }),
+        at({ percent: 3.2, m: 100 }),
+        flat({ km: 1 })
+      );
+
+      // Act
+      const places = placesOf(route);
+
+      // Assert
+      expect(places).toEqual([
+        { kind: "sustained_climb", start: 0, length: 500 },
+      ]);
+    });
+
+    it("should report the steepest part of a climb as its maximum gradient", () => {
+      // Arrange
+      const route = course(
+        flat({ km: 1 }),
+        at({ percent: 4, km: 1 }),
+        at({ percent: 9, m: 200 }),
+        at({ percent: 4, m: 800 }),
+        flat({ km: 1 })
+      );
+
+      // Act
+      const { stretches } = describeRoute(route);
+
+      // Assert
+      expect(stretches).toEqual([
+        {
+          kind: "sustained_climb",
+          start: 1000,
+          length: 2000,
+          averageGradient: 4.5,
+          maxGradient: 9,
+        },
+      ]);
+    });
+
+    it("should find no Stretch on a climb whose relief is unknown", () => {
+      // Arrange
+      const route = withoutAltitude(
+        course(flat({ km: 1 }), at({ percent: 5, km: 2 })),
+        { from: 1500 }
+      );
+
+      // Act
+      const { relief, stretches } = describeRoute(route);
+
+      // Assert
+      expect(relief).toEqual({ status: "unknown" });
+      expect(stretches).toEqual([]);
     });
   });
 

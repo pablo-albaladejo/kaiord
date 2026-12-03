@@ -4,6 +4,7 @@ import { altitudeProfileOf } from "./altitude-profile";
 import { greatCircleDistance } from "./great-circle-distance";
 import type { RouteDescription } from "./route-description";
 import { routeReliefOf } from "./route-relief";
+import { stretchesOf } from "./route-stretches";
 import { LOOP_CLOSURE_M } from "./route-thresholds";
 
 const trackOf = (krd: KRD): KRDTrack => {
@@ -14,10 +15,12 @@ const trackOf = (krd: KRD): KRDTrack => {
 
 /**
  * Describes a Route from its KRD course alone: how long it is, whether it
- * is a loop, and how much it climbs. Pure: no I/O, no network, no clock.
+ * is a loop, how much it climbs, and its Stretches: the climbs, descents
+ * and gentle grades along it. Pure: no I/O, no network, no clock.
  *
  * Relief is `known` only when the track carries enough altitude to speak
- * for the whole Route; otherwise it is `unknown` and carries no figure.
+ * for the whole Route; otherwise it is `unknown`, carries no figure, and
+ * the Route has no Stretches.
  *
  * @throws {RouteDescriptionError} when the KRD is not a course, has no
  * `track`, or its total distance is zero.
@@ -39,9 +42,11 @@ export const describeRoute = (krd: KRD): RouteDescription => {
     throw createRouteDescriptionError("zero_distance");
   }
   const closure = greatCircleDistance(first, last);
+  const profile = altitudeProfileOf(track);
   return {
     distance,
     shape: closure <= LOOP_CLOSURE_M ? "loop" : "point_to_point",
-    relief: routeReliefOf(altitudeProfileOf(track), distance),
+    relief: routeReliefOf(profile, distance),
+    stretches: stretchesOf(profile),
   };
 };

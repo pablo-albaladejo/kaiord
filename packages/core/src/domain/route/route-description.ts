@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { routeStretchSchema } from "./route-stretch";
+
 /** A Route is a loop when it ends close to where it starts. */
 export const routeShapeSchema = z.enum(["loop", "point_to_point"]);
 
@@ -45,6 +47,8 @@ export const routeDescriptionSchema = z.object({
   distance: z.number().positive(),
   shape: routeShapeSchema,
   relief: routeReliefSchema,
+  /** in Route order, never overlapping; empty when relief is unknown */
+  stretches: z.array(routeStretchSchema),
 });
 
 export type RouteDescription = z.infer<typeof routeDescriptionSchema>;

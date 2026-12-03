@@ -22,6 +22,8 @@ export {
   routeReliefSchema,
   routeShapeSchema,
 } from "./route/route-description";
+export type { RouteStretch, StretchKind } from "./route/route-stretch";
+export { routeStretchSchema, stretchKindSchema } from "./route/route-stretch";
 export type {
   Activity,
   ActivitySummary,
