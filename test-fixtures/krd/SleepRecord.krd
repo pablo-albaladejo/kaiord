@@ -1,0 +1,30 @@
+{
+  "version": "2.0",
+  "type": "sleep_record",
+  "metadata": {
+    "created": "2026-01-15T07:00:00Z"
+  },
+  "extensions": {
+    "health": {
+      "sleep": {
+        "kind": "sleep",
+        "version": "2.0",
+        "startTime": "2026-01-14T23:00:00Z",
+        "endTime": "2026-01-15T07:00:00Z",
+        "totalDurationSeconds": 28800,
+        "stages": [
+          {
+            "stage": "light",
+            "startTime": "2026-01-14T23:00:00Z",
+            "durationSeconds": 18000
+          },
+          {
+            "stage": "deep",
+            "startTime": "2026-01-15T04:00:00Z",
+            "durationSeconds": 10800
+          }
+        ]
+      }
+    }
+  }
+}

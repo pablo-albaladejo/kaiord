@@ -40,6 +40,7 @@
 - **laps** (array): Lap/interval data
 - **records** (array): Time-series data points
 - **events** (array): Workout events (start, stop, pause, etc.)
+- **track** (array): The path of a Route, for type `"course"` (since v2.1, see [KRD v2.1 — Route Track](#krd-v21--route-track))
 - **extensions** (object): Format-specific extensions
 
 ## Metadata Object
@@ -687,6 +688,54 @@ When performing round-trip conversions (FIT → KRD → FIT), the following tole
 - **Heart Rate**: ±1 bpm
 - **Cadence**: ±1 rpm
 - **Distance**: ±1 meter
+
+## KRD v2.1 — Route Track
+
+KRD v2.1 lets a KRD of type `course` carry the path of a Route in a
+top-level `track`. It is an addition: every v1.0 and v2.0 file stays valid
+unchanged, and a v2.1 document without `track` is valid. The decision and
+the options discarded are recorded in ADR 0007, "A Route's path is part of
+the KRD standard".
+
+```json
+{
+  "version": "2.1",
+  "type": "course",
+  "metadata": { "created": "2026-01-15T10:00:00Z", "sport": "cycling" },
+  "track": [
+    { "lat": 40.0, "lon": -3.0, "distance": 0, "altitude": 600 },
+    { "lat": 40.001, "lon": -3.0, "distance": 111.2, "altitude": 604.5 },
+    { "lat": 40.002, "lon": -3.0, "distance": 222.4 }
+  ]
+}
+```
+
+### Track point fields
+
+- **lat** (number, required): Latitude in degrees, from -90 to 90
+- **lon** (number, required): Longitude in degrees, from -180 to 180
+- **distance** (number, required): Cumulative meters from the first point
+- **altitude** (number, optional): Meters. Omitted when the source has
+  none, never written as `0`
+
+A point has no time. A planned Route was never ridden, so there are no
+times to store. This is why `records` is not used for a Route's path:
+every record requires a `timestamp`.
+
+### Rules
+
+- `track` has two or more points, in the order they are travelled.
+- `distance` never decreases from one point to the next. Two points may
+  share a distance.
+- A document that carries `track` declares version `"2.1"` or later.
+- The six health types never carry `track`.
+
+A validation error names the point and the field, for example the path
+`track`, `1`, `lat` for a latitude out of range in the second point.
+
+The published JSON Schema (`packages/core/schema/krd.json`) describes
+`track` and its point fields. It cannot express the last three rules;
+`krdSchema` in `@kaiord/core` enforces them.
 
 ## KRD v2.0 — Health Domain Extension
 

@@ -124,4 +124,8 @@ Sources: the four `Health*.fit` files come from a Garmin Connect "Export Your Da
 
 ### KRD Files (~20KB)
 
-- Corresponding .krd files for all formats above
+- Corresponding .krd files for all formats above (format version 1.0)
+- `SleepRecord.krd` — synthetic format version 2.0 health document (`sleep_record`)
+- `CourseTrack.krd` — synthetic format version 2.1 `course` carrying a `track` of four points, one without altitude
+
+`packages/core/src/domain/schemas/krd/track.test.ts` validates every `.krd` file here against `krdSchema` and fails if a format version has no stored fixture.
