@@ -14,6 +14,11 @@ export {
   createMissingMaxHeartRateError,
   MissingMaxHeartRateError,
 } from "./missing-max-heart-rate-error";
+export type { RouteDescriptionRejection } from "./route-errors";
+export {
+  createRouteDescriptionError,
+  RouteDescriptionError,
+} from "./route-errors";
 export {
   createServiceApiError,
   createServiceAuthError,
