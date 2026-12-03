@@ -55,6 +55,31 @@ _Avoid_: Session, completed workout, recorded activity
 A Workout kept to be reused on other Days.
 _Avoid_: Library item, saved workout
 
+### Routes
+
+**Route**:
+A path on real roads that an athlete can ride from start to end, kept with a description of its terrain. An athlete's Routes have no collective name: the athlete reads "Your routes" ("Tus rutas").
+_Avoid_: Course, track, itinerary, route library
+
+**Known route**:
+A Route the athlete has already ridden at least once, as the athlete says. Every Stretch of a Known route counts as known.
+The athlete reads "Known" ("Conocida").
+_Avoid_: Familiar, favourite, done
+
+**Stretch**:
+A continuous part of a Route with one character of its own, such as a climb or a descent.
+The athlete reads "Stretch" in English and "Tramo" in Spanish.
+_Avoid_: Segment, section
+
+**Terrain trait**:
+One characteristic of a Route or a Stretch, taken from a closed list, such as a sustained climb, tight turns or low traffic. Some are worked out from the Route itself and others are stated by the athlete.
+The athlete reads "Trait" in English and "Rasgo" in Spanish.
+_Avoid_: Tag, label, relief, topography, feature
+
+**Terrain demand**:
+What the training of a Day asks of a Route: how long it should take and which Terrain traits it needs.
+_Avoid_: Requirement, brief, criteria, filter
+
 ### What the athlete reads
 
 A Workout shows exactly one of three states, and nothing else about its internals:
@@ -82,10 +107,12 @@ A Connection either works, in which case no notice is shown, or shows one of fou
 One verb per goal:
 
 **Create**: start a new Workout. _Avoid_: Add, new
+**Add**: put a Route into the athlete's Routes from a file. Used for Routes only. _Avoid_: Import, upload, create
 **Schedule**: place a Workout or a Template on a Day. _Avoid_: Plan, set
 **Send**: put a Workout on the watch. _Avoid_: Push, upload, export
 **Save as template**: keep a Workout as a Template. _Avoid_: Save to library
 **Match**: pair a Coaching Activity with a Workout or an Activity. _Avoid_: Link
+**Suggest**: propose Routes that fit the training of a Day, taken from its Coaching Activity when there is one and from its Workout otherwise. _Avoid_: Match, recommend, pair
 **Connect**: authorise a Connection to a Platform. _Avoid_: Link, pair
 **Import**: bring data into the Kaiord App, where it is kept on the athlete's device and appears on its Days. _Avoid_: Upload, load, sync
 **Export**: take data out of Kaiord as a file. _Avoid_: Download, send, back up
