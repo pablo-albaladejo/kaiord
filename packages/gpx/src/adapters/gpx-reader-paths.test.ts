@@ -10,6 +10,7 @@ import {
   rte,
   rteptAt,
   trk,
+  trkpt,
   trkptAt,
   trkseg,
 } from "../test-utils/build-gpx";
@@ -128,6 +129,22 @@ describe("GPX reader: routes, joined parts and missing altitude", () => {
       expect(track[1]?.altitude).toBe(HIGH);
     }
   );
+
+  it("should measure a step across the antimeridian the short way round", async () => {
+    // Arrange
+    const twoThousandthsOfADegreeOnTheEquator = 222.39;
+    const [justWest, justEast] = ["179.999", "-179.999"];
+    const file = gpx(trk(trkseg(trkpt("0", justWest), trkpt("0", justEast))));
+
+    // Act
+    const track = await read(file);
+
+    // Assert
+    expect(track[1]?.distance).toBeCloseTo(
+      twoThousandthsOfADegreeOnTheEquator,
+      1
+    );
+  });
 
   it("should report how many joins jump over 200 m and still read the file", async () => {
     // Arrange

@@ -29,6 +29,14 @@ const WARNING = {
     "Lossy conversion: GPX descriptions and metadata beyond the name are not carried into the course",
   extensions:
     "Lossy conversion: GPX extensions are not carried into the course",
+  route:
+    "Lossy conversion: GPX routes beside a track are not carried into the course",
+  unreadable_elevation:
+    "Lossy conversion: GPX elevations that are not a number are not carried into the course",
+  other_names:
+    "Lossy conversion: GPX track and route names other than the course name are not carried into the course",
+  unreadable_time:
+    "Lossy conversion: GPX metadata times that cannot be read are not carried into the course",
 };
 
 const warningsFor = async (file: string): Promise<unknown[][]> => {
@@ -84,6 +92,32 @@ describe("GPX reader: what it leaves behind", () => {
       gpx(trk(`<trkseg>${A}${B}<extensions><a>1</a></extensions></trkseg>`)),
     ],
     ["extensions", gpx(rte(rteptAt(0, EXT), rteptAt(1)))],
+    ["route", gpx(PATH + rte(...ROUTE))],
+    ["route", gpx(rte(...ROUTE) + PATH + rte(...ROUTE))],
+    [
+      "unreadable_elevation",
+      gpx(
+        trk(trkseg(trkptAt(0, "<ele></ele>"), trkptAt(1, "<ele>high</ele>")))
+      ),
+    ],
+    ["unreadable_elevation", gpx(rte(rteptAt(0, "<ele/>"), rteptAt(1)))],
+    [
+      "other_names",
+      gpx(
+        `<metadata><name>Loop</name></metadata>${trk("<name>Morning</name>", trkseg(A, B))}`
+      ),
+    ],
+    [
+      "other_names",
+      gpx(
+        trk("<name>One</name>", trkseg(A, B)) +
+          trk("<name>Two</name>", trkseg(B, trkptAt(2)))
+      ),
+    ],
+    [
+      "unreadable_time",
+      gpx(`<metadata><time>last Tuesday</time></metadata>${PATH}`),
+    ],
   ] as const)(
     "should report dropped %s once as a lossy conversion and nothing else",
     async (kind, file) => {
@@ -125,6 +159,32 @@ describe("GPX reader: what it leaves behind", () => {
   it("should warn about nothing when the file has only what a course carries", async () => {
     // Arrange
     const file = loadGpxFixture("TrackWithAltitude.gpx");
+
+    // Act
+    const warnings = await warningsFor(file);
+
+    // Assert
+    expect(warnings).toEqual([]);
+  });
+
+  it("should warn about nothing when the track repeats the name of the file", async () => {
+    // Arrange
+    const file = gpx(
+      `<metadata><name>Loop</name></metadata>${trk("<name>Loop</name>", trkseg(A, B))}`
+    );
+
+    // Act
+    const warnings = await warningsFor(file);
+
+    // Assert
+    expect(warnings).toEqual([]);
+  });
+
+  it("should warn about nothing when the file states its time with an offset", async () => {
+    // Arrange
+    const file = gpx(
+      `<metadata><time>2024-05-01T10:00:00+02:00</time></metadata>${PATH}`
+    );
 
     // Act
     const warnings = await warningsFor(file);

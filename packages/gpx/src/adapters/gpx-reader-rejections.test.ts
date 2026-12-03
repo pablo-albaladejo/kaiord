@@ -1,4 +1,4 @@
-import { fromText } from "@kaiord/core";
+import { fromText, GpxParsingError } from "@kaiord/core";
 import { createMockLogger } from "@kaiord/core/test-utils";
 import { describe, expect, it } from "vitest";
 
@@ -12,7 +12,6 @@ import {
   trkptAt,
   trkseg,
 } from "../test-utils/build-gpx";
-import { GpxParsingError } from "./gpx-errors";
 import { MAX_GPX_CHARACTERS, MAX_GPX_POINTS } from "./gpx-limits";
 import { createGpxReader } from "./gpx-reader";
 
@@ -105,17 +104,6 @@ describe("GPX reader: files it refuses", () => {
       trkpt("40", "-200"),
       /point 2 has longitude -200, outside -180 to 180/,
     ],
-    [
-      "latitude",
-      trkpt("north", "-3"),
-      /point 2 has latitude "north", which is not a number/,
-    ],
-    [
-      "longitude",
-      trkpt("40", ""),
-      /point 2 has longitude "", which is not a number/,
-    ],
-    ["latitude", `<trkpt lon="-3"></trkpt>`, /point 2 has no latitude/],
   ])(
     "should reject an out-of-range coordinate naming the %s",
     async (_name, bad, message) => {
@@ -128,6 +116,35 @@ describe("GPX reader: files it refuses", () => {
       // Assert
       expect(error).toBeInstanceOf(GpxParsingError);
       expect(error).toMatchObject({ reason: "coordinate_out_of_range" });
+      expect((error as Error).message).toMatch(message);
+    }
+  );
+
+  it.each([
+    [
+      "latitude that is not a number",
+      trkpt("north", "-3"),
+      /point 2 has latitude "north", which is not a number/,
+    ],
+    [
+      "longitude that is empty",
+      trkpt("40", ""),
+      /point 2 has longitude "", which is not a number/,
+    ],
+    ["missing latitude", `<trkpt lon="-3"></trkpt>`, /point 2 has no latitude/],
+    ["missing longitude", `<trkpt lat="40"/>`, /point 2 has no longitude/],
+  ])(
+    "should reject a %s as an invalid coordinate, not one out of range",
+    async (_name, bad, message) => {
+      // Arrange
+      const file = gpx(trk(trkseg(trkptAt(0), bad, trkptAt(2))));
+
+      // Act
+      const error = await rejection(file);
+
+      // Assert
+      expect(error).toBeInstanceOf(GpxParsingError);
+      expect(error).toMatchObject({ reason: "invalid_coordinate" });
       expect((error as Error).message).toMatch(message);
     }
   );

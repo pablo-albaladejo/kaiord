@@ -1,0 +1,5 @@
+---
+"@kaiord/gpx": minor
+---
+
+The GPX reader no longer refuses a file for its `metadata/time`: a time with an offset (`2024-05-01T10:00:00+02:00`) is converted to UTC, and one that cannot be read is treated as absent. The point limit counts only the points that will be read (track points, or route points when the file has no track point) and ignores points inside a comment or character data. Four more kinds of content are reported as a lossy conversion instead of being dropped silently: a route beside a track (`route`), an elevation that is empty or not a number (`unreadable_elevation`), a track or route name that differs from the course's name (`other_names`) and a metadata time that cannot be read (`unreadable_time`). A coordinate that is missing or not a number is refused with the new reason `invalid_coordinate`; `coordinate_out_of_range` now means only that. Distances are computed with `greatCircleDistance` from `@kaiord/core` (mean Earth radius 6 371 008.8 m instead of 6 371 000 m, a change of about 1.4 mm per kilometre). `GpxParsingError` now lives in `@kaiord/core` and is still exported from `@kaiord/gpx`.

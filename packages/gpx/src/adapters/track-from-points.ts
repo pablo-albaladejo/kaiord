@@ -1,7 +1,7 @@
 import type { KRDTrack } from "@kaiord/core";
+import { greatCircleDistance } from "@kaiord/core";
 
 import type { GpxPoint } from "./gpx-point";
-import { haversineMeters } from "./haversine";
 
 export const JUMP_METERS = 200;
 
@@ -19,7 +19,7 @@ export const convertGpxPartsToTrack = (parts: GpxPoint[][]): JoinedTrack => {
   let before: GpxPoint | undefined;
   for (const part of parts) {
     part.forEach((point, i) => {
-      const step = before ? haversineMeters(before, point) : 0;
+      const step = before ? greatCircleDistance(before, point) : 0;
       if (i === 0 && step > JUMP_METERS) jumps += 1;
       distance += step;
       track.push({ ...point, distance });

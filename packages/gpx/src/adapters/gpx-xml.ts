@@ -1,6 +1,5 @@
+import { createGpxParsingError } from "@kaiord/core";
 import { XMLParser } from "fast-xml-parser";
-
-import { createGpxParsingError } from "./gpx-errors";
 
 export type XmlNode = Record<string, unknown>;
 

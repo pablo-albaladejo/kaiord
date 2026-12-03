@@ -1,6 +1,5 @@
 import type { KRDTrack } from "@kaiord/core";
-
-import { createGpxParsingError } from "./gpx-errors";
+import { createGpxParsingError } from "@kaiord/core";
 
 /** A course is a path: at least two points, and some length between them. */
 export const assertIsAPath = (track: KRDTrack): void => {

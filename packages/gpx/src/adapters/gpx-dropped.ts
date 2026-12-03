@@ -1,9 +1,17 @@
+import { hasOtherNames } from "./gpx-name";
+import type { GpxPaths } from "./gpx-paths";
+import { hasUnreadableElevation } from "./gpx-point";
+import { readGpxTime } from "./gpx-time";
 import type { XmlGpx } from "./gpx-xml";
 
 /** The kinds of GPX content a course does not carry, in reporting order. */
 export const DROPPED_KINDS = [
   "waypoints",
+  "route",
   "point_times",
+  "unreadable_elevation",
+  "other_names",
+  "unreadable_time",
   "metadata",
   "extensions",
 ] as const;
@@ -30,7 +38,13 @@ const hasOther = (node: unknown, known: Set<string>): boolean =>
     (key) => !key.startsWith("@_") && key !== "#text" && !known.has(key)
   );
 
-export const findDroppedKinds = (gpx: XmlGpx): DroppedKind[] => {
+const hasUnreadableTime = ({ metadata }: XmlGpx): boolean =>
+  has(metadata, "time") && readGpxTime(metadata?.time) === undefined;
+
+export const findDroppedKinds = (
+  gpx: XmlGpx,
+  { groups, ignoresRoute }: GpxPaths
+): DroppedKind[] => {
   const paths: unknown[] = [...(gpx.trk ?? []), ...(gpx.rte ?? [])];
   const segments: unknown[] = (gpx.trk ?? []).flatMap((t) => t.trkseg ?? []);
   const points: unknown[] = [
@@ -42,7 +56,11 @@ export const findDroppedKinds = (gpx: XmlGpx): DroppedKind[] => {
   const holders = [gpx, gpx.metadata, ...paths, ...segments, ...points];
   const present: Record<DroppedKind, boolean> = {
     waypoints: has(gpx, "wpt"),
+    route: ignoresRoute,
     point_times: points.some((point) => has(point, "time")),
+    unreadable_elevation: groups.some((g) => g.some(hasUnreadableElevation)),
+    other_names: hasOtherNames(gpx),
+    unreadable_time: hasUnreadableTime(gpx),
     metadata:
       hasOther(gpx.metadata, KNOWN.metadata) ||
       paths.some((path) => hasOther(path, KNOWN.path)) ||
