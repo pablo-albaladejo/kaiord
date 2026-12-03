@@ -9,6 +9,19 @@ export type {
   ManagedDataType,
 } from "./managed-data-type";
 export { MANAGED_DATA_REGISTRY, managedDataTypes } from "./managed-data-type";
+export { describeRoute } from "./route/describe-route";
+export type {
+  ReliefClass,
+  RouteDescription,
+  RouteRelief,
+  RouteShape,
+} from "./route/route-description";
+export {
+  reliefClassSchema,
+  routeDescriptionSchema,
+  routeReliefSchema,
+  routeShapeSchema,
+} from "./route/route-description";
 export type {
   Activity,
   ActivitySummary,
@@ -144,13 +157,18 @@ export {
   STEP_NOTE_MAX,
 } from "./step-note";
 export { isRepetitionBlock } from "./type-guards";
-export type { ToleranceViolation, ValidationError } from "./types/errors";
+export type {
+  RouteDescriptionRejection,
+  ToleranceViolation,
+  ValidationError,
+} from "./types/errors";
 export {
   createFitParsingError,
   createGarminParsingError,
   createKrdValidationError,
   createMissingFtpError,
   createMissingMaxHeartRateError,
+  createRouteDescriptionError,
   createServiceApiError,
   createServiceAuthError,
   createTcxParsingError,
@@ -163,6 +181,7 @@ export {
   KrdValidationError,
   MissingFtpError,
   MissingMaxHeartRateError,
+  RouteDescriptionError,
   ServiceApiError,
   ServiceAuthError,
   TcxParsingError,

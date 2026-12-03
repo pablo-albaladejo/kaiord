@@ -17,13 +17,14 @@ Pure domain layer: Zod schemas and inferred types for the KRD canonical format, 
 
 ## Subdirectories
 
-| Directory     | Purpose                                                                                                                                      |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `schemas/`    | All Zod schemas (KRD envelope, workout, duration, target, sport enums, target-value subtypes) (see `schemas/AGENTS.md`)                      |
-| `converters/` | Domain-level pure converters: `convertLengthToMeters`, `createWorkoutKRD` (see `converters/AGENTS.md`)                                       |
-| `validation/` | `validateKrd`, `extractWorkout`, `createSchemaValidator`, `createToleranceChecker`, `mapZodErrors` (see `validation/AGENTS.md`)              |
-| `zones/`      | Coggan 7-band power-zone-to-%FTP mapping and inverse, with strict `RangeError` semantics (see `zones/AGENTS.md`)                             |
-| `types/`      | Error classes (`FitParsingError`, `KrdValidationError`, `ToleranceExceededError`, …) with dual class/factory exports (see `types/AGENTS.md`) |
+| Directory     | Purpose                                                                                                                                                                                                                                                                                                                             |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `schemas/`    | All Zod schemas (KRD envelope, workout, duration, target, sport enums, target-value subtypes) (see `schemas/AGENTS.md`)                                                                                                                                                                                                             |
+| `converters/` | Domain-level pure converters: `convertLengthToMeters`, `createWorkoutKRD` (see `converters/AGENTS.md`)                                                                                                                                                                                                                              |
+| `validation/` | `validateKrd`, `extractWorkout`, `createSchemaValidator`, `createToleranceChecker`, `mapZodErrors` (see `validation/AGENTS.md`)                                                                                                                                                                                                     |
+| `zones/`      | Coggan 7-band power-zone-to-%FTP mapping and inverse, with strict `RangeError` semantics (see `zones/AGENTS.md`)                                                                                                                                                                                                                    |
+| `route/`      | `describeRoute(krd)`: a KRD course in, the Route's distance, shape and relief out. Every threshold lives in `route-thresholds.ts`; `altitude-profile.ts` gives the 25 m altitude profile later Stretch and Terrain trait code builds on. Tested only through `describeRoute`, with courses from `tests/helpers/synthetic-course.ts` |
+| `types/`      | Error classes (`FitParsingError`, `KrdValidationError`, `ToleranceExceededError`, …) with dual class/factory exports (see `types/AGENTS.md`)                                                                                                                                                                                        |
 
 ## For AI Agents
 
