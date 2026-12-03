@@ -19,6 +19,7 @@ The full error-class taxonomy plus the `ValidationError` / `ToleranceViolation` 
 | `garmin-errors.ts`    | `GarminParsingError` + factory. Thrown by `@kaiord/garmin` (GCN) and `@kaiord/garmin-connect` JSON parsing.                                                         |
 | `service-errors.ts`   | `ServiceAuthError` (auth failure) and `ServiceApiError` (with optional `statusCode`) + factories. Thrown by remote `WorkoutService` impls.                          |
 | `krd-errors.ts`       | `KrdValidationError` + factory — the universal validation failure type. Carries `ValidationError[]`. Thrown by `validateKrd`, `extractWorkout`, `createWorkoutKRD`. |
+| `route-errors.ts`     | `RouteDescriptionError` + factory. Carries a `reason` (`not_a_course`, `missing_track`, `zero_distance`). Thrown by `describeRoute`.                                |
 | `tolerance-errors.ts` | `ToleranceExceededError` + factory — carries `ToleranceViolation[]`. Thrown when round-trip tolerances fail.                                                        |
 
 ## For AI Agents

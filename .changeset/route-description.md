@@ -1,0 +1,5 @@
+---
+"@kaiord/core": minor
+---
+
+`describeRoute(krd)` describes a Route from its KRD course alone, with no I/O: total `distance` in metres, `shape` (`loop` when the course ends within 200 m of its start, otherwise `point_to_point`) and `relief`. Relief is `known` only when at least 95 % of the track points have altitude and no part of the Route longer than 200 m lacks it (shorter gaps are filled by linear interpolation along distance); it then carries `gain` and `loss` in metres, accumulated over altitude resampled every 25 m with a 3 m hysteresis so jitter on a flat road adds up to nothing, plus `gainPerKm` and one `class`: `flat` under 5 m/km, `rolling` from 5, `hilly` from 10, `mountainous` from 15. Otherwise relief is `unknown` and carries no figure. A KRD that is not a course, a course without a `track` and a course of zero total distance are rejected with a `RouteDescriptionError` whose `reason` names the rule. `routeDescriptionSchema`, `routeReliefSchema`, `routeShapeSchema`, `reliefClassSchema` and their types are exported.
