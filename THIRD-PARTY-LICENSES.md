@@ -46,7 +46,7 @@ pnpm run licenses:text
 
 | Package      | Version | Homepage                                   |
 | ------------ | ------- | ------------------------------------------ |
-| fast-uri     | 4.2.2   | https://github.com/fastify/fast-uri        |
+| fast-uri     | 4.2.4   | https://github.com/fastify/fast-uri        |
 | qs           | 6.16.1  | https://github.com/ljharb/qs               |
 | tough-cookie | 6.0.0   | https://github.com/salesforce/tough-cookie |
 
@@ -54,9 +54,9 @@ pnpm run licenses:text
 
 | Package     | Version | Homepage                                        |
 | ----------- | ------- | ----------------------------------------------- |
-| glob        | 13.0.6  | https://github.com/isaacs/node-glob#readme      |
-| lru-cache   | 11.2.6  | https://github.com/isaacs/node-lru-cache#readme |
-| minimatch   | 10.2.4  | https://github.com/isaacs/minimatch#readme      |
+| glob        | 13.0.7  | https://github.com/isaacs/node-glob#readme      |
+| lru-cache   | 11.5.3  | https://github.com/isaacs/node-lru-cache#readme |
+| minimatch   | 10.2.6  | https://github.com/isaacs/minimatch#readme      |
 | minipass    | 7.1.3   | https://github.com/isaacs/minipass#readme       |
 | path-scurry | 2.0.2   | https://github.com/isaacs/path-scurry#readme    |
 
@@ -101,7 +101,7 @@ Garmin's own license, not an open-source license: https://github.com/garmin/fit-
 | @floating-ui/dom                       | 1.8.0               | https://floating-ui.com                                                          |
 | @floating-ui/react-dom                 | 2.1.9               | https://floating-ui.com/docs/react-dom                                           |
 | @floating-ui/utils                     | 0.2.12              | https://floating-ui.com                                                          |
-| @hono/node-server                      | 2.1.5               | https://github.com/honojs/node-server                                            |
+| @hono/node-server                      | 2.1.11              | https://github.com/honojs/node-server                                            |
 | @modelcontextprotocol/sdk              | 1.32.1              | https://modelcontextprotocol.io                                                  |
 | @noble/hashes                          | 2.4.0               | https://paulmillr.com/noble/                                                     |
 | @nodable/entities                      | 3.1.0               | https://github.com/nodable/val-parsers#readme                                    |
@@ -166,7 +166,7 @@ Garmin's own license, not an open-source license: https://github.com/garmin/fit-
 | cookie                                 | 0.7.2               | https://github.com/jshttp/cookie#readme                                          |
 | cookie-signature                       | 1.2.2               | https://github.com/visionmedia/node-cookie-signature#readme                      |
 | cors                                   | 2.8.6               | https://github.com/expressjs/cors#readme                                         |
-| cross-spawn                            | 7.0.6               | https://github.com/moxystudio/node-cross-spawn                                   |
+| cross-spawn                            | 7.1.2               | https://github.com/moxystudio/node-cross-spawn                                   |
 | csstype                                | 3.2.3               | https://github.com/frenic/csstype#readme                                         |
 | debug                                  | 4.4.3               | https://github.com/debug-js/debug#readme                                         |
 | depd                                   | 2.0.0               | https://github.com/dougwilson/nodejs-depd#readme                                 |
@@ -187,8 +187,8 @@ Garmin's own license, not an open-source license: https://github.com/garmin/fit-
 | express                                | 5.3.0               | https://expressjs.com/                                                           |
 | express-rate-limit                     | 8.7.1               | https://github.com/express-rate-limit/express-rate-limit                         |
 | fast-deep-equal                        | 3.1.3               | https://github.com/epoberezkin/fast-deep-equal#readme                            |
-| fast-xml-builder                       | 1.3.1               | https://github.com/NaturalIntelligence/fast-xml-builder#readme                   |
-| fast-xml-parser                        | 5.11.2              | https://github.com/NaturalIntelligence/fast-xml-parser#readme                    |
+| fast-xml-builder                       | 1.3.2               | https://github.com/NaturalIntelligence/fast-xml-builder#readme                   |
+| fast-xml-parser                        | 5.12.1              | https://github.com/NaturalIntelligence/fast-xml-parser#readme                    |
 | fecha                                  | 4.2.3               | https://github.com/taylorhakes/fecha                                             |
 | finalhandler                           | 2.1.1               | https://github.com/pillarjs/finalhandler#readme                                  |
 | fn.name                                | 1.1.0               | https://github.com/3rd-Eden/fn.name                                              |
@@ -202,7 +202,7 @@ Garmin's own license, not an open-source license: https://github.com/garmin/fit-
 | gopd                                   | 1.2.0               | https://github.com/ljharb/gopd#readme                                            |
 | has-symbols                            | 1.1.0               | https://github.com/ljharb/has-symbols#readme                                     |
 | hasown                                 | 2.0.4               | https://github.com/inspect-js/hasOwn#readme                                      |
-| hono                                   | 4.13.13             | https://hono.dev                                                                 |
+| hono                                   | 4.13.23             | https://hono.dev                                                                 |
 | html-parse-stringify                   | 4.0.1               | https://github.com/i18next/html-parse-stringify                                  |
 | http-errors                            | 2.0.1               | https://github.com/jshttp/http-errors#readme                                     |
 | i18next                                | 26.4.7              | https://www.i18next.com                                                          |
@@ -213,7 +213,7 @@ Garmin's own license, not an open-source license: https://github.com/garmin/fit-
 | is-promise                             | 4.0.0               | https://github.com/then/is-promise#readme                                        |
 | is-stream                              | 2.0.1               | https://github.com/sindresorhus/is-stream#readme                                 |
 | is-unicode-supported                   | 2.1.0               | https://github.com/sindresorhus/is-unicode-supported#readme                      |
-| is-unsafe                              | 2.0.2               | https://github.com/NaturalIntelligence/is-unsafe#readme                          |
+| is-unsafe                              | 2.0.3               | https://github.com/NaturalIntelligence/is-unsafe#readme                          |
 | jose                                   | 6.2.12              | https://github.com/panva/jose                                                    |
 | json-schema-traverse                   | 1.0.0               | https://github.com/epoberezkin/json-schema-traverse#readme                       |
 | kuler                                  | 2.0.0               | https://github.com/3rd-Eden/kuler                                                |
