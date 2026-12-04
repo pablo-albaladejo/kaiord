@@ -6,6 +6,7 @@ import {
   gpx,
   rte,
   rtept,
+  rteptAt,
   trk,
   trkpt,
   trkptAt,
@@ -78,6 +79,58 @@ describe("GPX reader: which points count against the limit", () => {
     // Arrange
     const stray = trk(trkptAt(0));
     const file = gpx(stray + rte(rtept("40", "-3").repeat(OVER_THE_LIMIT)));
+
+    // Act
+    const reason = await reasonOf(file);
+
+    // Assert
+    expect(reason).toBe("too_many_points");
+  });
+
+  it("should not count track points that sit outside any track segment", async () => {
+    // Arrange
+    const unparseablePoint = trkpt("999", "999");
+    const notPath = `<extensions>${unparseablePoint.repeat(OVER_THE_LIMIT)}</extensions>`;
+    const file = gpx(rte(rteptAt(0), rteptAt(1)) + notPath);
+
+    // Act
+    const krd = await fromText(file, reader);
+
+    // Assert
+    expect(krd.track).toHaveLength(2);
+  });
+
+  it("should refuse too many route points before the XML is parsed, whatever stray track point the file has", async () => {
+    // Arrange
+    const stray = trk(trkptAt(0));
+    const routes = rte(rtept("40", "-3").repeat(OVER_THE_LIMIT));
+    const neverParses = `<gpx version="1.1">${stray}${routes}<!-- unfinished`;
+
+    // Act
+    const reason = await reasonOf(neverParses);
+
+    // Assert
+    expect(reason).toBe("too_many_points");
+  });
+
+  it("should count namespace-prefixed points before the XML is parsed", async () => {
+    // Arrange
+    const point = `<g:trkpt lat="40" lon="-3"/>`;
+    const points = point.repeat(OVER_THE_LIMIT);
+    const neverParses = `<g:gpx xmlns:g="http://www.topografix.com/GPX/1/1"><g:trk><g:trkseg>${points}<!-- unfinished`;
+
+    // Act
+    const reason = await reasonOf(neverParses);
+
+    // Assert
+    expect(reason).toBe("too_many_points");
+  });
+
+  it("should refuse too many points that a stray quote in the document type declaration hides from the scan of the text", async () => {
+    // Arrange
+    const unparseablePoint = trkpt("999", "999");
+    const hidden = trk(trkseg(unparseablePoint.repeat(OVER_THE_LIMIT)));
+    const file = `<!DOCTYPE gpx [ ' ]><gpx version="1.1">${hidden}</gpx>`;
 
     // Act
     const reason = await reasonOf(file);

@@ -5,7 +5,12 @@ import { convertGpxToCourse } from "./course-from-gpx";
 import { readGpxDocument } from "./gpx-document";
 import type { DroppedKind } from "./gpx-dropped";
 import { findDroppedKinds } from "./gpx-dropped";
-import { assertFewEnoughPoints, assertWithinGpxLimits } from "./gpx-limits";
+import {
+  assertFewEnoughPoints,
+  assertGpxSize,
+  assertOutlineWithinLimit,
+} from "./gpx-limits";
+import { outlineGpx } from "./gpx-outline";
 import { assertIsAPath } from "./gpx-path-checks";
 import { chooseGpxPaths } from "./gpx-paths";
 import { parseGpxXml } from "./gpx-xml";
@@ -26,8 +31,10 @@ export const createGpxReader = (logger?: Logger): TextReader => {
   const log = logger ?? createConsoleLogger();
   return async (xml: string): Promise<KRD> => {
     log.debug("Parsing GPX file", { xmlLength: xml.length });
-    assertWithinGpxLimits(xml);
-    const gpx = parseGpxXml(xml);
+    assertGpxSize(xml);
+    const outline = outlineGpx(xml);
+    assertOutlineWithinLimit(outline);
+    const gpx = parseGpxXml(xml, outline);
     const paths = chooseGpxPaths(gpx);
     assertFewEnoughPoints(paths.groups);
     const document = readGpxDocument(gpx, paths);
