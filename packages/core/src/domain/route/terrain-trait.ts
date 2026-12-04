@@ -27,15 +27,33 @@ export type TerrainTraitId = z.infer<typeof terrainTraitIdSchema>;
 export const TERRAIN_TRAIT_IDS: readonly TerrainTraitId[] =
   terrainTraitIdSchema.options;
 
-/**
- * One Terrain trait of a Route. `measure` is present only on a trait that
- * needs one: for a kind of Stretch it is the length in meters of the
- * longest Stretch of that kind, and for `tight_turns` it is how many there
- * are. A relief class has none.
- */
-export const terrainTraitSchema = z.object({
-  id: terrainTraitIdSchema,
-  measure: z.number().positive().optional(),
+/** A relief class says everything by being there: it has no measure. */
+const reliefTraitSchema = z.object({
+  id: reliefClassSchema,
+  measure: z.never().optional(),
 });
+
+const stretchTraitSchema = z.object({
+  id: stretchKindSchema,
+  /** meters: the length of the longest Stretch of that kind */
+  measure: z.number().positive(),
+});
+
+const turnsTraitSchema = z.object({
+  id: z.literal("tight_turns"),
+  /** how many tight turns the Route has */
+  measure: z.number().int().positive(),
+});
+
+/**
+ * One Terrain trait of a Route. Which `measure` it carries depends on its
+ * identifier: a kind of Stretch always has one, `tight_turns` always has a
+ * whole one, and a relief class never has one.
+ */
+export const terrainTraitSchema = z.discriminatedUnion("id", [
+  reliefTraitSchema,
+  stretchTraitSchema,
+  turnsTraitSchema,
+]);
 
 export type TerrainTrait = z.infer<typeof terrainTraitSchema>;

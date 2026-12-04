@@ -25,6 +25,7 @@ export {
 } from "./route/route-description";
 export type { RouteStretch, StretchKind } from "./route/route-stretch";
 export { routeStretchSchema, stretchKindSchema } from "./route/route-stretch";
+export { MAX_ROUTE_LENGTH_M } from "./route/route-thresholds";
 export type { TerrainTrait, TerrainTraitId } from "./route/terrain-trait";
 export {
   TERRAIN_TRAIT_IDS,

@@ -2,7 +2,7 @@ import type { RunSearch } from "./gradient-band";
 import { holds, stepsOf } from "./gradient-band";
 import type { Span } from "./profile-gradient";
 import { gradientBetween } from "./profile-gradient";
-import { GRADIENT_SMOOTHING_STEPS } from "./route-thresholds";
+import { GRADIENT_SMOOTHING_STEPS } from "./stretch-thresholds";
 
 const stepHolds = (search: RunSearch, step: number): boolean => {
   const { profile, band, taken } = search;

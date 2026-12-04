@@ -5,7 +5,7 @@ import { greatCircleDistance } from "./great-circle-distance";
 import type { RouteDescription } from "./route-description";
 import { routeReliefOf } from "./route-relief";
 import { stretchesOf } from "./route-stretches";
-import { LOOP_CLOSURE_M } from "./route-thresholds";
+import { LOOP_CLOSURE_M, MAX_ROUTE_LENGTH_M } from "./route-thresholds";
 import { TERRAIN_TRAIT_LIST_VERSION } from "./terrain-trait";
 import { terrainTraitsOf } from "./terrain-traits";
 import { countTightTurns } from "./tight-turns";
@@ -32,7 +32,8 @@ const trackOf = (krd: KRD): KRDTrack => {
  * relief is unknown.
  *
  * @throws {RouteDescriptionError} when the KRD is not a course, has no
- * `track`, or its total distance is zero.
+ * `track`, its total distance is zero, or it is longer than
+ * `MAX_ROUTE_LENGTH_M`.
  *
  * @example
  * ```typescript
@@ -50,6 +51,9 @@ export const describeRoute = (krd: KRD): RouteDescription => {
   const distance = first && last ? last.distance - first.distance : 0;
   if (!first || !last || distance <= 0) {
     throw createRouteDescriptionError("zero_distance");
+  }
+  if (distance > MAX_ROUTE_LENGTH_M) {
+    throw createRouteDescriptionError("too_long");
   }
   const closure = greatCircleDistance(first, last);
   const profile = altitudeProfileOf(track);

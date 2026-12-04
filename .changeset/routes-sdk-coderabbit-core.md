@@ -1,0 +1,5 @@
+---
+"@kaiord/core": minor
+---
+
+`describeRoute` refuses a Route longer than `MAX_ROUTE_LENGTH_M` (40 000 km, now exported) with a `RouteDescriptionError` whose `reason` is the new `too_long`, instead of allocating one altitude sample per 25 m of a distance nothing bounded: a two-point course 1 000 000 km long took several seconds, and a longer one threw an untyped `RangeError`. The `track` schema is unchanged. A gradient is no longer pushed onto a band edge it is under: 600 m at 2.9999996 % is a gentle grade, not a sustained climb at 3 % (gradients are now kept to a billionth of a percent, enough to absorb floating-point noise and nothing else). A turn of 90° is counted as tight when it is made within 25 m even if a point of the track sits less than 5 m from the one before it: such a point is no longer dropped, which moved the end of the turn to the next point. `terrainTraitSchema` now ties `measure` to the identifier: a kind of Stretch requires a positive length, `tight_turns` a positive whole count, and a relief class accepts none.

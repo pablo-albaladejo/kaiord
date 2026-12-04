@@ -2,8 +2,8 @@ import type { RunSearch } from "./gradient-band";
 import { holds, stepsOf } from "./gradient-band";
 import type { Span } from "./profile-gradient";
 import { gradientBetween, smoothedGradient } from "./profile-gradient";
-import { MAX_STRETCH_INTERRUPTION_M } from "./route-thresholds";
 import { withSettledEnds } from "./stretch-run-ends";
+import { MAX_STRETCH_INTERRUPTION_M } from "./stretch-thresholds";
 
 const smoothRuns = ({ profile, band, taken }: RunSearch): Span[] => {
   const whole = { from: 0, to: stepsOf(profile) };

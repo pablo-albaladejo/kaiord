@@ -1,13 +1,18 @@
 import type { AltitudeProfile } from "./altitude-profile";
-import { GRADIENT_SMOOTHING_STEPS } from "./route-thresholds";
+import { GRADIENT_SMOOTHING_STEPS } from "./stretch-thresholds";
 
 const PERCENT = 100;
 
 /**
- * Gradients are kept to a millionth of a percent, so a road at exactly a
- * threshold is not put on the wrong side of it by floating point.
+ * Arithmetic slack, not a threshold to tune and not display rounding. A
+ * gradient worked out from doubles comes out a few parts in 10^13 off: a
+ * road at exactly 3 % reads 2.9999999999999 %, on the wrong side of a bound
+ * it is on. Gradients are therefore kept to a billionth of a percent: over
+ * one 25 m step that is a quarter of a nanometre of rise, far above the
+ * noise and far below anything an altitude in a file can mean. The number
+ * compared with a bound and the number reported are the same one.
  */
-const PRECISION = 1_000_000;
+const PRECISION = 1_000_000_000;
 
 /**
  * A run of consecutive steps of a profile, as sample indices: it starts on

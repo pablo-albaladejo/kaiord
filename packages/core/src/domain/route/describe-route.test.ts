@@ -11,12 +11,16 @@ import {
   withoutAltitude,
   withoutAltitudeOnOnePoint,
 } from "../../tests/helpers/synthetic-course";
-import type { KRD } from "../schemas/krd";
+import type { KRD, KRDTrackPoint } from "../schemas/krd";
 import { RouteDescriptionError } from "../types/errors";
 import { describeRoute } from "./describe-route";
 import type { RouteRelief } from "./route-description";
 import { routeDescriptionSchema } from "./route-description";
-import { TERRAIN_TRAIT_IDS, TERRAIN_TRAIT_LIST_VERSION } from "./terrain-trait";
+import {
+  TERRAIN_TRAIT_IDS,
+  TERRAIN_TRAIT_LIST_VERSION,
+  terrainTraitSchema,
+} from "./terrain-trait";
 
 type KnownRelief = Extract<RouteRelief, { status: "known" }>;
 
@@ -474,6 +478,23 @@ describe("describeRoute", () => {
       ]);
     });
 
+    it("should call 600 m at 2.9999996 % a gentle grade, as it is under 3 %", () => {
+      // Arrange
+      const route = course(
+        flat({ km: 1 }),
+        at({ percent: 2.9999996, m: 600 }),
+        flat({ km: 1 })
+      );
+
+      // Act
+      const { stretches } = describeRoute(route);
+
+      // Assert
+      expect(stretches).toMatchObject([
+        { kind: "gentle_grade", averageGradient: 2.9999996 },
+      ]);
+    });
+
     it("should list Stretches in Route order, each starting where the one before it has ended", () => {
       // Arrange
       const route = course(
@@ -804,6 +825,29 @@ describe("describeRoute", () => {
       expect(traits).toContainEqual({ id: "tight_turns", measure: 4 });
     });
 
+    it.each([
+      { flatM: 300, withinM: 24, tightTurns: 1 },
+      { flatM: 304, withinM: 24, tightTurns: 1 },
+      { flatM: 300, withinM: 26, tightTurns: 0 },
+    ])(
+      "should count $tightTurns tight turn for 90° within $withinM m after $flatM m of road",
+      ({ flatM, withinM, tightTurns }) => {
+        // Arrange
+        const route = course(
+          flat({ m: flatM }),
+          turn({ degrees: 90, within: { m: withinM } }),
+          flat({ m: 300 })
+        );
+
+        // Act
+        const { traits } = describeRoute(route);
+
+        // Assert
+        const counted = traits.find(({ id }) => id === "tight_turns");
+        expect(counted?.measure ?? 0).toBe(tightTurns);
+      }
+    );
+
     it("should count tight turns, and give no relief or Stretch trait, when relief is unknown", () => {
       // Arrange
       const rightTurn = turn({ degrees: 90, within: { m: 25 } });
@@ -1002,6 +1046,44 @@ describe("describeRoute", () => {
       expect(traits).toContainEqual({ id: "tight_turns", measure: 4 });
     });
 
+    const everyMetre = (track: KRDTrackPoint[]): KRDTrackPoint[] =>
+      track.flatMap((to, index) => {
+        const from = track[index - 1];
+        if (!from) return [to];
+        const steps = Math.max(1, Math.round(to.distance - from.distance));
+        return Array.from({ length: steps }, (_, step) => {
+          const share = (step + 1) / steps;
+          return {
+            lat: from.lat + (to.lat - from.lat) * share,
+            lon: from.lon + (to.lon - from.lon) * share,
+            distance: from.distance + (to.distance - from.distance) * share,
+          };
+        });
+      });
+
+    it.each([
+      { withinM: 25, tightTurns: 4 },
+      { withinM: 26, tightTurns: 0 },
+    ])(
+      "should count $tightTurns tight turns of 90° within $withinM m on a track with a point every metre",
+      ({ withinM, tightTurns }) => {
+        // Arrange
+        const rightTurn = turn({ degrees: 90, within: { m: withinM } });
+        const route = course(
+          flat({ m: 300 }),
+          repeat({ times: 4 }, rightTurn, flat({ m: 300 }))
+        );
+        const dense: KRD = { ...route, track: everyMetre(route.track ?? []) };
+
+        // Act
+        const { traits } = describeRoute(dense);
+
+        // Assert
+        const counted = traits.find(({ id }) => id === "tight_turns");
+        expect(counted?.measure ?? 0).toBe(tightTurns);
+      }
+    );
+
     it("should find no tight turn on a straight track across the antimeridian", () => {
       // Arrange
       const stepMetres = 22.24;
@@ -1079,6 +1161,39 @@ describe("describeRoute", () => {
       }
     );
 
+    it.each([
+      { id: "flat" },
+      { id: "gentle_grade", measure: 250 },
+      { id: "tight_turns", measure: 4 },
+    ])("should accept the trait $id with the measure it needs", (trait) => {
+      // Arrange
+
+      // Act
+      const parsed = terrainTraitSchema.safeParse(trait);
+
+      // Assert
+      expect(parsed.success).toBe(true);
+    });
+
+    it.each([
+      ["a relief class with a measure", { id: "flat", measure: 10 }],
+      ["a kind of Stretch without its length", { id: "sustained_climb" }],
+      ["tight turns without their count", { id: "tight_turns" }],
+      [
+        "a count of tight turns that is not whole",
+        { id: "tight_turns", measure: 1.5 },
+      ],
+      ["a Stretch length of zero", { id: "short_climb", measure: 0 }],
+    ])("should refuse %s as a Terrain trait", (_case, trait) => {
+      // Arrange
+
+      // Act
+      const parsed = terrainTraitSchema.safeParse(trait);
+
+      // Assert
+      expect(parsed.success).toBe(false);
+    });
+
     it("should return a description that only names traits from the exported list", () => {
       // Arrange
       const route = course(
@@ -1148,6 +1263,43 @@ describe("describeRoute", () => {
       // Assert
       expect(error).toBeInstanceOf(RouteDescriptionError);
       expect(error).toMatchObject({ reason: "zero_distance" });
+    });
+
+    const twoPointsApart = (metres: number): KRD => {
+      const route = course(flat({ km: 1 }));
+      const [start] = route.track ?? [];
+      const end = start && { ...start, distance: start.distance + metres };
+      return { ...route, track: start && end ? [start, end] : [] };
+    };
+
+    it.each([{ m: 40_000_001 }, { m: 1e9 }, { m: 1e12 }, { m: Infinity }])(
+      "should reject a course $m m long as too long, with a typed error",
+      ({ m }) => {
+        // Arrange
+        const route = twoPointsApart(m);
+
+        // Act
+        const error = rejectionOf(route);
+
+        // Assert
+        expect(error).toBeInstanceOf(RouteDescriptionError);
+        expect(error).toMatchObject({ reason: "too_long" });
+      }
+    );
+
+    it("should describe a course of exactly 40 000 km, the longest it takes", () => {
+      // Arrange
+      const longest = { m: 40_000_000 };
+      const route = twoPointsApart(longest.m);
+
+      // Act
+      const description = describeRoute(route);
+
+      // Assert
+      expect(description).toMatchObject({
+        distance: longest.m,
+        relief: { status: "known", gain: 0 },
+      });
     });
   });
 });

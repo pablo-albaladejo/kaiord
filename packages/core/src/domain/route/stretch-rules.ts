@@ -10,7 +10,7 @@ import {
   SUSTAINED_CLIMB_MIN_LENGTH_M,
   SUSTAINED_DESCENT_MAX_GRADIENT,
   SUSTAINED_DESCENT_MIN_LENGTH_M,
-} from "./route-thresholds";
+} from "./stretch-thresholds";
 
 /** A part of the Route, measured, before it is known to be a Stretch. */
 export type StretchMeasure = Omit<RouteStretch, "kind">;

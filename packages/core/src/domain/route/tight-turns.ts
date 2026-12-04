@@ -1,9 +1,9 @@
 import type { KRDTrack } from "../schemas/krd";
-import { headingBetween, headingChange } from "./heading";
+import type { Bend } from "./path-bends";
+import { bendsOf } from "./path-bends";
 import {
   TIGHT_TURN_MAX_LENGTH_M,
   TIGHT_TURN_MIN_HEADING_CHANGE_DEG,
-  TURN_MIN_POINT_SPACING_M,
 } from "./route-thresholds";
 
 // A corner of exactly the minimum, read back from coordinates, can come out
@@ -12,45 +12,22 @@ const ROUNDING_SLACK_DEG = 1e-6;
 const MIN_HEADING_CHANGE_DEG =
   TIGHT_TURN_MIN_HEADING_CHANGE_DEG - ROUNDING_SLACK_DEG;
 
-/** A point where the path changes heading: where it is and by how much. */
-type Bend = { at: number; change: number };
-
 /** A counted turn: which way it went and where the path is clear of it. */
 type Turn = { direction: -1 | 1; until: number };
-
-/** Points too close to the one before say nothing reliable about heading. */
-const spacedPoints = (track: KRDTrack): KRDTrack => {
-  const kept: KRDTrack = [];
-  for (const point of track) {
-    const last = kept[kept.length - 1];
-    const spacing = last ? point.distance - last.distance : Infinity;
-    if (spacing >= TURN_MIN_POINT_SPACING_M) kept.push(point);
-  }
-  return kept;
-};
-
-const bendsOf = (track: KRDTrack): Bend[] => {
-  const points = spacedPoints(track);
-  const headings = points
-    .slice(1)
-    .map((to, i) => headingBetween(points[i] ?? to, to));
-  return headings.slice(1).map((after, i) => ({
-    at: points[i + 1]?.distance ?? 0,
-    change: headingChange(headings[i] ?? after, after),
-  }));
-};
 
 /**
  * The tight turn that completes at bend `last`, looking back no further
  * than bend `first` and no longer than a tight turn may be. The heading
  * change is the net of the bends, so a wobble left then right is no turn.
+ * The turn runs from where its first bend still had the old heading to
+ * where its last bend settled on the new one.
  */
 const turnEndingAt = (
   bends: Bend[],
   first: number,
   last: number
 ): Turn | undefined => {
-  const end = bends[last]?.at ?? 0;
+  const end = bends[last]?.settled ?? 0;
   let change = 0;
   for (let i = last; i >= first; i--) {
     const bend = bends[i];

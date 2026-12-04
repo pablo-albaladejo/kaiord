@@ -146,6 +146,7 @@ export {
   lengthUnitSchema,
   macroNutrientsSchema,
   markAiNote,
+  MAX_ROUTE_LENGTH_M,
   mealSlotSchema,
   MissingFtpError,
   MissingMaxHeartRateError,
