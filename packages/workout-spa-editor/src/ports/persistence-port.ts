@@ -23,6 +23,7 @@ import type { HealthCleanupRepository } from "./health-cleanup-repository";
 import type { HealthRepositories } from "./health-repositories";
 import type { LabRepository } from "./lab-repository";
 import type { MatchedSessionsReadModel } from "./matched-sessions-read-model";
+import type { RouteRepository } from "./route-repository";
 import type { SessionMatchRepository } from "./session-match-repository";
 import type {
   AiProviderRepository,
@@ -35,7 +36,6 @@ import type { TombstoneRepository } from "./tombstone-repository";
 import type { UserPreferencesRepository } from "./user-preferences-repository";
 import type { WorkoutRepository } from "./workout-repository";
 
-export type { ChatMessageRepository } from "./chat-message-repository";
 export type {
   CoachingRepository,
   CoachingSyncStateRepository,
@@ -59,7 +59,6 @@ export type {
   UsageEventRepository,
 } from "./simple-repositories";
 export type { TombstoneRepository } from "./tombstone-repository";
-export type { UserPreferencesRepository } from "./user-preferences-repository";
 export type { WorkoutRepository } from "./workout-repository";
 
 export type PersistencePort = HealthRepositories &
@@ -76,6 +75,8 @@ export type PersistencePort = HealthRepositories &
     coachingDayNotes: CoachingDayNotesRepository;
     // The athlete's own note per Coaching Activity (never sent to Train2Go).
     athleteNotes: AthleteNoteRepository;
+    // The athlete's Routes: a KRD course and its description, on this device.
+    routes: RouteRepository;
     // Per-profile integration policies (training-zones import/export gating).
     integrationPolicy: IntegrationPolicyRepository;
     // Profile-scoped repos routed through PersistencePort so the cascade and

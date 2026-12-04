@@ -301,6 +301,11 @@ export default tseslint.config(
               allowTypeImports: true,
             },
             {
+              name: "@kaiord/gpx",
+              message: "Use dynamic import() for code splitting.",
+              allowTypeImports: true,
+            },
+            {
               name: "react",
               importNames: ["lazy"],
               message:

@@ -77,6 +77,8 @@ const HOLDS_NOTHING_TO_LOSE: Record<string, string> = {
     "a converted copy of a file still on the athlete's disk, never edited; its import in flight is FileUpload's",
   "components/pages/AthletesPage/AthleteFileActions.tsx":
     "an athlete file is read and written in one call, within milliseconds of the pick or drop that already closed the silent path",
+  "components/pages/Routes/AddRouteButton.tsx":
+    "a GPX file is read and kept in one call, right after the pick that already closed the silent path; the file stays on the athlete's disk and nothing is edited",
   "components/molecules/WellnessEntryDialog/use-wellness-fields.ts":
     IN_A_DIALOG,
   "components/molecules/GoalSetupDialog/GoalSetupForm.tsx": IN_A_DIALOG,

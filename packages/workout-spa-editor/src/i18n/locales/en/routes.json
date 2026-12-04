@@ -1,0 +1,26 @@
+{
+  "page": {
+    "title": "Your routes",
+    "loading": "Loading your routes...",
+    "empty": "You have no routes yet.",
+    "add": "Add",
+    "fileLabel": "GPX file"
+  },
+  "card": {
+    "unnamed": "Route without a name",
+    "distance": "Distance",
+    "shape": "Shape",
+    "gain": "Elevation gain",
+    "relief": "Relief"
+  },
+  "shape": {
+    "loop": "Loop",
+    "point_to_point": "Point to point"
+  },
+  "relief": {
+    "flat": "Flat",
+    "rolling": "Rolling",
+    "hilly": "Hilly",
+    "mountainous": "Mountainous"
+  }
+}

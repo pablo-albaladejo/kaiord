@@ -44,6 +44,33 @@ describe("HeaderNavBar", () => {
     expect(library).toBeInTheDocument();
   });
 
+  it("should show no Routes entry and no link to it while Routes is off", () => {
+    // Arrange
+    renderAt("/daily", []);
+
+    // Act
+    const routes = screen.queryByTestId("status-header-routes-button");
+
+    // Assert
+    expect(routes).toBeNull();
+    expect(screen.queryByText("Your routes")).toBeNull();
+  });
+
+  it("should reach Your routes from the navigation once Routes is on", async () => {
+    // Arrange
+    const location = renderAt("/daily", ["routes"]);
+    const user = userEvent.setup();
+
+    // Act
+    await user.click(screen.getByTestId("status-header-routes-button"));
+
+    // Assert
+    expect(location.history.at(-1)).toBe("/routes");
+    expect(screen.getByTestId("status-header-routes-button")).toHaveTextContent(
+      "Your routes"
+    );
+  });
+
   it.each([
     { route: "/daily", testId: "status-header-daily-button" },
     { route: "/calendar/2026-W23", testId: "status-header-calendar-button" },

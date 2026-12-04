@@ -32,6 +32,13 @@ Page components mounted by Wouter routes in `App.tsx`. Each page composes organi
 - `use-schedule-template.ts` / `.test.tsx` — schedule-from-library handler.
 - `save-as-template.test.ts` — regression test for save-to-library.
 
+### Routes page (the Routes Capability)
+
+- `RoutesPage.tsx` / `.test.tsx` — "Your routes", routed at `capabilityHome("routes")`. The test drives the screen on the real browser database with synthetic GPX (`test-utils/synthetic-gpx.ts`).
+- `Routes/AddRouteButton.tsx` — Add, the screen's one primary action: a button over a hidden GPX file input.
+- `Routes/use-add-route.ts` — reads the file and calls the `addRoute` use case through the persistence port.
+- `Routes/RouteCard.tsx`, `Routes/format-route.ts` — the card (name, distance, shape, elevation gain, relief class) and its formatting.
+
 ### Editor page
 
 - `EditorPage.tsx` / `.test.tsx` — `/workout/new` and `/workout/:id` entry. Dispatches the new-workout surface via `render-new-workout-surface.tsx`.

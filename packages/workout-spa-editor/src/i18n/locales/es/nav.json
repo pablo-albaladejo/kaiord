@@ -2,6 +2,7 @@
   "daily": "Diario",
   "calendar": "Calendario",
   "library": "Biblioteca",
+  "routes": "Tus rutas",
   "nutrition": "Nutrición",
   "athlete": "Atleta",
   "trends": "Tendencias",
@@ -23,6 +24,7 @@
     "daily": "Ir a diario",
     "calendar": "Ir a calendario",
     "library": "Abrir biblioteca de entrenos",
+    "routes": "Abrir tus rutas",
     "nutrition": "Abrir nutrición",
     "athlete": "Abrir atleta",
     "trends": "Abrir tendencias de bienestar",
@@ -36,6 +38,7 @@
   },
   "announce": {
     "library": "Página de biblioteca",
+    "routes": "Página de tus rutas",
     "chat": "Página de chat",
     "athlete": "Página de atleta",
     "athletes": "Página de atletas",

@@ -8,6 +8,9 @@
  *   the Usage tab, which shows this device's usage. A per-run row describes
  *   what the athlete did with the assistant as a Trace does, so it stays
  *   with the Traces.
+ * - `routes`: the athlete's Routes. A Route says where the athlete rides
+ *   and starts from, so it is sent nowhere; Export on a Route is how one
+ *   leaves the device.
  *
  * A device on an earlier build may still hold these in Drive or in a file:
  * `withoutDeviceLocal` drops them, and their tombstones, from what arrives,
@@ -18,6 +21,7 @@ import type { Snapshot } from "../../types/snapshot";
 
 export const DEVICE_LOCAL_TABLES = [
   "connections",
+  "routes",
   "traces",
   "usageEvents",
 ] as const;

@@ -1,7 +1,7 @@
 import type { Analytics } from "@kaiord/core";
 import type { ReactNode } from "react";
 import { Suspense } from "react";
-import { Redirect, Route, Switch } from "wouter";
+import { Route, Switch } from "wouter";
 
 import { RouteSpinner } from "./components/atoms/RouteSpinner";
 import { RouteErrorBoundary } from "./components/molecules/RouteErrorBoundary";
@@ -18,13 +18,14 @@ import {
   LibraryPage,
   NewWorkoutRoute,
   NutritionPage,
+  RoutesPage,
   SettingsPage,
   WorkoutDetail,
   ZonesPage,
 } from "./lazy-pages";
 import { capabilityHome } from "./lib/capabilities/capability-catalogue";
+import { CurrentWeekRedirect } from "./routing/current-week-redirect";
 import { LegacyTodayRedirect } from "./routing/legacy-today-redirect";
-import { getCurrentWeekId } from "./utils/week-utils";
 
 export type AppRoutesProps = { analytics: Analytics };
 
@@ -34,9 +35,7 @@ export function AppRoutes({ analytics }: AppRoutesProps) {
   );
 
   // The default view, where unknown routes settle too (the last route).
-  const toCurrentWeek = (
-    <Redirect to={`/calendar/${getCurrentWeekId()}`} replace />
-  );
+  const toCurrentWeek = <CurrentWeekRedirect />;
 
   return (
     <Suspense fallback={<RouteSpinner />}>
@@ -63,6 +62,7 @@ export function AppRoutes({ analytics }: AppRoutesProps) {
         <Route path={capabilityHome("templates")}>
           {guard(<LibraryPage />)}
         </Route>
+        <Route path={capabilityHome("routes")}>{guard(<RoutesPage />)}</Route>
         <Route path="/workout/new">{guard(<NewWorkoutRoute />)}</Route>
         <Route path="/workout/view/:id">
           {(params) => guard(<WorkoutDetail id={params.id} />)}

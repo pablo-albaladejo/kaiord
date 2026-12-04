@@ -1,0 +1,10 @@
+import type { RouteRecord } from "../types/route";
+
+/** The athlete's Routes, one row per Route, each owned by one profile. */
+export type RouteRepository = {
+  /** The Routes of one profile, most recently added first. */
+  listByProfile: (profileId: string) => Promise<RouteRecord[]>;
+  put: (route: RouteRecord) => Promise<void>;
+  /** Bulk-delete every Route of a profile (profile-delete cascade). */
+  deleteByProfile: (profileId: string) => Promise<void>;
+};

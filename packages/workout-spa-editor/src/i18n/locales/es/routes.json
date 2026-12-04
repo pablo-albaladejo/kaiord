@@ -1,0 +1,26 @@
+{
+  "page": {
+    "title": "Tus rutas",
+    "loading": "Cargando tus rutas...",
+    "empty": "Aún no tienes rutas.",
+    "add": "Añadir",
+    "fileLabel": "Archivo GPX"
+  },
+  "card": {
+    "unnamed": "Ruta sin nombre",
+    "distance": "Distancia",
+    "shape": "Forma",
+    "gain": "Desnivel positivo",
+    "relief": "Relieve"
+  },
+  "shape": {
+    "loop": "Circular",
+    "point_to_point": "De punto a punto"
+  },
+  "relief": {
+    "flat": "Llano",
+    "rolling": "Ondulado",
+    "hilly": "Media montaña",
+    "mountainous": "Montañoso"
+  }
+}

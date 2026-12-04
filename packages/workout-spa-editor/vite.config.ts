@@ -96,6 +96,7 @@ export default defineConfig({
             { name: "kaiord-fit", test: /[\\/]packages[\\/]fit[\\/]/ },
             { name: "kaiord-tcx", test: /[\\/]packages[\\/]tcx[\\/]/ },
             { name: "kaiord-zwo", test: /[\\/]packages[\\/]zwo[\\/]/ },
+            { name: "kaiord-gpx", test: /[\\/]packages[\\/]gpx[\\/]/ },
             { name: "kaiord-garmin", test: /[\\/]packages[\\/]garmin[\\/]/ },
             // Its own chunk keeps the entry under Vite's 500 kB chunk warning.
             {

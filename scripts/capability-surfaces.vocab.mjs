@@ -29,6 +29,11 @@ export const MODULES = {
     "components/molecules/SaveToLibraryButton/",
     "hooks/use-library-templates-live.ts",
   ],
+  routes: [
+    "components/pages/RoutesPage.tsx",
+    "components/pages/Routes/",
+    "hooks/use-routes-live.ts",
+  ],
   "authority-matrix": [
     "components/organisms/AuthorityMatrix/",
     "hooks/connections/use-authority-choice-editor.ts",

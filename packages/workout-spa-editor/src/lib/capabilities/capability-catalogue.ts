@@ -61,6 +61,16 @@ export const CAPABILITY_CATALOGUE = [
     adoptsExistingData: "templates",
   },
   {
+    id: "routes",
+    owns: {
+      nav: ["routes"],
+      routes: ["/routes"],
+      settings: [],
+      tools: [],
+      inScreen: [],
+    },
+  },
+  {
     id: "authority-matrix",
     grade: "advanced",
     owns: {

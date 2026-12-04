@@ -307,6 +307,10 @@
         "name": "Plantillas",
         "hint": "Guarda un entreno como plantilla en la Biblioteca y prográmalo en cualquier día."
       },
+      "routes": {
+        "name": "Rutas",
+        "hint": "Añade desde un archivo GPX las carreteras por las que ruedas y mira el terreno de cada una."
+      },
       "authority-matrix": {
         "name": "Elegir qué Plataforma decide",
         "hint": "Cuando más de una Plataforma informa del mismo tipo de dato, Kaiord elige la que decide. Actívala para elegirla tú en cada tipo."

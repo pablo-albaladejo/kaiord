@@ -22,6 +22,9 @@ export const NutritionPage = lazyPage(
 export const LibraryPage = lazyPage(
   () => import("./components/pages/LibraryPage")
 );
+export const RoutesPage = lazyPage(
+  () => import("./components/pages/RoutesPage")
+);
 export const ConvertPage = lazyPage(
   () => import("./components/pages/ConvertPage")
 );

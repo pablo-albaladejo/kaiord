@@ -33,6 +33,7 @@ function normalizePath(pathname: string): string {
 
 const EXACT: Record<string, string> = {
   [capabilityHome("templates")]: "library",
+  [capabilityHome("routes")]: "routes",
   "/chat": "chat",
   "/athlete": "athlete",
   "/athletes": "athletes",

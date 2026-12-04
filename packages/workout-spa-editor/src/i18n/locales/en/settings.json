@@ -307,6 +307,10 @@
         "name": "Templates",
         "hint": "Keep a Workout as a Template in the Library and schedule it on any Day."
       },
+      "routes": {
+        "name": "Routes",
+        "hint": "Add the roads you ride from a GPX file and see the terrain of each one."
+      },
       "authority-matrix": {
         "name": "Choose which Platform decides",
         "hint": "When more than one Platform reports the same kind of data, Kaiord picks the one that decides. Turn this on to choose it yourself for each kind."

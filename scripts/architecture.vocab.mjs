@@ -89,6 +89,7 @@ export const PACKAGE_DEPS = {
     "@kaiord/ai",
     "@kaiord/fit",
     "@kaiord/garmin",
+    "@kaiord/gpx",
     "@kaiord/i18n",
     "@kaiord/tanita",
     "@kaiord/tcx",
