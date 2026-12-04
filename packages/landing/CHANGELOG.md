@@ -1,5 +1,18 @@
 # @kaiord/landing
 
+## 4.3.4
+
+### Patch Changes
+
+- eba562c: Serve the Kaiord App, the landing and the docs with a content security policy. Scripts run only from the site itself, by the hash of each inline script, and from the origins the code already uses (Umami, the Google sign-in client for Drive sync); a script injected into a page does not run. The App connects only to the athlete's Provider APIs, Drive, intervals.icu and Umami; the landing and the docs only to Umami.
+- b11935e: The landing and the READMEs say only what the code makes true, and every claim on them points to its proof in the claims register (`claims/landing.json`, `claims/readme.json`). Kaiord is described as two products, the Kaiord SDK and the Kaiord App, and KRD as the SDK's internal canonical model. "No backend" and "nothing leaves your device" give way to the real statement: no accounts and no user data stored on Kaiord's servers, and data leaves the device only to destinations the athlete set up. "Lossless" and "round-trip safe" are withdrawn until each format has a Round-trip test. The landing's code example now imports `fromBinary` and `toText` from `@kaiord/core`, where they live.
+- d4921bb: Link the public register of unofficial access per Platform (`/docs/legal/platform-access`) from the Connections page of the Kaiord App, in English and Spanish, and from the landing footer.
+- 1ff45ff: The MCP server's instructions describe the Kaiord SDK instead of a "fitness data framework". `@kaiord/garmin-connect` says it is an unofficial Garmin Connect client, not a Garmin API. The landing's data statement names every destination of the athlete's data, intervals.icu included, and says separately what Umami analytics records. The App's page description no longer says data never leaves the browser or that it syncs with Garmin and WHOOP: it sends workouts to Garmin Connect and reads WHOOP recovery and sleep. The docs home, getting started and converters pages drop "framework", "lossless" and "round-trip safe".
+- Updated dependencies [6ed56a4]
+- Updated dependencies [b11935e]
+- Updated dependencies [222a105]
+  - @kaiord/core@10.6.0
+
 ## 4.3.3
 
 ### Patch Changes

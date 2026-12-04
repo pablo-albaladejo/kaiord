@@ -1,6 +1,6 @@
 {
   "name": "@kaiord/ai",
-  "version": "9.6.1",
+  "version": "9.7.0",
   "description": "AI/LLM integration for the Kaiord SDK",
   "type": "module",
   "main": "./dist/index.js",

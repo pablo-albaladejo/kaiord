@@ -1,5 +1,31 @@
 # @kaiord/ai
 
+## 9.7.0
+
+### Minor Changes
+
+- 6ed56a4: A Workout built from a Coaching Activity keeps the coach's cue for each stretch as that step's note. The AI parser's output carries each step's note and whether the coach or the AI wrote it (prompt 1.4.0). A Workout read from the coach's steps table keeps the table's steps and, when an AI is configured, a notes-only call adds the cue before each step's HR range; it can only add notes, and when it fails the Workout keeps its HR ranges and a notice says so. The editor labels a note the AI wrote on its own "AI" until it is edited. `@kaiord/core` exports `markAiNote`, `isAiNote`, `clearNoteOrigin` and `STEP_NOTE_MAX`; `@kaiord/ai/agents` exports the step-notes agent. The Garmin bridge admits a workout description up to 1024 characters, and the Garmin writer cuts a longer one to fit.
+- 2ad87d4: The cost of a run of the assistant is the real one: priced per model, with retries and failed attempts included.
+
+  - `@kaiord/ai`: every telemetry event lists the requests it sent to the Provider (`requests: AiRequest[]`). A generate run lists each attempt with its outcome (`ok`, `invalid`, `truncated`, `error`, `stopped`), and a chat turn lists each model step. Each request carries the usage the Provider reported, cache reads and writes included. A request cut before the Provider reported its usage (a Stop, the chat watchdog, a stream dropped after output began) carries `estimated: true` and a usage estimated at 3 characters a token from the request's text and the output streamed; a watchdog timeout is an `error`. A request the Provider answered with an error before any output carries none. `LLM_PROVIDER_TYPES`, `AI_REQUEST_OUTCOMES` and `runCostSchema` are exported. `run_finished.usage` and `GenerateAgentResult.usage` are now the sum over every attempt, not only the one that passed, and `run_failed` carries its billed attempts.
+  - `@kaiord/ai/providers` exports `priceRun`, `findModelPrice`, `periodAt` and `MODEL_PRICES`. They price a run from a per-model table of input, output and cache prices, read on 2026-11-23 from each Provider's official pricing page. The table has dated price changes and long-context tiers. A model the page does not list has an unknown price (`usd: null`) rather than a guessed one. An entry renewed after 2026-11-23 must quote the page's line for its prices.
+  - Kaiord App: the Usage tab shows cost by model, with the prices used, the date they were read and a link to the price list. A run whose model has no price is shown as unknown and counted beside the total, not added as zero. A cost that includes an estimated request says so. A request the Provider reported no usage for is said to be uncounted. The usage log stays on this device: it is no longer in the Drive sync snapshot nor in a backup file, names no Trace, and the Usage tab says it shows this device's usage. The assistant card shows its model's prices, and the batch estimate prices each workout as its own request, system prompt included, at the model's own prices. Failed runs are recorded. Usage recorded before this change is priced again per model. In English and Spanish.
+
+- 0768184: What the athlete is told about their health data holds on every path.
+
+  - `@kaiord/ai`: a chat turn's result names the tools it ran (`toolNames`), a stopped turn included, and `@kaiord/ai/providers` exports `LLM_PROVIDER_TYPES`.
+  - Kaiord App: a workout the assistant creates after reading health data goes to the Provider that generates workouts only once the athlete allows that Provider; on "don't send" it is not created, and the athlete is told why. After "don't send", no reply that may quote health data is replayed, a stopped one or one stored by an older build included. Stop while the health question waits sends nothing; two requests for one Provider share one answer. A Trace lists the kinds of data each request carried, and apart the ones it may have carried but cannot count; a run waiting on the question already leaves a Trace. In English and Spanish. The privacy policy says the same.
+
+### Patch Changes
+
+- dbb3503: `@kaiord/ai/providers` exports `EVALUATED_MODELS` and `isEvaluatedModel(type, modelId)`: the models with a passing result in the committed eval results (today only `claude-sonnet-5`), so an app can label every other model "not evaluated".
+- a37a103: The assistant can switch a source's import on or off again whatever Capabilities are on (`set_data_route`, with confirmation as before); choosing which Platform decides a kind of data is its own Tool, `set_authority`, offered only while the matrix Capability is on. Its description names, from the App's own rule, the kinds Kaiord decides by itself and the kinds that keep every source, instead of calling "union" the default. The chat system prompt names the new action Tool (`CHAT_PROMPT_VERSION` 1.2.0).
+- b11935e: The landing and the READMEs say only what the code makes true, and every claim on them points to its proof in the claims register (`claims/landing.json`, `claims/readme.json`). Kaiord is described as two products, the Kaiord SDK and the Kaiord App, and KRD as the SDK's internal canonical model. "No backend" and "nothing leaves your device" give way to the real statement: no accounts and no user data stored on Kaiord's servers, and data leaves the device only to destinations the athlete set up. "Lossless" and "round-trip safe" are withdrawn until each format has a Round-trip test. The landing's code example now imports `fromBinary` and `toText` from `@kaiord/core`, where they live.
+- Updated dependencies [6ed56a4]
+- Updated dependencies [b11935e]
+- Updated dependencies [222a105]
+  - @kaiord/core@10.6.0
+
 ## 9.6.1
 
 ### Patch Changes
