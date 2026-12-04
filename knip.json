@@ -18,6 +18,11 @@
       "project": ["src/**/*.ts"],
       "ignore": ["src/**/*.test.ts"]
     },
+    "packages/gpx": {
+      "entry": ["src/index.ts"],
+      "project": ["src/**/*.ts"],
+      "ignore": ["src/**/*.test.ts"]
+    },
     "packages/zwo": {
       "entry": ["src/index.ts", "src/browser.ts"],
       "project": ["src/**/*.ts"],

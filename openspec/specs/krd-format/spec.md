@@ -87,13 +87,14 @@ Converting data from any supported format to KRD and back MUST preserve values w
 
 A KRD document SHALL contain:
 
-- `version` (string, required): Schema version. SHALL be `"2.0"` for documents that may carry the six health `type` variants. Documents carrying the three legacy `type` values MAY continue to declare `"1.0"` for backwards compatibility with v1.x producers; consumers SHALL accept both.
+- `version` (string, required): Schema version. SHALL be `"2.0"` for documents that may carry the six health `type` variants. Documents carrying the three legacy `type` values MAY continue to declare `"1.0"` for backwards compatibility with v1.x producers; consumers SHALL accept both. A document that carries `track` SHALL declare `"2.1"` or later — see the Route Track requirement. Version 2.1 only adds; every `"1.0"` and `"2.0"` document stays valid unchanged.
 - `type` (string, required): One of `"structured_workout"`, `"recorded_activity"`, `"course"`, `"sleep_record"`, `"weight_measurement"`, `"hrv_summary"`, `"daily_wellness"`, `"body_composition"`, `"stress_episode"`. The first three are the legacy workout/activity types; the latter six are the health types introduced in v2.0.
 - `metadata` (object, required): File-level metadata. The `metadata.sport` field is conditionally optional — see the modified Schema Validation requirement.
 - `sessions` (array, optional): Training sessions. Present for workout/activity/course types; SHALL be absent or empty for the six health types.
 - `laps` (array, optional): Lap/interval data. Present for workout/activity/course types; SHALL be absent or empty for the six health types.
 - `records` (array, optional): Time-series data points. Present for recorded activities; SHALL be absent or empty for the six health types.
 - `events` (array, optional): Workout events. Present for workout/activity types; SHALL be absent or empty for the six health types.
+- `track` (array, optional): The path of a Route, for `type: "course"`. SHALL be absent for every other type. See the Route Track requirement.
 - `extensions` (object, optional): Tagged discriminated namespace store. See the modified Extension Namespaces requirement.
 
 #### Scenario: Missing required top-level field rejected
@@ -113,6 +114,69 @@ A KRD document SHALL contain:
 - **GIVEN** a KRD with `type: "structured_workout"` and `metadata` without `sport`
 - **WHEN** parsed by `krdSchema`
 - **THEN** validation fails because the workout type still requires `metadata.sport` per the modified Schema Validation requirement
+
+### Requirement: Route Track
+
+A KRD of `type: "course"` MAY carry the path of a Route in a top-level `track` (ADR 0007). `track` SHALL be an ordered array of two or more points. Each point SHALL contain:
+
+- `lat` (number, required): Latitude in degrees, from -90 to 90.
+- `lon` (number, required): Longitude in degrees, from -180 to 180.
+- `distance` (number, required): Cumulative metres from the first point. SHALL be zero or more and SHALL NOT be smaller than the `distance` of the point before it.
+- `altitude` (number, optional): Metres. Omitted when the source has none; it is never written as `0` to stand for missing data.
+
+A point SHALL NOT carry a time. A planned Route was never ridden, so its path has no times to record; `records` is not used for it because every record requires a `timestamp`.
+
+A document that carries `track` SHALL declare `version` `"2.1"` or later. A `"2.1"` document without `track` is valid. `track` SHALL be rejected on every `type` other than `"course"`: on `structured_workout`, on `recorded_activity` and on the six health types. The rule starts strict because every published file stays readable: a type can be allowed a `track` in a later format version, but one allowed now could never be refused.
+
+The published JSON Schema (`packages/core/schema/krd.json`) SHALL describe `track`. It cannot express the non-decreasing `distance` rule, the version rule or the course-only rule; those are enforced by `krdSchema`.
+
+#### Scenario: Course with a track validates
+
+- **GIVEN** a KRD with `version: "2.1"`, `type: "course"` and a `track` of two or more points
+- **WHEN** parsed by `krdSchema`
+- **THEN** validation succeeds and the parsed document keeps every point in order
+
+#### Scenario: Point without altitude or time validates
+
+- **GIVEN** a `track` whose points carry only `lat`, `lon` and `distance`
+- **WHEN** parsed by `krdSchema`
+- **THEN** validation succeeds
+
+#### Scenario: Coordinate out of range rejected
+
+- **GIVEN** a `track` whose second point has `lat: 90.5`
+- **WHEN** parsed by `krdSchema`
+- **THEN** validation fails with an issue whose path is `track`, `1`, `lat`
+
+#### Scenario: Decreasing distance rejected
+
+- **GIVEN** a `track` whose third point has a `distance` smaller than the second point's
+- **WHEN** parsed by `krdSchema`
+- **THEN** validation fails with an issue whose path is `track`, `2`, `distance`
+
+#### Scenario: Health type with a track rejected
+
+- **GIVEN** a KRD with `type: "sleep_record"` and a `track`
+- **WHEN** parsed by `krdSchema`
+- **THEN** validation fails with an issue on `track`
+
+#### Scenario: Workout or activity with a track rejected
+
+- **GIVEN** a KRD with `version: "2.1"`, `type: "structured_workout"` or `type: "recorded_activity"`, and a `track`
+- **WHEN** parsed by `krdSchema`
+- **THEN** validation fails with an issue on `track`
+
+#### Scenario: Track in an earlier format version rejected
+
+- **GIVEN** a KRD with `version: "2.0"`, `type: "course"` and a `track`
+- **WHEN** parsed by `krdSchema`
+- **THEN** validation fails with an issue on `version`
+
+#### Scenario: Earlier fixtures still validate
+
+- **GIVEN** every stored `"1.0"` and `"2.0"` KRD fixture under `test-fixtures/krd/`
+- **WHEN** each is parsed by `krdSchema`
+- **THEN** validation succeeds for all of them, unchanged
 
 ### Requirement: Naming Conventions
 

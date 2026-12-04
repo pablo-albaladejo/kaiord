@@ -534,6 +534,38 @@
         "additionalProperties": false
       }
     },
+    "track": {
+      "minItems": 2,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "distance": {
+            "type": "number",
+            "minimum": 0
+          },
+          "altitude": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "lat",
+          "lon",
+          "distance"
+        ],
+        "additionalProperties": false
+      }
+    },
     "extensions": {
       "type": "object",
       "properties": {

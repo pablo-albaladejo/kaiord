@@ -9,6 +9,7 @@ test-fixtures/
 ├── fit/          # FIT binary files for testing
 ├── tcx/          # TCX XML files for testing
 ├── zwo/          # ZWO (Zwift) XML files for testing
+├── gpx/          # GPX XML files for testing (synthetic only)
 ├── gcn/          # GCN (Garmin Connect) JSON files for testing
 └── krd/          # KRD JSON files for testing
 ```
@@ -124,4 +125,8 @@ Sources: the four `Health*.fit` files come from a Garmin Connect "Export Your Da
 
 ### KRD Files (~20KB)
 
-- Corresponding .krd files for all formats above
+- Corresponding .krd files for all formats above (format version 1.0)
+- `SleepRecord.krd` — synthetic format version 2.0 health document (`sleep_record`)
+- `CourseTrack.krd` — synthetic format version 2.1 `course` carrying a `track` of four points, one without altitude
+
+`packages/core/src/domain/schemas/krd/track.test.ts` validates every `.krd` file here against `krdSchema` and fails if a format version has no stored fixture.

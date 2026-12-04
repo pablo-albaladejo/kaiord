@@ -2,12 +2,14 @@ import { describe, expect, it } from "vitest";
 
 import {
   createFitParsingError,
+  createGpxParsingError,
   createKrdValidationError,
   createTcxParsingError,
   createToleranceExceededError,
   createZwiftParsingError,
   createZwiftValidationError,
   FitParsingError,
+  GpxParsingError,
   KrdValidationError,
   TcxParsingError,
   ToleranceExceededError,
@@ -63,6 +65,43 @@ describe("Domain Errors", () => {
       // Assert
       expect(isTcx).toBe(false);
       expect(isZwift).toBe(false);
+    });
+  });
+
+  describe("GPX parsing error", () => {
+    it("should build a named GpxParsingError carrying message, reason, cause, and a stack from the throw site", () => {
+      // Arrange
+      const cause = new Error("Underlying cause");
+
+      // Act
+      const withoutCause = new GpxParsingError("Not GPX", "not_gpx");
+      const withCause = new GpxParsingError("Not GPX", "not_gpx", cause);
+
+      // Assert
+      expect(withoutCause).toBeInstanceOf(Error);
+      expect(withoutCause.name).toBe("GpxParsingError");
+      expect(withoutCause.message).toBe("Not GPX");
+      expect(withoutCause.reason).toBe("not_gpx");
+      expect(withoutCause.cause).toBeUndefined();
+      expect(withoutCause.stack).toContain("GpxParsingError");
+      expect(withoutCause.stack).not.toContain("new GpxParsingError");
+      expect(withCause.cause).toBe(cause);
+    });
+
+    it("should build the same error through its factory", () => {
+      // Arrange
+      const cause = "a plain string";
+
+      // Act
+      const error = createGpxParsingError("Too big", "too_large", cause);
+
+      // Assert
+      expect(error).toBeInstanceOf(GpxParsingError);
+      expect(error).toMatchObject({
+        message: "Too big",
+        reason: "too_large",
+        cause,
+      });
     });
   });
 

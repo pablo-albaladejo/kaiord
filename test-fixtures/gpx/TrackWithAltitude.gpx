@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="kaiord-synthetic-fixture" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Synthetic climb</name>
+    <time>2026-01-15T10:00:00Z</time>
+  </metadata>
+  <trk>
+    <name>Synthetic climb</name>
+    <trkseg>
+      <trkpt lat="40.000" lon="-3.000"><ele>600</ele></trkpt>
+      <trkpt lat="40.001" lon="-3.000"><ele>604.5</ele></trkpt>
+      <trkpt lat="40.002" lon="-3.000"><ele>609</ele></trkpt>
+      <trkpt lat="40.003" lon="-3.000"><ele>611</ele></trkpt>
+      <trkpt lat="40.003" lon="-2.999"><ele>610.2</ele></trkpt>
+    </trkseg>
+  </trk>
+</gpx>

@@ -9,17 +9,19 @@ The full error-class taxonomy plus the `ValidationError` / `ToleranceViolation` 
 
 ## Key Files
 
-| File                  | Description                                                                                                                                                         |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `errors.ts`           | Barrel — re-exports every error class+factory plus `ValidationError`/`ToleranceViolation` types.                                                                    |
-| `error-types.ts`      | `ValidationError = {field, message, expected?, actual?}` and `ToleranceViolation = {field, expected, actual, deviation, tolerance}`. Pure types — no runtime.       |
-| `fit-errors.ts`       | `FitParsingError` + `createFitParsingError(message, cause?)`. Thrown by `@kaiord/fit` readers on corrupt FIT data.                                                  |
-| `tcx-errors.ts`       | `TcxParsingError` and `TcxValidationError` (carries `ValidationError[]`) + their factories. Thrown by `@kaiord/tcx`.                                                |
-| `zwift-errors.ts`     | `ZwiftParsingError` and `ZwiftValidationError` (carries `ValidationError[]`) + their factories. Thrown by `@kaiord/zwo`.                                            |
-| `garmin-errors.ts`    | `GarminParsingError` + factory. Thrown by `@kaiord/garmin` (GCN) and `@kaiord/garmin-connect` JSON parsing.                                                         |
-| `service-errors.ts`   | `ServiceAuthError` (auth failure) and `ServiceApiError` (with optional `statusCode`) + factories. Thrown by remote `WorkoutService` impls.                          |
-| `krd-errors.ts`       | `KrdValidationError` + factory — the universal validation failure type. Carries `ValidationError[]`. Thrown by `validateKrd`, `extractWorkout`, `createWorkoutKRD`. |
-| `tolerance-errors.ts` | `ToleranceExceededError` + factory — carries `ToleranceViolation[]`. Thrown when round-trip tolerances fail.                                                        |
+| File                  | Description                                                                                                                                                                                                                                                           |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `errors.ts`           | Barrel — re-exports every error class+factory plus `ValidationError`/`ToleranceViolation` types.                                                                                                                                                                      |
+| `error-types.ts`      | `ValidationError = {field, message, expected?, actual?}` and `ToleranceViolation = {field, expected, actual, deviation, tolerance}`. Pure types — no runtime.                                                                                                         |
+| `fit-errors.ts`       | `FitParsingError` + `createFitParsingError(message, cause?)`. Thrown by `@kaiord/fit` readers on corrupt FIT data.                                                                                                                                                    |
+| `tcx-errors.ts`       | `TcxParsingError` and `TcxValidationError` (carries `ValidationError[]`) + their factories. Thrown by `@kaiord/tcx`.                                                                                                                                                  |
+| `zwift-errors.ts`     | `ZwiftParsingError` and `ZwiftValidationError` (carries `ValidationError[]`) + their factories. Thrown by `@kaiord/zwo`.                                                                                                                                              |
+| `garmin-errors.ts`    | `GarminParsingError` + factory. Thrown by `@kaiord/garmin` (GCN) and `@kaiord/garmin-connect` JSON parsing.                                                                                                                                                           |
+| `gpx-errors.ts`       | `GpxParsingError` + `createGpxParsingError(message, reason, cause?)`. Carries a `reason` (`not_gpx`, `too_large`, `too_many_points`, `too_few_points`, `invalid_coordinate`, `coordinate_out_of_range`, `zero_length`). Thrown by `@kaiord/gpx`, which re-exports it. |
+| `service-errors.ts`   | `ServiceAuthError` (auth failure) and `ServiceApiError` (with optional `statusCode`) + factories. Thrown by remote `WorkoutService` impls.                                                                                                                            |
+| `krd-errors.ts`       | `KrdValidationError` + factory — the universal validation failure type. Carries `ValidationError[]`. Thrown by `validateKrd`, `extractWorkout`, `createWorkoutKRD`.                                                                                                   |
+| `route-errors.ts`     | `RouteDescriptionError` + factory. Carries a `reason` (`not_a_course`, `missing_track`, `zero_distance`, `too_long`). Thrown by `describeRoute`.                                                                                                                      |
+| `tolerance-errors.ts` | `ToleranceExceededError` + factory — carries `ToleranceViolation[]`. Thrown when round-trip tolerances fail.                                                                                                                                                          |
 
 ## For AI Agents
 

@@ -8,6 +8,8 @@ export type {
   KRDMetadata,
   KRDRecord,
   KRDSession,
+  KRDTrack,
+  KRDTrackPoint,
 } from "./krd";
 export {
   krdEventSchema,
@@ -18,6 +20,8 @@ export {
   krdRecordSchema,
   krdSchema,
   krdSessionSchema,
+  krdTrackPointSchema,
+  krdTrackSchema,
 } from "./krd";
 
 // Workout Schema and Types

@@ -1,0 +1,10 @@
+{
+  "comment": "Worked by hand on a 6371 km sphere: 0.001 degrees of latitude is 111.19 m, and 0.001 degrees of longitude at 40.003 N is 85.18 m.",
+  "track": [
+    { "lat": 40.0, "lon": -3.0, "altitude": 600, "distance": 0 },
+    { "lat": 40.001, "lon": -3.0, "altitude": 604.5, "distance": 111.19 },
+    { "lat": 40.002, "lon": -3.0, "altitude": 609, "distance": 222.39 },
+    { "lat": 40.003, "lon": -3.0, "altitude": 611, "distance": 333.58 },
+    { "lat": 40.003, "lon": -2.999, "altitude": 610.2, "distance": 418.76 }
+  ]
+}

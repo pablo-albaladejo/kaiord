@@ -18,6 +18,8 @@ import { krdLapSchema } from "./lap";
 import { krdMetadataSchema } from "./metadata";
 import { krdRecordSchema } from "./record";
 import { krdSessionSchema } from "./session";
+import { krdTrackSchema } from "./track";
+import { checkTrackPlacement } from "./track-placement";
 
 const workoutLikeTypes = workoutLikeFileTypes as readonly string[];
 const healthTypes = healthFileTypes as readonly string[];
@@ -97,9 +99,11 @@ export const krdSchema = z
     laps: z.array(krdLapSchema).optional(),
     records: z.array(krdRecordSchema).optional(),
     events: z.array(krdEventSchema).optional(),
+    track: krdTrackSchema.optional(),
     extensions: krdExtensionsSchema.optional(),
   })
   .superRefine((value, ctx) => {
+    checkTrackPlacement(value, ctx);
     const sport = value.metadata.sport;
     if (workoutLikeTypes.includes(value.type)) {
       if (!sport || sport.length === 0) {
@@ -137,3 +141,9 @@ export {
 export { type KRDMetadata, krdMetadataSchema } from "./metadata";
 export { type KRDRecord, krdRecordSchema } from "./record";
 export { type KRDSession, krdSessionSchema } from "./session";
+export {
+  type KRDTrack,
+  type KRDTrackPoint,
+  krdTrackPointSchema,
+  krdTrackSchema,
+} from "./track";
