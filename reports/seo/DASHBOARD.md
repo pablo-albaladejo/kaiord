@@ -1,19 +1,19 @@
 # SEO/GEO Dashboard — kaiord.com
 
-_Generated 2026-09-28 19:00 UTC by `scripts/geo/seo-dashboard.mjs`. Do not edit by hand._
+_Generated 2026-12-07 21:06 UTC by `scripts/geo/seo-dashboard.mjs`. Do not edit by hand._
 
 ## KPIs
 
 | Metric | Current | Target | Source |
 | --- | --- | --- | --- |
-| Pages indexed on Google | 24/40 (-13) | all pages | gsc.jsonl |
-| Google impressions (7d) | 60 (+16) | growing | gsc.jsonl |
-| Google clicks (7d) | 7 (=) | growing | gsc.jsonl |
-| Google avg position | 6.8 (-0.5) | top 10 on 3+ non-brand queries | gsc.jsonl |
+| Pages indexed on Google | 31/53 (-1) | all pages | gsc.jsonl |
+| Google impressions (7d) | 169 (+33) | growing | gsc.jsonl |
+| Google clicks (7d) | 9 (+1) | growing | gsc.jsonl |
+| Google avg position | 13.5 (-3.4) | top 10 on 3+ non-brand queries | gsc.jsonl |
 | Bing pages in index | — | all pages | bing.jsonl |
-| Bing impressions (7d) | 10 (-10) | growing | bing.jsonl |
+| Bing impressions (7d) | 20 (+9) | growing | bing.jsonl |
 | Tracked queries where site appears (DDG/Bing proxy) | 0/12 (=) | 12/12 | serp.jsonl |
-| AI answer-engine mention rate (core 5 prompts) | perplexity 0.2 | growing | ai-visibility.jsonl |
+| AI answer-engine mention rate (core 5 prompts) | perplexity 0.4 | growing | ai-visibility.jsonl |
 
 ## KPI denominators
 
@@ -42,21 +42,30 @@ _Mentioned_ means the answer text **or one of its cited URLs** names kaiord (the
 
 | Query | Clicks | Impressions | Position |
 | --- | --- | --- | --- |
-| fit file format | 0 | 1 | 80 |
-| fit format | 0 | 1 | 25 |
-| is it free? | 0 | 1 | 1 |
-| keyord1 | 0 | 1 | 71 |
+| zepp | 1 | 1 | 2 |
+| editor workout | 0 | 1 | 31 |
+| json to fit converter | 0 | 1 | 18 |
+| keyord1 | 0 | 6 | 39.7 |
+| modo atleta | 0 | 1 | 2 |
+| workout car editor | 0 | 1 | 19 |
+| workout editor | 0 | 2 | 17.5 |
+| workout flight editor | 0 | 1 | 1 |
+| zwo file format | 0 | 2 | 7.5 |
+| ガーミン fit 変換 | 0 | 2 | 18.5 |
 
 ## AI answer-engine visibility (GEO end-goal)
 
 | Provider | Date | Mentions | Rate | Core rate | Cited | Top competitors |
 | --- | --- | --- | --- | --- | --- | --- |
-| perplexity | 2026-09-28 | 2/23 | 0.09 | 0.2 | 0 | fit-file-parser (3), Garmin FIT SDK (2), GoldenCheetah (2) |
+| perplexity | 2026-12-07 | 8/23 | 0.35 | 0.4 | 7 | fit-file-parser (3), GoldenCheetah (2), python-fitparse (2), Garmin FIT SDK (1), sports-lib (1) |
 
 ## Monthly AI visibility
 
 | Month | Provider | Runs | Mentions | Rate | Cited | EN | ES |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12 | perplexity | 1 | 8/23 | 0.35 | 7 | 6/14 | 2/9 |
+| 2026-11 | perplexity | 4 | 36/92 | 0.39 | 26 | 26/56 | 10/36 |
+| 2026-10 | perplexity | 4 | 29/92 | 0.32 | 19 | 22/56 | 7/36 |
 | 2026-09 | perplexity | 4 | 4/38 | 0.11 | 0 | 4/29 | 0/9 |
 | 2026-08 | perplexity | 4 | 2/20 | 0.1 | 0 | 2/20 | — |
 | 2026-07 | perplexity | 3 | 0/15 | 0 | 0 | 0/15 | — |
