@@ -17,6 +17,23 @@ export const formatRouteDistance = (meters: number, locale: Locale): string => {
 export const formatRouteGain = (meters: number, locale: Locale): string =>
   `${new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(meters)} m`;
 
+/**
+ * A length along a Route: whole meters under a kilometer ("300 m"),
+ * kilometers with one decimal from there ("1.5 km").
+ */
+export const formatRouteLength = (meters: number, locale: Locale): string =>
+  meters < METERS_PER_KM
+    ? formatRouteGain(meters, locale)
+    : formatRouteDistance(meters, locale);
+
+/** A gradient in percent with one decimal, signed downhill: "-6.0%". */
+export const formatRouteGradient = (percent: number, locale: Locale): string =>
+  new Intl.NumberFormat(locale, {
+    style: "percent",
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  }).format(percent / 100);
+
 /** The name the file gave the Route, or `undefined` when it gave none. */
 export const routeNameOf = (krd: KRD): string | undefined => {
   const course = krd.extensions?.course;

@@ -27,7 +27,8 @@
     "distance": "Distancia",
     "shape": "Forma",
     "gain": "Desnivel positivo",
-    "relief": "Relieve"
+    "relief": "Relieve",
+    "noRelief": "Esta ruta no tiene datos de relieve."
   },
   "shape": {
     "loop": "Circular",
@@ -38,5 +39,23 @@
     "rolling": "Ondulado",
     "hilly": "Media montaña",
     "mountainous": "Montañoso"
+  },
+  "traits": {
+    "title": "Rasgos",
+    "longest": "tramo más largo: {{length}}"
+  },
+  "trait": {
+    "sustained_climb": "Subida sostenida",
+    "short_climb": "Subida corta",
+    "sustained_descent": "Bajada sostenida",
+    "gentle_grade": "Pendiente suave",
+    "tight_turns": "Curvas cerradas"
+  },
+  "stretches": {
+    "title": "Tramos",
+    "name": "Tramo",
+    "start": "Empieza en",
+    "length": "Longitud",
+    "gradient": "Pendiente media"
   }
 }
