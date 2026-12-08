@@ -36,6 +36,7 @@
   },
   "delete": {
     "done": "Route deleted",
+    "failed": "The Route could not be deleted.",
     "undo": "Undo"
   },
   "shape": {

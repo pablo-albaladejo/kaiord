@@ -5,39 +5,30 @@
  */
 import { krdSchema } from "@kaiord/core";
 import { cleanup, screen, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { db } from "../../adapters/dexie/dexie-database";
-import { createDexiePersistence } from "../../adapters/dexie/dexie-persistence-adapter";
-import { renderWithProviders } from "../../test-utils";
+import {
+  addRouteFiles,
+  clearRoutesTables,
+  renderRoutesPage,
+  seedRoutesAthlete,
+  storedRoutes,
+} from "../../test-utils/routes-page-harness";
 import {
   gpxFile,
   SYNTHETIC_CLIMB_GPX,
   SYNTHETIC_CLIMB_POINTS,
+  syntheticGpx,
 } from "../../test-utils/synthetic-gpx";
-import RoutesPage from "./RoutesPage";
 
-const ATHLETE = "00000000-0000-4000-8000-0000000000a1";
-const TABLES = ["routes", "profiles", "meta"];
-
-const clear = () => Promise.all(TABLES.map((name) => db.table(name).clear()));
-
-const renderPage = () =>
-  renderWithProviders(<RoutesPage />, {
-    persistence: createDexiePersistence(db),
-    capabilities: ["routes"],
-  });
-
-const addClimb = async () => {
-  const user = userEvent.setup();
-  await user.upload(
-    await screen.findByLabelText("GPX file"),
-    gpxFile(SYNTHETIC_CLIMB_GPX)
-  );
-  const card = await screen.findByRole("article", { name: "Synthetic climb" });
+const addRoute = async (name: string, gpx: string) => {
+  const user = await addRouteFiles(gpxFile(gpx));
+  const card = await screen.findByRole("article", { name });
   return { user, card };
 };
+
+const addClimb = () => addRoute("Synthetic climb", SYNTHETIC_CLIMB_GPX);
 
 /** Records every file the page hands to the browser to save. */
 const captureExports = () => {
@@ -56,23 +47,18 @@ const captureExports = () => {
   return files;
 };
 
-const storedRoutes = () => db.table("routes").toArray();
-
 describe("RoutesPage, Export and delete a Route", () => {
-  beforeEach(async () => {
-    await clear();
-    await db.table("meta").put({ key: "activeProfileId", value: ATHLETE });
-  });
+  beforeEach(seedRoutesAthlete);
 
   afterEach(async () => {
     vi.restoreAllMocks();
-    await clear();
+    await clearRoutesTables();
   });
 
   it("should hand the athlete the Route as a KRD file that validates against the KRD schema", async () => {
     // Arrange
     const files = captureExports();
-    renderPage();
+    renderRoutesPage();
     const { user, card } = await addClimb();
 
     // Act
@@ -90,10 +76,48 @@ describe("RoutesPage, Export and delete a Route", () => {
     expect(krd.extensions?.course).toMatchObject({ name: "Synthetic climb" });
   });
 
+  it("should name the file of a Route called workout after the Route", async () => {
+    // Arrange
+    const files = captureExports();
+    renderRoutesPage();
+    const { user, card } = await addRoute(
+      "workout",
+      syntheticGpx({ name: "workout", points: 37 })
+    );
+
+    // Act
+    await user.click(
+      within(card).getByRole("button", { name: "Export workout" })
+    );
+
+    // Assert
+    expect(files.map((file) => file.name)).toEqual(["workout.krd"]);
+  });
+
+  it("should name the file of a Route without a name route.krd", async () => {
+    // Arrange
+    const files = captureExports();
+    renderRoutesPage();
+    const { user, card } = await addRoute(
+      "Route without a name",
+      syntheticGpx({ name: "", points: 37 })
+    );
+
+    // Act
+    await user.click(
+      within(card).getByRole("button", {
+        name: "Export Route without a name",
+      })
+    );
+
+    // Assert
+    expect(files.map((file) => file.name)).toEqual(["route.krd"]);
+  });
+
   it("should Export at the first press, with no Loss notice before or after", async () => {
     // Arrange
     const files = captureExports();
-    renderPage();
+    renderRoutesPage();
     const { user, card } = await addClimb();
     const exportButton = within(card).getByRole("button", {
       name: "Export Synthetic climb",
@@ -113,7 +137,7 @@ describe("RoutesPage, Export and delete a Route", () => {
 
   it("should remove the Route at once, without asking first, and offer undo", async () => {
     // Arrange
-    renderPage();
+    renderRoutesPage();
     const { user, card } = await addClimb();
 
     // Act
@@ -131,9 +155,33 @@ describe("RoutesPage, Export and delete a Route", () => {
     expect(screen.getByRole("button", { name: "Undo" })).toBeVisible();
   });
 
+  it("should tell the athlete when the Route could not be deleted, and keep it", async () => {
+    // Arrange
+    const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+    renderRoutesPage();
+    const { user, card } = await addClimb();
+    vi.spyOn(db.table("routes"), "delete").mockRejectedValue(
+      new Error("synthetic storage failure")
+    );
+
+    // Act
+    await user.click(
+      within(card).getByRole("button", { name: "Delete Synthetic climb" })
+    );
+    const notice = await screen.findByText("The Route could not be deleted.");
+
+    // Assert
+    expect(notice).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
+    expect(screen.queryByText("Route deleted")).toBeNull();
+    expect(screen.getByRole("article", { name: "Synthetic climb" })).toBe(card);
+    expect(await storedRoutes()).toHaveLength(1);
+    expect(JSON.stringify(logged.mock.calls)).not.toContain("Synthetic climb");
+  });
+
   it("should bring the Route back with its description when the delete is undone", async () => {
     // Arrange
-    renderPage();
+    renderRoutesPage();
     const { user, card } = await addClimb();
     const [added] = await storedRoutes();
     await user.click(
@@ -158,7 +206,7 @@ describe("RoutesPage, Export and delete a Route", () => {
 
   it("should keep a deleted Route deleted after the App is reloaded", async () => {
     // Arrange
-    renderPage();
+    renderRoutesPage();
     const { user, card } = await addClimb();
     await user.click(
       within(card).getByRole("button", { name: "Delete Synthetic climb" })
@@ -167,7 +215,7 @@ describe("RoutesPage, Export and delete a Route", () => {
 
     // Act
     cleanup();
-    renderPage();
+    renderRoutesPage();
 
     // Assert
     expect(await screen.findByText("You have no routes yet.")).toBeVisible();
@@ -180,7 +228,7 @@ describe("RoutesPage, Export and delete a Route", () => {
     const logged = ["error", "warn", "info", "log"].map((level) =>
       vi.spyOn(console, level as "error").mockImplementation(() => {})
     );
-    renderPage();
+    renderRoutesPage();
     const { user, card } = await addClimb();
 
     // Act

@@ -5,14 +5,13 @@ import { routeNameOf } from "./format-route";
 
 const KRD_FORMAT = "krd";
 const UNNAMED_FILE = "route";
-/** What `sanitizeFilename` returns when a name leaves nothing to keep. */
-const SANITIZER_FALLBACK = "workout";
 
-/** The file name of an exported Route: its name made safe, or "route". */
-export const routeFilename = (krd: KRD): string => {
-  const safe = sanitizeFilename(routeNameOf(krd) ?? "");
-  return `${safe === SANITIZER_FALLBACK ? UNNAMED_FILE : safe}.${KRD_FORMAT}`;
-};
+/**
+ * The file name of an exported Route: its name made safe, or "route" when
+ * it has no name or its name leaves nothing a file name can keep.
+ */
+export const routeFilename = (krd: KRD): string =>
+  `${sanitizeFilename(routeNameOf(krd) ?? "", UNNAMED_FILE)}.${KRD_FORMAT}`;
 
 /**
  * Hands the athlete a Route as a KRD file: the stored KRD as it is, so

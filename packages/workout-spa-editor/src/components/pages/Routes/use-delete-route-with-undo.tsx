@@ -15,7 +15,8 @@ const UNDO_CLASS =
 /**
  * Removes a Route at once, without asking, then offers Undo, which writes
  * the same record back: its KRD, its description and when it was added.
- * Routes stay on this device, so there is no tombstone to outlive.
+ * Routes stay on this device, so there is no tombstone to outlive. A
+ * delete that fails says so and leaves the Route where it was.
  */
 export function useDeleteRouteWithUndo() {
   const { routes } = usePersistence();
@@ -28,6 +29,7 @@ export function useDeleteRouteWithUndo() {
         await routes.delete(route.id);
       } catch (error) {
         logFailure("routes-delete", error);
+        toast({ title: t("delete.failed"), variant: "error" });
         return;
       }
       const restore = () =>

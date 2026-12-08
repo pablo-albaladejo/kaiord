@@ -21,9 +21,10 @@ export const triggerDownload = (content: string, filename: string): void => {
 /**
  * Sanitize filename for safe file system usage. Accented letters fold to
  * their base letter (NFD, then the combining marks are dropped), so
- * "auditoría" becomes "auditoria" rather than "auditor_a".
+ * "auditoría" becomes "auditoria" rather than "auditor_a". A name that
+ * leaves nothing to keep becomes `unnamed`.
  */
-export const sanitizeFilename = (name: string): string => {
+export const sanitizeFilename = (name: string, unnamed = "workout"): string => {
   return (
     name
       .normalize("NFD")
@@ -32,6 +33,6 @@ export const sanitizeFilename = (name: string): string => {
       .replace(/_+/g, "_")
       .replace(/^_|_$/g, "")
       .toLowerCase()
-      .slice(0, 50) || "workout"
+      .slice(0, 50) || unnamed
   );
 };

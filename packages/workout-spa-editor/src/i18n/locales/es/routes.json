@@ -36,6 +36,7 @@
   },
   "delete": {
     "done": "Ruta eliminada",
+    "failed": "No se ha podido eliminar la Ruta.",
     "undo": "Deshacer"
   },
   "shape": {
