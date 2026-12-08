@@ -22,6 +22,7 @@ export const createDexieRouteRepository = (
   const table = () => db.table<RouteRecord>("routes");
   return {
     listByProfile: (profileId) => readRoutesOf(db, profileId),
+    getById: (id) => table().get(id),
     put: async (route) => {
       await table().put(route);
     },

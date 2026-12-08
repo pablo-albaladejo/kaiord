@@ -8,6 +8,7 @@ export const createInMemoryRouteRepository = (): RouteRepository => {
       [...rows.values()]
         .filter((route) => route.profileId === profileId)
         .sort((a, b) => b.addedAt.localeCompare(a.addedAt)),
+    getById: async (id) => rows.get(id),
     put: async (route) => {
       rows.set(route.id, route);
     },

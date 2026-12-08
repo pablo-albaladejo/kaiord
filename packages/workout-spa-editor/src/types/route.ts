@@ -9,12 +9,22 @@ import type { RouteDescription } from "@kaiord/core/route";
 
 import type { KRD } from "./krd";
 
+/**
+ * A description as it is found in the store: an older App may have written
+ * it from an older Terrain trait list, so its version is any number until
+ * it is checked against the list this App can name.
+ */
+export type StoredRouteDescription = Omit<
+  RouteDescription,
+  "traitListVersion"
+> & { traitListVersion: number };
+
 export type RouteRecord = {
   id: string;
   profileId: string;
   /** A KRD of type `course` carrying the Route's `track`. */
   krd: KRD;
-  description: RouteDescription;
+  description: StoredRouteDescription;
   /** ISO 8601, the moment the athlete added it. */
   addedAt: string;
 };

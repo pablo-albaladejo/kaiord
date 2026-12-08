@@ -14,7 +14,7 @@ import {
   storedRoutes,
   textsOf,
 } from "../../test-utils/routes-page-harness";
-import { gpxFile } from "../../test-utils/synthetic-gpx";
+import { gpxFile, SYNTHETIC_CLIMB_GPX } from "../../test-utils/synthetic-gpx";
 import {
   SYNTHETIC_VALLEY_GPX,
   SYNTHETIC_VALLEY_NO_ALTITUDE_GPX,
@@ -166,6 +166,33 @@ describe("RoutesPage, the terrain on a Route's card", () => {
     // Assert
     expect(card).toHaveTextContent(/^Synthetic valleyExportDelete$/);
     expect(JSON.stringify(logged.mock.calls)).not.toContain("Synthetic valley");
+    logged.mockRestore();
+  });
+
+  it("should try a Route that cannot be described once, however the Routes change", async () => {
+    // Arrange
+    const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+    renderRoutesPage();
+    await addValley();
+    cleanup();
+    await db
+      .table("routes")
+      .toCollection()
+      .modify((route) => {
+        route.krd = { ...route.krd, track: undefined };
+        route.description = { ...route.description, traitListVersion: 0 };
+      });
+    renderRoutesPage();
+    await waitFor(() => expect(logged).toHaveBeenCalledTimes(1));
+
+    // Act
+    await addRouteFiles(gpxFile(SYNTHETIC_CLIMB_GPX));
+    await screen.findByRole("article", { name: "Synthetic climb" });
+    await vi.dynamicImportSettled();
+
+    // Assert
+    expect(logged).toHaveBeenCalledTimes(1);
+    expect(await storedRoutes()).toHaveLength(2);
     logged.mockRestore();
   });
 });
