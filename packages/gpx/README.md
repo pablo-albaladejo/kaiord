@@ -49,6 +49,7 @@ A track point carries no time: a KRD `track` describes a path, not a ride.
 
 - Track points (`trk`/`trkseg`/`trkpt`). Several tracks or segments are joined in file order and distance continues across each join: the straight line between two parts counts as distance.
 - Route points (`rte`/`rtept`), when the file has no track point. Beside a track, a route is left out and reported.
+- Elements may carry a namespace prefix (`<g:gpx xmlns:g="http://www.topografix.com/GPX/1/1">`). The prefix of the root element is the GPX one; an element with another prefix is not read as GPX.
 - A point without `ele` has no `altitude`. Nothing is filled in. An `ele` that is empty or not a number also reads as no altitude, and is reported.
 - A `metadata/time` with an offset (`2024-05-01T10:00:00+02:00`) is converted to UTC. One that cannot be placed in time (words, another notation, no zone) reads as no time, and is reported. No file is refused for its time.
 
@@ -56,17 +57,17 @@ A track point carries no time: a KRD `track` describes a path, not a ride.
 
 The reader throws a `GpxParsingError`. Its `reason` says which rule refused the file:
 
-| `reason`                  | When                                                           |
-| ------------------------- | -------------------------------------------------------------- |
-| `not_gpx`                 | The text has no `gpx` root, or is not XML                      |
-| `too_large`               | The text is longer than `MAX_GPX_CHARACTERS` (20 000 000)      |
-| `too_many_points`         | More than `MAX_GPX_POINTS` (250 000) points would be read      |
-| `too_few_points`          | Fewer than two points: a course needs at least two             |
-| `invalid_coordinate`      | A latitude or longitude that is missing or not a number        |
-| `coordinate_out_of_range` | A latitude outside -90 to 90, or a longitude outside -180..180 |
-| `zero_length`             | All the points coincide                                        |
+| `reason`                  | When                                                                                                                            |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `not_gpx`                 | The text has no `gpx` root, is not XML, or its elements do not nest: a closing tag that does not match, or an element left open |
+| `too_large`               | The text is longer than `MAX_GPX_CHARACTERS` (20 000 000)                                                                       |
+| `too_many_points`         | More than `MAX_GPX_POINTS` (250 000) points would be read                                                                       |
+| `too_few_points`          | Fewer than two points: a course needs at least two                                                                              |
+| `invalid_coordinate`      | A latitude or longitude that is missing or not a number                                                                         |
+| `coordinate_out_of_range` | A latitude outside -90 to 90, or a longitude outside -180..180                                                                  |
+| `zero_length`             | All the points coincide                                                                                                         |
 
-Both limits are checked on the raw text, before the XML is parsed. Only the points that will be read count against `MAX_GPX_POINTS`: the track points, or the route points of a file with no track point. Points inside a comment or character data do not count.
+Both limits are checked on the raw text, before the XML is parsed. Only the points that will be read count against `MAX_GPX_POINTS`: the points inside track segments, or the points inside routes when the file has none of those. A point tag anywhere else does not count: inside `extensions`, a comment, character data or a document type declaration, or a `trkpt` outside a track segment.
 
 `GpxParsingError` is defined in `@kaiord/core` beside the other formats' parsing errors, and re-exported here.
 

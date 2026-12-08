@@ -26,6 +26,15 @@ module.exports = [
     modifyEsbuildConfig: externalize(["zod"]),
   },
   {
+    // The Route description alone: what a consumer that only describes
+    // Routes loads. It must stay a small part of the root entry above.
+    name: "@kaiord/core/route",
+    path: "packages/core/dist/route.js",
+    limit: "5 kB",
+    import: "*",
+    modifyEsbuildConfig: externalize(["zod"]),
+  },
+  {
     name: "@kaiord/fit",
     path: "packages/fit/dist/index.js",
     limit: "70 kB",

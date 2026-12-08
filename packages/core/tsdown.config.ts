@@ -2,7 +2,9 @@ import { defineConfig } from "tsdown";
 
 export default defineConfig([
   {
-    entry: { index: "src/index.ts" },
+    // One build for both entries: the Route modules land in a chunk the two
+    // share, so `RouteDescriptionError` is the same class from either.
+    entry: { index: "src/index.ts", route: "src/route.ts" },
     format: ["esm"],
     dts: true,
     sourcemap: true,

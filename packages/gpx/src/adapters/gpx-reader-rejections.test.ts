@@ -33,6 +33,18 @@ describe("GPX reader: files it refuses", () => {
       `<TrainingCenterDatabase><Courses/></TrainingCenterDatabase>`,
     ],
     ["XML that never closes", `<gpx version="1.1"><!-- unfinished`],
+    [
+      "XML whose closing tags do not match",
+      `<gpx version="1.1"><trk><trkseg>${trkptAt(0)}${trkptAt(1)}</wrong></trk></gpx>`,
+    ],
+    [
+      "XML that closes an element it never opened",
+      `<gpx version="1.1">${trk(trkseg(trkptAt(0), trkptAt(1)))}</gpx></trk>`,
+    ],
+    [
+      "XML with a tag left open",
+      `<gpx version="1.1"><trk><trkseg>${trkptAt(0)}${trkptAt(1)}</trk></gpx>`,
+    ],
   ])(
     "should reject %s as not being GPX with a typed parsing error",
     async (_kind, text) => {
@@ -59,6 +71,19 @@ describe("GPX reader: files it refuses", () => {
 
     // Assert
     expect((error as GpxParsingError).cause).toBeInstanceOf(Error);
+  });
+
+  it("should say which closing tag is out of place in the cause of the rejection", async () => {
+    // Arrange
+    const text = `<gpx version="1.1"><trk><trkseg>${trkptAt(0)}${trkptAt(1)}</wrong></trk></gpx>`;
+
+    // Act
+    const error = await rejection(text);
+
+    // Assert
+    expect((error as GpxParsingError).cause).toMatchObject({
+      message: "</wrong> closes <trkseg>",
+    });
   });
 
   it.each([

@@ -1,11 +1,14 @@
+import { MAX_ROUTE_LENGTH_M } from "../route/route-thresholds";
+
 /** Why a KRD could not be described as a Route. */
 export type RouteDescriptionRejection =
-  "not_a_course" | "missing_track" | "zero_distance";
+  "not_a_course" | "missing_track" | "zero_distance" | "too_long";
 
 const MESSAGES: Record<RouteDescriptionRejection, string> = {
   not_a_course: "Only a KRD of type course can be described as a Route.",
   missing_track: "The course has no track, so there is no path to describe.",
   zero_distance: "The course has a total distance of zero.",
+  too_long: `The course is longer than ${MAX_ROUTE_LENGTH_M} m, the longest Route that is described.`,
 };
 
 /**
