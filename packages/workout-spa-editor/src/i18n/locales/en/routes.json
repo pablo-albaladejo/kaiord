@@ -11,7 +11,8 @@
     "distance": "Distance",
     "shape": "Shape",
     "gain": "Elevation gain",
-    "relief": "Relief"
+    "relief": "Relief",
+    "noRelief": "This route has no relief data."
   },
   "shape": {
     "loop": "Loop",
@@ -22,5 +23,23 @@
     "rolling": "Rolling",
     "hilly": "Hilly",
     "mountainous": "Mountainous"
+  },
+  "traits": {
+    "title": "Traits",
+    "longest": "longest: {{length}}"
+  },
+  "trait": {
+    "sustained_climb": "Sustained climb",
+    "short_climb": "Short climb",
+    "sustained_descent": "Sustained descent",
+    "gentle_grade": "Gentle slope",
+    "tight_turns": "Tight turns"
+  },
+  "stretches": {
+    "title": "Stretches",
+    "name": "Stretch",
+    "start": "Starts at",
+    "length": "Length",
+    "gradient": "Average gradient"
   }
 }

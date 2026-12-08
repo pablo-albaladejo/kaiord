@@ -60,7 +60,7 @@ describe("RoutesPage", () => {
     expect(within(card).getByText("10.0 km")).toBeInTheDocument();
     expect(within(card).getByText("Point to point")).toBeInTheDocument();
     expect(within(card).getByText("300 m")).toBeInTheDocument();
-    expect(within(card).getByText("Mountainous")).toBeInTheDocument();
+    expect(within(card).getAllByText("Mountainous")).toHaveLength(2);
   });
 
   it("should list the Route again after the App is reloaded", async () => {
