@@ -11,6 +11,9 @@ export const createInMemoryRouteRepository = (): RouteRepository => {
     put: async (route) => {
       rows.set(route.id, route);
     },
+    delete: async (id) => {
+      rows.delete(id);
+    },
     deleteByProfile: async (profileId) => {
       for (const [id, route] of rows)
         if (route.profileId === profileId) rows.delete(id);

@@ -28,7 +28,15 @@
     "shape": "Shape",
     "gain": "Elevation gain",
     "relief": "Relief",
-    "noRelief": "This route has no relief data."
+    "noRelief": "This route has no relief data.",
+    "export": "Export",
+    "exportLabel": "Export {{name}}",
+    "delete": "Delete",
+    "deleteLabel": "Delete {{name}}"
+  },
+  "delete": {
+    "done": "Route deleted",
+    "undo": "Undo"
   },
   "shape": {
     "loop": "Loop",

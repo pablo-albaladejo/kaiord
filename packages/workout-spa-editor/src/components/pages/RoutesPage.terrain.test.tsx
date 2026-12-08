@@ -180,7 +180,7 @@ describe("RoutesPage, the terrain on a Route's card", () => {
     await waitFor(() => expect(logged).toHaveBeenCalled());
 
     // Assert
-    expect(card).toHaveTextContent(/^Synthetic valley$/);
+    expect(card).toHaveTextContent(/^Synthetic valleyExportDelete$/);
     expect(JSON.stringify(logged.mock.calls)).not.toContain("Synthetic valley");
     logged.mockRestore();
   });
