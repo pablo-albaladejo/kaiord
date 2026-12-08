@@ -142,7 +142,7 @@ describe("RoutesPage", () => {
     chooser.mockRestore();
   });
 
-  it("should take one GPX file at a time", async () => {
+  it("should take GPX files, several at a time", async () => {
     // Arrange
     renderPage();
 
@@ -151,7 +151,7 @@ describe("RoutesPage", () => {
 
     // Assert
     expect(input).toHaveAttribute("type", "file");
-    expect(input).not.toHaveAttribute("multiple");
+    expect(input).toHaveAttribute("multiple");
     expect(input).toHaveAttribute("accept", ".gpx,application/gpx+xml");
   });
 

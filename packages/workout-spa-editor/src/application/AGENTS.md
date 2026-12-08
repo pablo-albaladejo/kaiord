@@ -35,7 +35,7 @@ Use cases. Pure functions and small orchestrators that take a `PersistencePort` 
 - `coaching/` — coaching domain use cases (link/unlink, convert, zones sync, expand-day, heal-id-shape).
 - `library/` — workout template use cases (add/update/delete/schedule).
 - `profile/` — profile + sport-zone use cases (CRUD + cascade-delete).
-- `routes/` — the athlete's Routes: `add-route.ts` reads a GPX file into a KRD course (the reader is injected), describes it with `describeRoute` and keeps both through `RouteRepository`.
+- `routes/` — the athlete's Routes: `add-route.ts` reads a GPX file into a KRD course (the reader is injected), describes it with `describeRoute` and keeps both through `RouteRepository`. `add-routes.ts` does that for several files, one after another, and returns how many were added and why each of the others failed; `route-add-failure.ts` folds the readers' `reason`s into the ones the athlete is told.
 - `shared/` — cross-domain helpers (date utilities).
 
 ## For AI Agents
