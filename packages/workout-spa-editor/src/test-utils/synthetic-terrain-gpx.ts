@@ -3,6 +3,7 @@
  * made up: straight legs laid north or east from a made-up origin, each at
  * one gradient. Never a real road or a real ride.
  */
+import { gpxDocument, SYNTHETIC_ORIGIN } from "./synthetic-gpx-document";
 
 export type SyntheticLeg = {
   /** Length of the leg in meters. */
@@ -15,7 +16,7 @@ export type SyntheticLeg = {
 
 type Point = { lat: number; lon: number; ele: number };
 
-const START: Point = { lat: 40, lon: -3, ele: 500 };
+const START: Point = { ...SYNTHETIC_ORIGIN, ele: 500 };
 const STEP_M = 25;
 /** Meters in one degree of latitude on a sphere of radius 6 371 km. */
 const M_PER_DEG = 111_194.93;
@@ -41,23 +42,17 @@ const pointsOf = (legs: SyntheticLeg[]): Point[] => {
   return points;
 };
 
-const xmlOf = ({ lat, lon, ele }: Point, withAltitude: boolean): string => {
-  const altitude = withAltitude ? `<ele>${ele.toFixed(2)}</ele>` : "";
-  return `<trkpt lat="${lat.toFixed(7)}" lon="${lon.toFixed(7)}">${altitude}</trkpt>`;
-};
-
 export const syntheticTerrainGpx = (
   name: string,
   legs: SyntheticLeg[],
   { altitude = true }: { altitude?: boolean } = {}
 ): string =>
-  [
-    '<?xml version="1.0" encoding="UTF-8"?>',
-    '<gpx version="1.1" creator="kaiord-synthetic-fixture" xmlns="http://www.topografix.com/GPX/1/1">',
-    `<trk><name>${name}</name><trkseg>`,
-    ...pointsOf(legs).map((point) => xmlOf(point, altitude)),
-    "</trkseg></trk></gpx>",
-  ].join("\n");
+  gpxDocument({
+    name,
+    points: pointsOf(legs).map(({ lat, lon, ele }) =>
+      altitude ? { lat, lon, ele } : { lat, lon }
+    ),
+  });
 
 /**
  * 10 km with one Stretch of every kind and two right-angle corners:

@@ -19,11 +19,8 @@ export const SYNTHETIC_PLANNED_GPX = syntheticGpx({
   name: "Synthetic planned route",
   points: 37,
   altitude: { from: 100, to: 120 },
-})
-  .replaceAll("<trkseg>", "")
-  .replaceAll("</trkseg>", "")
-  .replaceAll("trkpt", "rtept")
-  .replaceAll("trk>", "rte>");
+  as: "route",
+});
 
 /** Text that is not GPX at all. */
 export const NOT_GPX_TEXT = "Synthetic notes, not a path";
@@ -31,5 +28,5 @@ export const NOT_GPX_TEXT = "Synthetic notes, not a path";
 /** A GPX with a single point, which cannot make a path. */
 export const SYNTHETIC_ONE_POINT_GPX = syntheticGpx({
   name: "Synthetic single point",
-  points: 2,
-}).replace(/<trkpt lat="40\.0005"[^\n]*\n/, "");
+  points: 1,
+});

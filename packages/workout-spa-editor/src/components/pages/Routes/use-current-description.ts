@@ -4,10 +4,7 @@ import { useEffect, useState } from "react";
 import { refreshRouteDescription } from "../../../application/routes/refresh-route-description";
 import { usePersistence } from "../../../contexts/persistence-context";
 import { logFailure } from "../../../lib/log-failure";
-import type {
-  RouteRecord,
-  StoredRouteDescription,
-} from "../../../types/route";
+import type { RouteRecord, StoredRouteDescription } from "../../../types/route";
 
 /**
  * The Terrain trait list this App can name. Typed from the description
