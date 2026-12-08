@@ -40,6 +40,7 @@
 - **Never spread a per-point or per-step array into a call** (`Math.max(...values)`): a long Route overflows the stack. Use a loop or `reduce`.
 - **Changing a Terrain trait identifier, or what one means, bumps `TERRAIN_TRAIT_LIST_VERSION`.** A trait the Route does not have is absent: there is no trait with a zero measure.
 - **Relief is `known` or `unknown`, never guessed.** No altitude is filled in, and a Route with unknown relief has no Stretches.
+- **Two entries export this directory.** `@kaiord/core` and `@kaiord/core/route` (`src/route.ts`) are built together, so they share one copy of these modules and `RouteDescriptionError` is the same class from either. A new public export goes in both. Nothing here may import a module outside this directory other than `../schemas/krd` types and `../types/route-errors`: the `./route` entry must not drag the rest of the core in.
 - Open questions recorded for the human reviewer, not to be changed in passing: the Stretch thresholds and detection method, how altitude gaps are measured, and the absence of a `tight_turns` trait when there are no tight turns.
 
 ### Testing Requirements

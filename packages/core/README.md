@@ -510,6 +510,9 @@ pnpm clean                  # Clean build artifacts
 import { krdSchema, sportSchema } from "@kaiord/core";
 import type { KRD, Sport } from "@kaiord/core";
 
+// The Route description alone (separate entry, without the rest of the core)
+import { describeRoute } from "@kaiord/core/route";
+
 // Test utilities (separate export, not included in main bundle)
 import { loadKrdFixture } from "@kaiord/core/test-utils";
 
