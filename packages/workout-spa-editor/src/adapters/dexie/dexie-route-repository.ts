@@ -25,6 +25,7 @@ export const createDexieRouteRepository = (
     put: async (route) => {
       await table().put(route);
     },
+    delete: (id) => table().delete(id),
     deleteByProfile: async (profileId) => {
       await table().where("profileId").equals(profileId).delete();
     },

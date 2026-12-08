@@ -12,7 +12,15 @@
     "shape": "Forma",
     "gain": "Desnivel positivo",
     "relief": "Relieve",
-    "noRelief": "Esta ruta no tiene datos de relieve."
+    "noRelief": "Esta ruta no tiene datos de relieve.",
+    "export": "Exportar",
+    "exportLabel": "Exportar {{name}}",
+    "delete": "Eliminar",
+    "deleteLabel": "Eliminar {{name}}"
+  },
+  "delete": {
+    "done": "Ruta eliminada",
+    "undo": "Deshacer"
   },
   "shape": {
     "loop": "Circular",

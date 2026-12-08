@@ -5,6 +5,8 @@ export type RouteRepository = {
   /** The Routes of one profile, most recently added first. */
   listByProfile: (profileId: string) => Promise<RouteRecord[]>;
   put: (route: RouteRecord) => Promise<void>;
+  /** Removes one Route; a no-op when it is already gone. */
+  delete: (id: string) => Promise<void>;
   /** Bulk-delete every Route of a profile (profile-delete cascade). */
   deleteByProfile: (profileId: string) => Promise<void>;
 };
