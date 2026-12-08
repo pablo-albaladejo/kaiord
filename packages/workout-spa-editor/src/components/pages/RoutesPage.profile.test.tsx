@@ -84,7 +84,9 @@ describe("RoutesPage, the elevation profile on a Route's card", () => {
     // Act
     const profile = await findProfile(card);
     const line = lineOf(profile);
-    const top = line.reduce((high, point) => (point[1] < high[1] ? point : high));
+    const top = line.reduce((high, point) =>
+      point[1] < high[1] ? point : high
+    );
 
     // Assert
     expect(line[0]?.[0]).toBe(0);
