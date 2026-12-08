@@ -25,11 +25,11 @@ const BAR_HEIGHT = 8;
 export function RouteProfileMarks({ stretches, xOf }: RouteProfileMarksProps) {
   return (
     <g className="fill-ink-muted">
-      {stretches.map((stretch) => {
+      {stretches.map((stretch, index) => {
         const x = xOf(stretch.start);
         const width = xOf(stretch.start + stretch.length) - x;
         return (
-          <g key={stretch.start}>
+          <g key={`${index}:${stretch.kind}:${stretch.start}`}>
             <rect
               data-testid="route-profile-stretch"
               x={x}

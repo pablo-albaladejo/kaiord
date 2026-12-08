@@ -44,8 +44,11 @@ export function RouteStretches({ stretches, tableId }: RouteStretchesProps) {
             </tr>
           </thead>
           <tbody>
-            {stretches.map((stretch) => (
-              <tr key={stretch.start} className="border-t border-edge-soft">
+            {stretches.map((stretch, index) => (
+              <tr
+                key={`${index}:${stretch.kind}:${stretch.start}`}
+                className="border-t border-edge-soft"
+              >
                 <td className={CELL_CLASS}>{t(`trait.${stretch.kind}`)}</td>
                 <td className={CELL_CLASS}>
                   {formatRouteLength(stretch.start, locale)}
