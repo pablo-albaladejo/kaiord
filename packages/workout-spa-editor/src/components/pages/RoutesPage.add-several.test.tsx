@@ -106,7 +106,7 @@ describe("RoutesPage, adding several files", () => {
       within(notice).getByText("Fewer than two points, so there is no path (1)")
     ).toBeVisible();
     expect(
-      screen.getByRole("article", { name: "Synthetic climb" })
+      await screen.findByRole("article", { name: "Synthetic climb" })
     ).toBeVisible();
     expect(screen.getAllByRole("article")).toHaveLength(1);
   });
