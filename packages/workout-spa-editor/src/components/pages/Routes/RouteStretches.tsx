@@ -5,7 +5,11 @@ import { useActiveLocale } from "../../../i18n/LocaleProvider";
 import { useTranslate } from "../../../i18n/use-translate";
 import { formatRouteGradient, formatRouteLength } from "./format-route";
 
-export type RouteStretchesProps = { stretches: RouteStretch[] };
+export type RouteStretchesProps = {
+  stretches: RouteStretch[];
+  /** The table's id, for whatever points at these Stretches as text. */
+  tableId?: string;
+};
 
 const HEADING_CLASS = "m-0 text-[12px] font-medium text-ink-muted";
 const HEAD_CELL_CLASS = "py-1 pr-3 text-left font-normal text-ink-muted";
@@ -13,7 +17,7 @@ const CELL_CLASS = "py-1 pr-3 tabular-nums text-ink-strong";
 const COLUMNS = ["name", "start", "length", "gradient"] as const;
 
 /** The Stretches of a Route, in Route order, as text. */
-export function RouteStretches({ stretches }: RouteStretchesProps) {
+export function RouteStretches({ stretches, tableId }: RouteStretchesProps) {
   const t = useTranslate("routes");
   const locale = useActiveLocale();
   const headingId = useId();
@@ -26,6 +30,7 @@ export function RouteStretches({ stretches }: RouteStretchesProps) {
       </h3>
       <div className="overflow-x-auto">
         <table
+          id={tableId}
           aria-labelledby={headingId}
           className="mt-1 w-full border-collapse text-[13px]"
         >

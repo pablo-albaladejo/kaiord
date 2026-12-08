@@ -24,7 +24,9 @@ export function RouteCard({ route }: RouteCardProps) {
       >
         {routeNameOf(route.krd) ?? t("card.unnamed")}
       </h2>
-      {description && <RouteTerrain description={description} />}
+      {description && (
+        <RouteTerrain description={description} track={route.krd.track} />
+      )}
     </article>
   );
 }

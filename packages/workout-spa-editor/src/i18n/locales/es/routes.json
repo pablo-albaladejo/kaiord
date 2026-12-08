@@ -41,5 +41,9 @@
     "start": "Empieza en",
     "length": "Longitud",
     "gradient": "Pendiente media"
+  },
+  "profile": {
+    "title": "Perfil de altitud",
+    "stretches": "Cada tramo marcado en este perfil aparece en la tabla Tramos."
   }
 }

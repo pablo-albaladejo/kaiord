@@ -41,5 +41,9 @@
     "start": "Starts at",
     "length": "Length",
     "gradient": "Average gradient"
+  },
+  "profile": {
+    "title": "Elevation profile",
+    "stretches": "Each Stretch marked on this profile is listed in the Stretches table."
   }
 }

@@ -1,12 +1,19 @@
 import type { RouteDescription } from "@kaiord/core/route";
+import { useId } from "react";
 
 import { useActiveLocale } from "../../../i18n/LocaleProvider";
 import { useTranslate } from "../../../i18n/use-translate";
 import { formatRouteDistance, formatRouteGain } from "./format-route";
+import type { RouteTrack } from "./route-profile-geometry";
+import { RouteProfile } from "./RouteProfile";
 import { RouteStretches } from "./RouteStretches";
 import { RouteTraits } from "./RouteTraits";
 
-export type RouteTerrainProps = { description: RouteDescription };
+export type RouteTerrainProps = {
+  description: RouteDescription;
+  /** The path the description was worked out from, for the profile. */
+  track?: RouteTrack;
+};
 
 type Fact = { label: string; value: string };
 
@@ -15,9 +22,10 @@ type Fact = { label: string; value: string };
  * Stretches. A Route whose relief is unknown says so, where a missing
  * climb would otherwise read as a flat road.
  */
-export function RouteTerrain({ description }: RouteTerrainProps) {
+export function RouteTerrain({ description, track }: RouteTerrainProps) {
   const t = useTranslate("routes");
   const locale = useActiveLocale();
+  const stretchesId = useId();
   const { distance, shape, relief, traits, stretches } = description;
   const facts: Fact[] = [
     { label: t("card.distance"), value: formatRouteDistance(distance, locale) },
@@ -47,8 +55,15 @@ export function RouteTerrain({ description }: RouteTerrainProps) {
           {t("card.noRelief")}
         </p>
       )}
+      {relief.status === "known" && (
+        <RouteProfile
+          track={track}
+          stretches={stretches}
+          stretchesId={stretchesId}
+        />
+      )}
       <RouteTraits traits={traits} />
-      <RouteStretches stretches={stretches} />
+      <RouteStretches stretches={stretches} tableId={stretchesId} />
     </>
   );
 }
