@@ -3,8 +3,24 @@
     "title": "Tus rutas",
     "loading": "Cargando tus rutas...",
     "empty": "Aún no tienes rutas.",
+    "emptyHint": "Elige Añadir y selecciona los archivos GPX de las carreteras por las que sales. Cada uno se convierte en una Ruta guardada en este dispositivo.",
     "add": "Añadir",
     "fileLabel": "Archivo GPX"
+  },
+  "failed": {
+    "title_one": "No se ha podido añadir {{count}} archivo.",
+    "title_other": "No se han podido añadir {{count}} archivos.",
+    "counted": "{{reason}} ({{count}})",
+    "reason": {
+      "not_gpx": "No es un archivo GPX",
+      "too_large": "Demasiado grande para leerlo",
+      "too_many_points": "Demasiados puntos para leerlo",
+      "too_few_points": "Menos de dos puntos: no hay recorrido",
+      "bad_position": "Un punto tiene una posición que no es válida",
+      "no_length": "El recorrido no tiene longitud",
+      "too_long": "Demasiado largo para ser una Ruta",
+      "unreadable": "No se ha podido leer"
+    }
   },
   "card": {
     "unnamed": "Ruta sin nombre",

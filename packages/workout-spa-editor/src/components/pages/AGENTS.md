@@ -35,8 +35,11 @@ Page components mounted by Wouter routes in `App.tsx`. Each page composes organi
 ### Routes page (the Routes Capability)
 
 - `RoutesPage.tsx` / `.test.tsx` — "Your routes", routed at `capabilityHome("routes")`. The test drives the screen on the real browser database with synthetic GPX (`test-utils/synthetic-gpx.ts`).
-- `Routes/AddRouteButton.tsx` — Add, the screen's one primary action: a button over a hidden GPX file input.
-- `Routes/use-add-route.ts` — reads the file and calls the `addRoute` use case through the persistence port.
+- `RoutesPage.add-several.test.tsx`, `RoutesPage.add-several.locale.test.tsx` — the same seam for adding several files at once: the files that fail, the message, the empty state, in English and Spanish (`test-utils/synthetic-gpx-batch.ts`).
+- `Routes/AddRouteButton.tsx` — Add, the screen's one primary action: a button over a hidden GPX file input that takes several files.
+- `Routes/use-add-route.ts` — calls the `addRoutes` use case through the persistence port and holds the reasons of the files that failed. Only a reason reaches the console, never a name or an exception's text.
+- `Routes/RouteAddNotice.tsx` — how many files were not added and why, one line per reason; static wording from the `routes` dictionary, dismissible, replaced by the next Add.
+- `Routes/RoutesEmptyState.tsx` — no Routes yet: tells the athlete how to add the first and points at Add.
 - `Routes/RouteCard.tsx`, `Routes/format-route.ts` — the card (name, distance, shape, elevation gain, relief class) and its formatting.
 
 ### Editor page
