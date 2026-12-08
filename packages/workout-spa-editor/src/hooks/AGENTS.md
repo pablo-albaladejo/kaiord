@@ -18,6 +18,7 @@ Custom React hooks. This is where the SPA bridges the persistence layer (Dexie v
 - `use-ai-providers-live.ts` / `.test.tsx` — `useLiveQuery` over AI provider configs.
 - `use-ai-custom-prompt-live.ts` / `.test.tsx` — `useLiveQuery` over the custom-prompt meta-row.
 - `use-library-templates-live.ts` / `.test.tsx` — `useLiveQuery` over the Library templates.
+- `use-routes-live.ts` — the active athlete's id and their Routes (most recently added first), read in ONE `useLiveQuery` callback so a switch of athlete never shows one athlete's Routes under another. `undefined` while loading; `profileId` is `null` with no athlete, and Add stays disabled then. Covered through `components/pages/RoutesPage*.test.tsx`.
 - `use-coaching-activities.ts` / `.test.ts` — `useLiveQuery` over coaching activities for a profile + date range.
 
 ### Editor + workflow hooks
