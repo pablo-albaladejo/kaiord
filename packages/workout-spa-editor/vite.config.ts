@@ -92,6 +92,18 @@ export default defineConfig({
               name: "vendor-dnd",
               test: /[\\/]node_modules[\\/]@dnd-kit[\\/]/,
             },
+            // Every file of the core's build except its root entry: today
+            // `@kaiord/core/route` and the chunk it shares with the root.
+            // Ahead of `kaiord-core` so first load does not carry the Route
+            // description, which only a dynamic import reaches. It must not
+            // take its dependencies along: the class-field helper every
+            // error class of the core uses would move here, and first load
+            // would fetch this chunk for it.
+            {
+              name: "kaiord-core-route",
+              test: /[\\/]packages[\\/]core[\\/]dist[\\/](?!index\.js)/,
+              includeDependenciesRecursively: false,
+            },
             { name: "kaiord-core", test: /[\\/]packages[\\/]core[\\/]/ },
             { name: "kaiord-fit", test: /[\\/]packages[\\/]fit[\\/]/ },
             { name: "kaiord-tcx", test: /[\\/]packages[\\/]tcx[\\/]/ },

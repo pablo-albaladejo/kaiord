@@ -5,7 +5,7 @@
  * cache that can always be worked out again from the KRD. Routes stay on
  * this device: they are in neither the sync snapshot nor a backup file.
  */
-import type { RouteDescription } from "@kaiord/core";
+import type { RouteDescription } from "@kaiord/core/route";
 
 import type { KRD } from "./krd";
 

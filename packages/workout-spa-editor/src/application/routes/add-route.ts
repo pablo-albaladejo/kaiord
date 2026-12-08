@@ -5,9 +5,9 @@
  * both for one athlete. Nothing leaves the device: the reader and the
  * description are pure, and the only write is the `RouteRepository` put.
  * Throws when the file cannot be read or described; nothing is kept then.
+ * The description code is loaded on the first Route added, so first load
+ * does not carry it.
  */
-
-import { describeRoute } from "@kaiord/core";
 
 import type { RouteRepository } from "../../ports/route-repository";
 import type { KRD } from "../../types/krd";
@@ -32,6 +32,7 @@ export const addRoute = async (
   { profileId, gpx }: AddRouteInput
 ): Promise<RouteRecord> => {
   const krd = await deps.readGpx(gpx);
+  const { describeRoute } = await import("@kaiord/core/route");
   const route: RouteRecord = {
     id: deps.newId(),
     profileId,
