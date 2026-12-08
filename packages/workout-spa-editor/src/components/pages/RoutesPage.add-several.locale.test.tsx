@@ -3,7 +3,6 @@
  * that could not be added, on the real browser database (fake-indexeddb).
  */
 import { screen, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import {
   afterAll,
   afterEach,
@@ -15,46 +14,34 @@ import {
   vi,
 } from "vitest";
 
-import { db } from "../../adapters/dexie/dexie-database";
-import { createDexiePersistence } from "../../adapters/dexie/dexie-persistence-adapter";
 import { appI18n, setActiveLocale } from "../../i18n/i18n";
-import { renderWithProviders } from "../../test-utils";
+import {
+  addRouteFiles,
+  clearRoutesTables,
+  renderRoutesPage,
+  seedRoutesAthlete,
+} from "../../test-utils/routes-page-harness";
 import { gpxFile } from "../../test-utils/synthetic-gpx";
 import {
   NOT_GPX_TEXT,
   SYNTHETIC_ONE_POINT_GPX,
 } from "../../test-utils/synthetic-gpx-batch";
-import RoutesPage from "./RoutesPage";
 
 vi.mock("../../i18n/LocaleProvider", () => ({
   useActiveLocale: () => "es",
 }));
 
-const ATHLETE = "00000000-0000-4000-8000-0000000000a1";
-const TABLES = ["routes", "profiles", "meta"];
-
-const clear = () => Promise.all(TABLES.map((name) => db.table(name).clear()));
-
-const renderPage = () =>
-  renderWithProviders(<RoutesPage />, {
-    persistence: createDexiePersistence(db),
-    capabilities: ["routes"],
-  });
-
 describe("RoutesPage in Spanish, adding several files", () => {
   beforeAll(() => setActiveLocale("es"));
   afterAll(() => appI18n.changeLanguage("en"));
 
-  beforeEach(async () => {
-    await clear();
-    await db.table("meta").put({ key: "activeProfileId", value: ATHLETE });
-  });
+  beforeEach(seedRoutesAthlete);
 
-  afterEach(clear);
+  afterEach(clearRoutesTables);
 
   it("should tell an athlete with no Routes how to add the first", async () => {
     // Arrange
-    renderPage();
+    renderRoutesPage();
 
     // Act
     const empty = await screen.findByTestId("routes-empty");
@@ -69,14 +56,16 @@ describe("RoutesPage in Spanish, adding several files", () => {
 
   it("should say how many files could not be added and why", async () => {
     // Arrange
-    const user = userEvent.setup();
-    renderPage();
+    renderRoutesPage();
 
     // Act
-    await user.upload(await screen.findByLabelText("Archivo GPX"), [
-      gpxFile(NOT_GPX_TEXT, "notas.gpx"),
-      gpxFile(SYNTHETIC_ONE_POINT_GPX, "punto.gpx"),
-    ]);
+    await addRouteFiles(
+      [
+        gpxFile(NOT_GPX_TEXT, "notas.gpx"),
+        gpxFile(SYNTHETIC_ONE_POINT_GPX, "punto.gpx"),
+      ],
+      "es"
+    );
 
     // Assert
     const notice = await screen.findByRole("status");

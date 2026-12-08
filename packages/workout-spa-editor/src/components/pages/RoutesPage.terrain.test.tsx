@@ -3,52 +3,36 @@
  * "Your routes" over the real browser database (fake-indexeddb).
  */
 import { cleanup, screen, waitFor, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { db } from "../../adapters/dexie/dexie-database";
-import { createDexiePersistence } from "../../adapters/dexie/dexie-persistence-adapter";
-import { renderWithProviders } from "../../test-utils";
+import {
+  addRouteFiles,
+  clearRoutesTables,
+  renderRoutesPage,
+  seedRoutesAthlete,
+  storedRoutes,
+  textsOf,
+} from "../../test-utils/routes-page-harness";
 import { gpxFile } from "../../test-utils/synthetic-gpx";
 import {
   SYNTHETIC_VALLEY_GPX,
   SYNTHETIC_VALLEY_NO_ALTITUDE_GPX,
 } from "../../test-utils/synthetic-terrain-gpx";
-import RoutesPage from "./RoutesPage";
-
-const ATHLETE = "00000000-0000-4000-8000-0000000000a1";
-const TABLES = ["routes", "profiles", "meta"];
-
-const clear = () => Promise.all(TABLES.map((name) => db.table(name).clear()));
-
-const renderPage = () =>
-  renderWithProviders(<RoutesPage />, {
-    persistence: createDexiePersistence(db),
-    capabilities: ["routes"],
-  });
 
 const addValley = async (gpx = SYNTHETIC_VALLEY_GPX) => {
-  const user = userEvent.setup();
-  await user.upload(await screen.findByLabelText("GPX file"), gpxFile(gpx));
+  await addRouteFiles(gpxFile(gpx));
   return screen.findByRole("article", { name: "Synthetic valley" });
 };
 
-const textsOf = (parent: HTMLElement, role: string) =>
-  within(parent)
-    .getAllByRole(role)
-    .map((element) => element.textContent);
-
 describe("RoutesPage, the terrain on a Route's card", () => {
-  beforeEach(async () => {
-    await clear();
-    await db.table("meta").put({ key: "activeProfileId", value: ATHLETE });
-  });
+  beforeEach(seedRoutesAthlete);
 
-  afterEach(clear);
+  afterEach(clearRoutesTables);
 
   it("should list the Terrain traits, each with its measure when it has one", async () => {
     // Arrange
-    renderPage();
+    renderRoutesPage();
 
     // Act
     const card = await addValley();
@@ -67,7 +51,7 @@ describe("RoutesPage, the terrain on a Route's card", () => {
 
   it("should list the Stretches in Route order with start, length and average gradient", async () => {
     // Arrange
-    renderPage();
+    renderRoutesPage();
 
     // Act
     const card = await addValley();
@@ -91,7 +75,7 @@ describe("RoutesPage, the terrain on a Route's card", () => {
 
   it("should say a Route without altitude has no relief data and still show distance and shape", async () => {
     // Arrange
-    renderPage();
+    renderRoutesPage();
 
     // Act
     const card = await addValley(SYNTHETIC_VALLEY_NO_ALTITUDE_GPX);
@@ -113,7 +97,7 @@ describe("RoutesPage, the terrain on a Route's card", () => {
 
   it("should recompute a description made with an older Terrain trait list before showing it", async () => {
     // Arrange
-    renderPage();
+    renderRoutesPage();
     await addValley();
     cleanup();
     await db
@@ -129,7 +113,7 @@ describe("RoutesPage, the terrain on a Route's card", () => {
       });
 
     // Act
-    renderPage();
+    renderRoutesPage();
     const card = await screen.findByRole("article", {
       name: "Synthetic valley",
     });
@@ -149,7 +133,7 @@ describe("RoutesPage, the terrain on a Route's card", () => {
     ).toBeVisible();
     expect(card).not.toHaveTextContent("retired_trait");
     await waitFor(async () => {
-      const [kept] = await db.table("routes").toArray();
+      const [kept] = await storedRoutes();
       expect(kept.description.traitListVersion).toBe(1);
     });
   });
@@ -157,7 +141,7 @@ describe("RoutesPage, the terrain on a Route's card", () => {
   it("should show no terrain at all when an older description cannot be worked out again", async () => {
     // Arrange
     const logged = vi.spyOn(console, "error").mockImplementation(() => {});
-    renderPage();
+    renderRoutesPage();
     await addValley();
     cleanup();
     await db
@@ -173,7 +157,7 @@ describe("RoutesPage, the terrain on a Route's card", () => {
       });
 
     // Act
-    renderPage();
+    renderRoutesPage();
     const card = await screen.findByRole("article", {
       name: "Synthetic valley",
     });

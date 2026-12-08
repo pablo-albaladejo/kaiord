@@ -6,9 +6,12 @@ import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { db } from "../../adapters/dexie/dexie-database";
-import { createDexiePersistence } from "../../adapters/dexie/dexie-persistence-adapter";
-import { renderWithProviders } from "../../test-utils";
+import {
+  addRouteFiles,
+  clearRoutesTables,
+  renderRoutesPage,
+  seedRoutesAthlete,
+} from "../../test-utils/routes-page-harness";
 import { gpxFile, SYNTHETIC_CLIMB_GPX } from "../../test-utils/synthetic-gpx";
 import {
   NOT_GPX_TEXT,
@@ -16,35 +19,19 @@ import {
   SYNTHETIC_ONE_POINT_GPX,
   SYNTHETIC_PLANNED_GPX,
 } from "../../test-utils/synthetic-gpx-batch";
-import RoutesPage from "./RoutesPage";
-
-const ATHLETE = "00000000-0000-4000-8000-0000000000a1";
-const TABLES = ["routes", "profiles", "meta"];
-
-const clear = () => Promise.all(TABLES.map((name) => db.table(name).clear()));
-
-const renderPage = () =>
-  renderWithProviders(<RoutesPage />, {
-    persistence: createDexiePersistence(db),
-    capabilities: ["routes"],
-  });
 
 const addFiles = async (...files: File[]) => {
-  const user = userEvent.setup();
-  await user.upload(await screen.findByLabelText("GPX file"), files);
+  await addRouteFiles(files);
 };
 
 describe("RoutesPage, adding several files", () => {
-  beforeEach(async () => {
-    await clear();
-    await db.table("meta").put({ key: "activeProfileId", value: ATHLETE });
-  });
+  beforeEach(seedRoutesAthlete);
 
-  afterEach(clear);
+  afterEach(clearRoutesTables);
 
   it("should add every file chosen in one action as a Route", async () => {
     // Arrange
-    renderPage();
+    renderRoutesPage();
 
     // Act
     await addFiles(
@@ -66,7 +53,7 @@ describe("RoutesPage, adding several files", () => {
 
   it("should add a planned route file and a file without altitude", async () => {
     // Arrange
-    renderPage();
+    renderRoutesPage();
 
     // Act
     await addFiles(
@@ -88,7 +75,7 @@ describe("RoutesPage, adding several files", () => {
 
   it("should add the readable files and say how many could not be added", async () => {
     // Arrange
-    renderPage();
+    renderRoutesPage();
 
     // Act
     await addFiles(
@@ -113,7 +100,7 @@ describe("RoutesPage, adding several files", () => {
 
   it("should say why the one file that failed was not added", async () => {
     // Arrange
-    renderPage();
+    renderRoutesPage();
 
     // Act
     await addFiles(gpxFile(NOT_GPX_TEXT, "notes.gpx"));
@@ -129,7 +116,7 @@ describe("RoutesPage, adding several files", () => {
     // Arrange
     const broken = gpxFile(SYNTHETIC_CLIMB_GPX, "broken.gpx");
     broken.text = () => Promise.reject(new Error("synthetic read failure"));
-    renderPage();
+    renderRoutesPage();
 
     // Act
     await addFiles(broken);
@@ -146,7 +133,7 @@ describe("RoutesPage, adding several files", () => {
     const spies = methods.map((method) =>
       vi.spyOn(console, method).mockImplementation(() => {})
     );
-    renderPage();
+    renderRoutesPage();
 
     // Act
     await addFiles(
@@ -166,7 +153,7 @@ describe("RoutesPage, adding several files", () => {
   it("should take the message away when the athlete dismisses it", async () => {
     // Arrange
     const user = userEvent.setup();
-    renderPage();
+    renderRoutesPage();
     await addFiles(gpxFile(NOT_GPX_TEXT, "notes.gpx"));
     await screen.findByRole("status");
 
@@ -179,7 +166,7 @@ describe("RoutesPage, adding several files", () => {
 
   it("should take the message away when the next files are all added", async () => {
     // Arrange
-    renderPage();
+    renderRoutesPage();
     await addFiles(gpxFile(NOT_GPX_TEXT, "notes.gpx"));
     await screen.findByRole("status");
 
@@ -193,7 +180,7 @@ describe("RoutesPage, adding several files", () => {
 
   it("should tell an athlete with no Routes how to add the first", async () => {
     // Arrange
-    renderPage();
+    renderRoutesPage();
 
     // Act
     const empty = await screen.findByTestId("routes-empty");
@@ -208,7 +195,7 @@ describe("RoutesPage, adding several files", () => {
 
   it("should take the empty state away once a Route is added", async () => {
     // Arrange
-    renderPage();
+    renderRoutesPage();
     await screen.findByTestId("routes-empty");
 
     // Act

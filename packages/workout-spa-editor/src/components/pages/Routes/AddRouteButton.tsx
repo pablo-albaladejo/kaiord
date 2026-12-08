@@ -38,6 +38,7 @@ export function AddRouteButton({ onAdd, disabled }: AddRouteButtonProps) {
         type="file"
         accept={GPX_ACCEPT}
         multiple
+        disabled={disabled}
         onChange={handleChange}
         className="sr-only"
         tabIndex={-1}

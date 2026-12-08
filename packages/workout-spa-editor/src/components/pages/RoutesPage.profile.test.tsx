@@ -3,23 +3,22 @@
  * "Your routes" over the real browser database (fake-indexeddb). The
  * expected positions come from the legs the synthetic file was laid with.
  */
-import { screen, waitFor, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { db } from "../../adapters/dexie/dexie-database";
-import { createDexiePersistence } from "../../adapters/dexie/dexie-persistence-adapter";
-import { renderWithProviders } from "../../test-utils";
+import {
+  addRouteFiles,
+  clearRoutesTables,
+  renderRoutesPage,
+  seedRoutesAthlete,
+} from "../../test-utils/routes-page-harness";
 import { gpxFile } from "../../test-utils/synthetic-gpx";
 import {
   SYNTHETIC_VALLEY_GPX,
   SYNTHETIC_VALLEY_NO_ALTITUDE_GPX,
   syntheticTerrainGpx,
 } from "../../test-utils/synthetic-terrain-gpx";
-import RoutesPage from "./RoutesPage";
 
-const ATHLETE = "00000000-0000-4000-8000-0000000000a1";
-const TABLES = ["routes", "profiles", "meta"];
 /** The profile is drawn 1000 wide and 200 tall, whatever its size on screen. */
 const WIDTH = 1000;
 /** The lowest tenth of the box, where the Route's lowest point is drawn. */
@@ -36,19 +35,9 @@ const STRETCHES_M = [
 const across = (meters: number) => (meters / ROUTE_M) * WIDTH;
 const ALTITUDE_TAG = /<ele>[^<]*<\/ele>/;
 
-const clear = () => Promise.all(TABLES.map((name) => db.table(name).clear()));
-
 const addValley = async (gpx = SYNTHETIC_VALLEY_GPX) => {
-  renderWithProviders(<RoutesPage />, {
-    persistence: createDexiePersistence(db),
-    capabilities: ["routes"],
-  });
-  const user = userEvent.setup();
-  // Add drops a file chosen before the athlete is known.
-  await waitFor(() =>
-    expect(screen.getByRole("button", { name: "Add" })).toBeEnabled()
-  );
-  await user.upload(await screen.findByLabelText("GPX file"), gpxFile(gpx));
+  renderRoutesPage();
+  await addRouteFiles(gpxFile(gpx));
   return screen.findByRole("article", { name: "Synthetic valley" });
 };
 
@@ -70,12 +59,9 @@ const marksOf = (profile: HTMLElement) =>
     }));
 
 describe("RoutesPage, the elevation profile on a Route's card", () => {
-  beforeEach(async () => {
-    await clear();
-    await db.table("meta").put({ key: "activeProfileId", value: ATHLETE });
-  });
+  beforeEach(seedRoutesAthlete);
 
-  afterEach(clear);
+  afterEach(clearRoutesTables);
 
   it("should draw altitude against distance for a Route that has relief", async () => {
     // Arrange

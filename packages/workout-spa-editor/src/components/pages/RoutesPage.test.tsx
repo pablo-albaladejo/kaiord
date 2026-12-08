@@ -6,52 +6,37 @@ import { cleanup, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { db } from "../../adapters/dexie/dexie-database";
-import { createDexiePersistence } from "../../adapters/dexie/dexie-persistence-adapter";
 import { useWorkoutStore } from "../../store/workout-store";
-import { renderWithProviders } from "../../test-utils";
+import {
+  activateAthlete,
+  addRouteFiles,
+  clearRoutesTables,
+  renderRoutesPage,
+  ROUTES_ATHLETE,
+  seedRoutesAthlete,
+  storedRoutes,
+} from "../../test-utils/routes-page-harness";
 import {
   gpxFile,
   SYNTHETIC_CLIMB_GPX,
   SYNTHETIC_CLIMB_POINTS,
 } from "../../test-utils/synthetic-gpx";
-import RoutesPage from "./RoutesPage";
 
-const ATHLETE = "00000000-0000-4000-8000-0000000000a1";
 const OTHER_ATHLETE = "00000000-0000-4000-8000-0000000000a2";
-const TABLES = ["routes", "profiles", "meta"];
-
-const clear = () => Promise.all(TABLES.map((name) => db.table(name).clear()));
-
-const activate = (profileId: string) =>
-  db.table("meta").put({ key: "activeProfileId", value: profileId });
-
-const renderPage = () =>
-  renderWithProviders(<RoutesPage />, {
-    persistence: createDexiePersistence(db),
-    capabilities: ["routes"],
-  });
 
 const addClimb = async () => {
-  const user = userEvent.setup();
-  await user.upload(
-    await screen.findByLabelText("GPX file"),
-    gpxFile(SYNTHETIC_CLIMB_GPX)
-  );
+  await addRouteFiles(gpxFile(SYNTHETIC_CLIMB_GPX));
   return screen.findByRole("article", { name: "Synthetic climb" });
 };
 
 describe("RoutesPage", () => {
-  beforeEach(async () => {
-    await clear();
-    await activate(ATHLETE);
-  });
+  beforeEach(seedRoutesAthlete);
 
-  afterEach(clear);
+  afterEach(clearRoutesTables);
 
   it("should show the card of a Route as soon as its GPX file is added", async () => {
     // Arrange
-    renderPage();
+    renderRoutesPage();
 
     // Act
     const card = await addClimb();
@@ -65,12 +50,12 @@ describe("RoutesPage", () => {
 
   it("should list the Route again after the App is reloaded", async () => {
     // Arrange
-    renderPage();
+    renderRoutesPage();
     await addClimb();
 
     // Act
     cleanup();
-    renderPage();
+    renderRoutesPage();
 
     // Assert
     expect(
@@ -80,11 +65,11 @@ describe("RoutesPage", () => {
 
   it("should not show a Route to another athlete on the same device", async () => {
     // Arrange
-    renderPage();
+    renderRoutesPage();
     await addClimb();
 
     // Act
-    await activate(OTHER_ATHLETE);
+    await activateAthlete(OTHER_ATHLETE);
 
     // Assert
     expect(await screen.findByText("You have no routes yet.")).toBeVisible();
@@ -93,15 +78,15 @@ describe("RoutesPage", () => {
 
   it("should keep the Route as a KRD course with its description, for the active athlete", async () => {
     // Arrange
-    renderPage();
+    renderRoutesPage();
     await addClimb();
 
     // Act
-    const [route, ...others] = await db.table("routes").toArray();
+    const [route, ...others] = await storedRoutes();
 
     // Assert
     expect(others).toEqual([]);
-    expect(route.profileId).toBe(ATHLETE);
+    expect(route.profileId).toBe(ROUTES_ATHLETE);
     expect(route.krd.type).toBe("course");
     expect(route.krd.track).toHaveLength(SYNTHETIC_CLIMB_POINTS);
     expect(route.description.shape).toBe("point_to_point");
@@ -113,7 +98,7 @@ describe("RoutesPage", () => {
     // Arrange
     const fetched = vi.spyOn(globalThis, "fetch");
     const before = useWorkoutStore.getState();
-    renderPage();
+    renderRoutesPage();
 
     // Act
     await addClimb();
@@ -128,7 +113,7 @@ describe("RoutesPage", () => {
     // Arrange
     const chooser = vi.spyOn(HTMLInputElement.prototype, "click");
     const user = userEvent.setup();
-    renderPage();
+    renderRoutesPage();
     await screen.findByText("You have no routes yet.");
 
     // Act
@@ -144,7 +129,7 @@ describe("RoutesPage", () => {
 
   it("should take GPX files, several at a time", async () => {
     // Arrange
-    renderPage();
+    renderRoutesPage();
 
     // Act
     const input = await screen.findByLabelText("GPX file");
@@ -155,9 +140,22 @@ describe("RoutesPage", () => {
     expect(input).toHaveAttribute("accept", ".gpx,application/gpx+xml");
   });
 
+  it("should take no file while there is no athlete to keep it for", async () => {
+    // Arrange
+    await clearRoutesTables();
+    renderRoutesPage();
+
+    // Act
+    await screen.findByText("You have no routes yet.");
+
+    // Assert
+    expect(screen.getByRole("button", { name: "Add" })).toBeDisabled();
+    expect(screen.getByLabelText("GPX file")).toBeDisabled();
+  });
+
   it("should render the page heading with the route-heading attribute", async () => {
     // Arrange
-    renderPage();
+    renderRoutesPage();
 
     // Act
     const heading = await screen.findByRole("heading", { name: "Your routes" });
