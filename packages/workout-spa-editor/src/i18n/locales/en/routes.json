@@ -3,8 +3,24 @@
     "title": "Your routes",
     "loading": "Loading your routes...",
     "empty": "You have no routes yet.",
+    "emptyHint": "Choose Add and pick the GPX files of the roads you ride. Each one becomes a Route kept on this device.",
     "add": "Add",
     "fileLabel": "GPX file"
+  },
+  "failed": {
+    "title_one": "{{count}} file could not be added.",
+    "title_other": "{{count}} files could not be added.",
+    "counted": "{{reason}} ({{count}})",
+    "reason": {
+      "not_gpx": "Not a GPX file",
+      "too_large": "Too large to read",
+      "too_many_points": "Too many points to read",
+      "too_few_points": "Fewer than two points, so there is no path",
+      "bad_position": "A point has a position that is not valid",
+      "no_length": "The path has no length",
+      "too_long": "Too long to be a Route",
+      "unreadable": "Could not be read"
+    }
   },
   "card": {
     "unnamed": "Route without a name",
