@@ -7,6 +7,7 @@ import { logger } from "../../../utils/logger";
 import { readGpxCourse } from "../../../utils/read-gpx-course";
 
 const FAILURE_LOG = "[failure]";
+const NO_ATHLETE_LOG = { where: "routes-add", reason: "no_athlete" };
 
 export type AddRoutes = {
   add: (files: File[]) => Promise<void>;
@@ -18,7 +19,8 @@ export type AddRoutes = {
 /**
  * Adds GPX files to the active athlete's Routes. The files are read in the
  * browser and kept through the persistence port; the list shows them from
- * its own live read. Only the reasons of the files that failed come back,
+ * its own live read. With no athlete to add them to, every file counts as
+ * one that could not be read. Only the reasons of the files that failed come back,
  * and only those reach the console: never a name or an exception's text.
  */
 export const useAddRoute = (profileId: string | null): AddRoutes => {
@@ -27,7 +29,11 @@ export const useAddRoute = (profileId: string | null): AddRoutes => {
 
   const add = useCallback(
     async (files: File[]): Promise<void> => {
-      if (profileId === null) return;
+      if (profileId === null) {
+        files.forEach(() => logger.error(FAILURE_LOG, NO_ATHLETE_LOG));
+        setFailures(files.map(() => "unreadable"));
+        return;
+      }
       setFailures([]);
       const result = await addRoutes(
         {
