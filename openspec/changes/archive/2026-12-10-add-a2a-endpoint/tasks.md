@@ -1,3 +1,5 @@
+> Tasks: 34 completed, 0 deferred
+
 ## 0. OpenSpec change
 
 - [x] 0.1 Write `proposal.md`, `design.md`, this task list and the
@@ -123,7 +125,7 @@
 - [x] 5.6 Live checks pass, the guard workflow is green, and the
       isitagentready scan shows `a2aAgentCard` passing; level recorded.
       Done 2026-12-10 on `main` at `8e8e4c6f5`: `node
-      scripts/geo/agent-surfaces.mjs` passes every row, and the dispatched
+scripts/geo/agent-surfaces.mjs` passes every row, and the dispatched
       `agent-surfaces` workflow run 48601909497 is green. The isitagentready
       scan reports Level 5 (Agent-Native), score 100: Discoverability 4/4,
       Content 1/1, Bot Access Control 2/2, API, Auth, MCP & Skill Discovery
@@ -141,7 +143,11 @@
 - [ ] 6.3 The record resolves with `AD == true` five times a minute apart,
       and `_mcp` still does.
 
+> Skipped 2026-12-10 by the owner's decision: the record is optional, and
+> the isitagentready scan already reports Level 5 without it (task 5.6).
+> 6.2 and 6.3 stay unticked; the 6.1 script is kept for a later run.
+
 ## 7. Close
 
-- [ ] 7.1 Archive the change, promote `a2a-endpoint`, sync the two
+- [x] 7.1 Archive the change, promote `a2a-endpoint`, sync the two
       modified specs, and regenerate the archive index and specs inventory.

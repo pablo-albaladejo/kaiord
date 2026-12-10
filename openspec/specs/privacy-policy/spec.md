@@ -1,4 +1,4 @@
-> Synced: 2026-10-30 (add-remote-mcp-endpoint)
+> Synced: 2026-12-10 (add-a2a-endpoint)
 
 # Privacy Policy
 
@@ -21,7 +21,7 @@ The docs site SHALL include a privacy policy page at `/legal/privacy-policy`. Th
 
 The privacy policy SHALL cover the following topics:
 
-- **Data controller identity**: The policy SHALL state that Kaiord operates no backend that stores user data. Processing is client-side, with one exception: the stateless remote MCP endpoint, which processes a request in transit and keeps nothing (see Remote MCP endpoint). So there is no Kaiord-held record of the user
+- **Data controller identity**: The policy SHALL state that Kaiord operates no backend that stores user data. Processing is client-side, with one exception: the stateless remote MCP and A2A endpoints, which process a request in transit and keep nothing (see Remote MCP endpoint, and the Remote A2A endpoint disclosure requirement). So there is no Kaiord-held record of the user
 - **Data collection**: The policy SHALL disclose that the website, docs and web editor use Umami, a cookie-less analytics tool that records anonymous page views and product events (e.g. 'workout exported'), and that it never records the user's workouts, health data or API keys. The policy SHALL state that no cookies are used for tracking. The Chrome extensions include no telemetry (see each extension's section)
 - **Client-side storage disclosure**: The policy SHALL state that workout-editor state (workouts, templates, profiles, AI provider keys, sync state, chat transcripts) is stored locally in the user's browser via IndexedDB / Dexie, and that nothing is sent to a Kaiord-operated server
 - **LLM provider data flow**: The policy SHALL disclose that, when the user configures AI features, prompts and workout content are sent directly from the browser to the chosen LLM provider (Anthropic, OpenAI, or Google) and are subject to that provider's privacy policy and terms of service, and that Kaiord does not receive or relay this data. For the chat assistant specifically, the policy SHALL disclose that summaries of the user's locally stored history — including workout, coaching, and health data (e.g. sleep) — are sent to the configured provider only when the user converses with the assistant, and never in the background. The policy SHALL also state that chat transcripts are stored locally and, when the user enables cross-device sync, are included in the sync snapshot stored in the user's own cloud storage — never on a Kaiord-operated server
@@ -37,9 +37,9 @@ The privacy policy SHALL cover the following topics:
 - **Remote MCP endpoint**: The policy SHALL disclose every data path of `https://kaiord.com/mcp`, a stateless endpoint on Cloudflare Workers that converts and inspects workout definitions an AI agent sends to it. It SHALL state that (1) the endpoint accepts only structured workout definitions and rejects recorded activities, courses and every health file type, which are decoded in memory only to learn their type and are neither stored, logged nor returned; (1b) a workout's own content — its name, free-text notes, heart-rate targets and device metadata such as a serial number — is processed in transit, and may contain personal information if the caller puts it there; (2) the content is processed only to answer that request and is never stored or logged; (3) the client IP address is used transiently by the rate limiter and is not stored by Kaiord; (4) requests travel through Cloudflare's network, subject to Cloudflare's own privacy policy; and (5) the endpoint offers no Garmin or health tools
 - **No third-party sharing**: No data is shared with third parties beyond the user-configured LLM provider, the anonymous Umami analytics, and Cloudflare as the remote MCP endpoint's infrastructure provider, all disclosed above. Cloudflare carries remote MCP requests as network and hosting provider; Kaiord gives it no other data
 - **Communication scope**: Each extension only communicates with its declared hosts (`connect.garmin.com`, `connectapi.garmin.com`, `sso.garmin.com` / `app.train2go.com` / `mytanita.eu` / `tpapi.trainingpeaks.com` / `app.whoop.com`, `api.prod.whoop.com`) and allowed Kaiord origins. The Kaiord-origin channel (`externally_connectable`) SHALL be described as one-way inbound (editor → extension)
-- **Runtime discovery disclosure**: The policy SHALL disclose the announce-only content script injected into SPA origins (`https://*.kaiord.com/*` in production, additionally `http://localhost/*` in development) and SHALL state that the script only posts a fixed announcement object via `window.postMessage`, does not read SPA DOM / cookies / storage / network, and does not modify the page
+- **Runtime discovery disclosure**: The policy SHALL disclose the announce-only content script injected into SPA origins (`https://kaiord.com/*` in production, that exact origin only, additionally `http://localhost/*` in development) and SHALL state that the script only posts a fixed announcement object via `window.postMessage`, does not read SPA DOM / cookies / storage / network, and does not modify the page
 - **Localhost dev disclosure**: The policy SHALL disclose that local-development manifests additionally accept messages from `http://localhost:5173` / `http://localhost:5174` via `externally_connectable`, that the announce content script injects on `http://localhost/*`, and SHALL state that these development-only matches are stripped from the production manifest before CWS submission
-- **Regulatory compliance**: Statement of compliance with applicable data protection regulations (GDPR, CCPA) — specifically that because no personal data is retained server-side, there is no personal data held by Kaiord to protect, share, or delete. The policy SHALL state that the remote MCP endpoint processes the client IP address for rate limiting and any personal content a caller places in a workout, in transit only, and retains neither
+- **Regulatory compliance**: Statement of compliance with applicable data protection regulations (GDPR, CCPA) — specifically that because no personal data is retained server-side, there is no personal data held by Kaiord to protect, share, or delete. The policy SHALL state that each remote endpoint, MCP (`kaiord.com/mcp`) and A2A (`kaiord.com/a2a`), processes the client IP address for rate limiting and any personal content a caller places in a workout, in transit only, and retains neither
 - **Data-subject rights**: The policy SHALL explicitly enumerate GDPR/CCPA rights (access, rectification, erasure, portability) and state that, because Kaiord holds no records (the remote MCP endpoint included), such requests have no data to act upon
 - **Retention guidance**: The policy SHALL describe how the user can remove local data — at minimum the editor's API-key clear action, per-workout delete, the per-conversation chat delete action (delete an individual conversation), and the browser-level "clear site data" path
 - **Host-permission narrowing**: The policy SHALL state that each extension declares `host_permissions` limited to its disclosed hosts (no wildcard, no `<all_urls>`)
@@ -183,3 +183,24 @@ The privacy policy page SHALL be accessible from the docs site navigation. It SH
 
 - **WHEN** a user browses the docs site
 - **THEN** a "Legal" section SHALL appear in the sidebar with a "Privacy Policy" link
+
+### Requirement: Remote A2A endpoint disclosure
+
+The privacy policy SHALL disclose `https://kaiord.com/a2a` before any route serves it. It SHALL state that the A2A endpoint runs the same tools under the same terms as the remote MCP endpoint (structured workouts only, processed in transit, never stored or logged, client IP used transiently for rate limiting, traffic through Cloudflare), and that A2A tasks finish inside the reply and are not retained. The regulatory compliance statement SHALL name both endpoints as served. The policy lint SHALL fail when the A2A sentence is removed.
+
+#### Scenario: Policy discloses the A2A endpoint
+
+- **WHEN** the privacy policy page is rendered
+- **THEN** it SHALL name `https://kaiord.com/a2a`
+- **AND** it SHALL state that the endpoint uses the same tools and terms as `/mcp` and does not retain tasks
+
+#### Scenario: Removing the A2A disclosure fails the policy lint
+
+- **GIVEN** a copy of the policy with the A2A sentence deleted
+- **WHEN** the policy lint runs on it
+- **THEN** it SHALL exit non-zero and name the missing A2A disclosure
+
+#### Scenario: Disclosure precedes the route
+
+- **WHEN** the `kaiord.com/a2a` Worker route is first deployed
+- **THEN** the published privacy policy SHALL already contain the A2A disclosure
