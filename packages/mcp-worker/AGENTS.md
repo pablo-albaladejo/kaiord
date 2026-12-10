@@ -65,8 +65,10 @@ smoke:prod` runs both production endpoints, 20 s apart so the shared
 - **Deploy before discovery (A2A D10).** A new discovery surface (agent card,
   api-catalog, `auth.md`, AI-catalog entry, public A2A docs) merges only after
   the deployed Worker passes `pnpm smoke https://kaiord.com/a2a`. A skill change
-  ships its card and code in one PR, because the snapshot test ties them: merging
-  publishes the card at once, so deploy the Worker right after and run the smoke.
+  ships its card and code in one PR, because the snapshot test ties them, and
+  merging publishes the card at once. So a PR that adds or changes a skill merges
+  only after Pablo has deployed the Worker from that PR's head and the smoke
+  passes; a card must never list a skill the live Worker rejects.
 - **Log no content.** Never log arguments, results or bodies. A new log field
   must come from an allowlist or from server-generated labels.
 - **No global patches.** The FIT size fix is `fitWriter.maxOutputBytes`, not
