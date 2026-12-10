@@ -59,21 +59,45 @@
       rule and its budget, patch only `expression`, read it back, and save
       the before and after JSON. Tested against a fake `curl` in
       `packages/mcp-worker/scripts/a2a-ops.test.mjs`.
-- [ ] 3.2 **Pablo** runs it with a scoped Zone WAF Edit token, then revokes
-      the token.
-- [ ] 3.3 A burst on `/a2a` shows about 10 non-`429` replies then `429`s;
-      `/mcp` still throttles, and the `/mcp` smoke still passes.
+- [x] 3.2 **Pablo** runs it with a scoped Zone WAF Edit token, then revokes
+      the token. Done 2026-12-10 (`ops:waf-widen-a2a --apply`, token revoked);
+      the rule expression is now
+      `(http.host eq "kaiord.com" and http.request.uri.path in {"/mcp" "/a2a"})`.
+- [x] 3.3 A burst on `/a2a` shows about 10 non-`429` replies then `429`s;
+      `/mcp` still throttles, and the `/mcp` smoke still passes. Done
+      2026-12-10: a burst of 15 on `/a2a` gave 10 × `200` then 5 × `429`, the
+      same on `/mcp`; `pnpm smoke https://kaiord.com/mcp` passed 6 checks and
+      `pnpm smoke https://kaiord.com/a2a` 7 checks, run 20 s apart. Back to
+      back, `pnpm smoke:prod`'s 13 requests tripped the shared bucket (`429`),
+      so it now runs the endpoints 20 s apart (`ENDPOINT_PAUSE_MS`).
 
 ## 4. Deploy and CPU (Pablo, then agent)
 
-- [ ] 4.1 **Pablo** deploys `kaiord-mcp` from an up-to-date `main`.
-- [ ] 4.2 **Pablo** lists the zone routes: `kaiord.com/a2a` on `kaiord-mcp`
+- [x] 4.1 **Pablo** deploys `kaiord-mcp` from an up-to-date `main`. Done
+      2026-12-10: `main` at `b17824d04`, version
+      `e73350fd-85b5-40e3-b6ca-6d5763873ce6`, routes `kaiord.com/mcp` and
+      `kaiord.com/a2a`.
+- [x] 4.2 **Pablo** lists the zone routes: `kaiord.com/a2a` on `kaiord-mcp`
       and failing closed, `/mcp` unchanged, `kaiord.com/*` failing open.
-- [ ] 4.3 `GetTask` on `/a2a` returns JSON-RPC `-32001` (the Worker, not
-      Pages), the `/a2a` smoke passes, and the `/mcp` smoke passes.
-- [ ] 4.4 CPU: 20 paced `/mcp` calls and 20 paced `/a2a` calls with the
+      Done 2026-12-10 in the dashboard: three routes, `/a2a` and `/mcp` on
+      `kaiord-mcp` failing closed. `kaiord.com/*` on `kaiord-agent-edge` was
+      failing closed too; switched to fail open with Pablo's approval. Wrangler
+      4.155 has no route key for the failure mode, so check it again in the
+      dashboard after any `kaiord-agent-edge` deploy.
+- [x] 4.3 `GetTask` on `/a2a` returns JSON-RPC `-32001` (the Worker, not
+      Pages), the `/a2a` smoke passes, and the `/mcp` smoke passes. Done
+      2026-12-10: `-32001` `TASK_NOT_FOUND`; smokes as in 3.3.
+- [x] 4.4 CPU: 20 paced `/mcp` calls and 20 paced `/a2a` calls with the
       largest smoke FIT, all `200` with no Error 1102; durations recorded.
-- [ ] 4.5 **Pablo**, once 4.3 passes: restore the present tense ("is
+      Done 2026-12-10 with `fit/activity_multisport.fit` (3,195 bytes, the
+      `activity-rejected` / `activity-failed` fixture) through
+      `kaiord_inspect`, one call every 1.25 s, `/mcp` first, then `/a2a`
+      after a 12 s pause. All 40 replies `200`, no Error 1102, no `429`;
+      every `/mcp` reply a tool error and every `/a2a` task
+      `TASK_STATE_FAILED`, as the activity gate requires. Client-side round
+      trips (min / median / max): `/mcp` 27 / 44 / 141 ms, `/a2a`
+      28 / 57.5 / 285 ms. No clear CPU gap, so D1 and D2 stand.
+- [x] 4.5 Once 4.3 passes: restore the present tense ("is
       served") in every sentence that now says `/a2a` is not deployed yet:
       `README.md` ("Local-first architecture", with its `claims/readme.json`
       entry) and `packages/docs/legal/privacy-policy.md` (the intro list,
@@ -83,18 +107,18 @@
       to name both endpoints as served, and update the `privacy-policy`
       delta. `pnpm lint:claims` and `pnpm -C packages/docs lint` pass.
 
-## 5. Card and public docs, only after 4 passes (PR `feat/a2a-discovery`)
+## 5. Card and public docs, only after 4 passes (PR `feat/a2a-discovery-publish`, superseding #1601)
 
-- [ ] 5.1 `git mv` the snapshot to
+- [x] 5.1 `git mv` the snapshot to
       `packages/landing/public/.well-known/agent-card.json` and retarget the
       snapshot test; landing tests pin the interface, the skill count and
       the absence of security fields.
-- [ ] 5.2 Add the `/a2a` anchor to the api-catalog, the endpoint and the
+- [x] 5.2 Add the `/a2a` anchor to the api-catalog, the endpoint and the
       combined rate budget to `auth.md`, and an AI-catalog entry.
-- [ ] 5.3 Add an `## A2A` section to the MCP tools page and name the
+- [x] 5.3 Add an `## A2A` section to the MCP tools page and name the
       endpoint in `CLAUDE.md`'s no-backend statement.
-- [ ] 5.4 Require the card in the deploy artifact (`test -f`).
-- [ ] 5.5 Add the live-guard rows: the card, a `SendMessage` reaching
+- [x] 5.4 Require the card in the deploy artifact (`test -f`).
+- [x] 5.5 Add the live-guard rows: the card, a `SendMessage` reaching
       `TASK_STATE_COMPLETED`, and card skills equal to live `tools/list`.
 - [ ] 5.6 Live checks pass, the guard workflow is green, and the
       isitagentready scan shows `a2aAgentCard` passing; level recorded.

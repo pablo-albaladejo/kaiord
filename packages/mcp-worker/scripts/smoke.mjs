@@ -15,6 +15,14 @@ import { CHECKS } from "./smoke-checks.mjs";
 
 const ACCEPT = "application/json, text/event-stream";
 
+// The WAF throttles /mcp and /a2a as one bucket: 10 requests per 10 s per IP.
+// Cloudflare estimates the rate over a sliding window that still weighs the
+// previous period, so one endpoint's checks back to back fit, but two do not:
+// the endpoints run two periods apart.
+export const WAF_BUCKET = 10;
+export const ENDPOINT_PAUSE_MS = 20_000;
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+
 export const endpointOf = (base) => {
   const url = new URL(base);
   if (!url.pathname.endsWith("/mcp"))
@@ -68,9 +76,10 @@ export const runSmoke = async (base, fetchImpl = globalThis.fetch) => {
   return results;
 };
 
-// Several endpoints run one after another; with more than one, each line
-// names its endpoint, so a failure says which protocol broke.
-export const main = async (argv, fetchImpl, out = console) => {
+// Several endpoints run one after another, ENDPOINT_PAUSE_MS apart; with
+// more than one, each line names its endpoint, so a failure says which
+// protocol broke.
+export const main = async (argv, fetchImpl, out = console, sleep = wait) => {
   if (argv.length === 0) {
     out.error(
       "usage: node scripts/smoke.mjs <endpoint-url> [<endpoint-url>...]"
@@ -79,7 +88,8 @@ export const main = async (argv, fetchImpl, out = console) => {
   }
   let total = 0;
   let code = 0;
-  for (const base of argv) {
+  for (const [index, base] of argv.entries()) {
+    if (index > 0) await sleep(ENDPOINT_PAUSE_MS);
     const label = argv.length > 1 ? `${base} ` : "";
     const results = await runSmoke(base, fetchImpl);
     total += results.length;

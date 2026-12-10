@@ -19,11 +19,19 @@ import {
   REMOTE_TOOLS,
   SMOKE_KRD,
 } from "./smoke-checks.mjs";
-import { endpointOf, main, runSmoke } from "./smoke.mjs";
+import { A2A_CHECKS } from "./smoke-a2a-checks.mjs";
+import {
+  ENDPOINT_PAUSE_MS,
+  endpointOf,
+  main,
+  runSmoke,
+  WAF_BUCKET,
+} from "./smoke.mjs";
 
 const SMOKE = join(dirname(fileURLToPath(import.meta.url)), "smoke.mjs");
 const quiet = { debug() {}, info() {}, warn() {}, error() {} };
 const silent = { log() {}, error() {} };
+const noPause = async () => {};
 const CHECK_NAMES = Object.keys(CHECKS);
 const TOOL_CONTENT = "step 2 power drifted on athlete-private workout";
 
@@ -146,7 +154,8 @@ describe("smoke CLI", () => {
     const code = await main(
       ["https://kaiord.com/mcp", "https://kaiord.com/a2a"],
       fetch,
-      out
+      out,
+      noPause
     );
 
     // Assert
@@ -159,6 +168,44 @@ describe("smoke CLI", () => {
       /^smoke failed: https:\/\/kaiord\.com\/a2a get-task-not-found, /
     );
     assert.ok(!errors[0].includes("kaiord.com/mcp"), errors[0]);
+  });
+
+  it("should pause between endpoints and never before the first", async () => {
+    // Arrange
+    const events = [];
+    const mcp = fakeEndpoint();
+    const fetch = async (url, init) => {
+      events.push("request");
+      return mcp(url, init);
+    };
+    const sleep = async (ms) => events.push(`pause ${ms}`);
+
+    // Act
+    await main(
+      ["https://kaiord.com/mcp", "https://kaiord.com/mcp"],
+      fetch,
+      silent,
+      sleep
+    );
+
+    // Assert
+    const requests = Array(CHECK_NAMES.length).fill("request");
+    assert.deepEqual(events, [
+      ...requests,
+      `pause ${ENDPOINT_PAUSE_MS}`,
+      ...requests,
+    ]);
+  });
+
+  it("should pause two WAF periods, the window the shared bucket weighs", () => {
+    assert.ok(ENDPOINT_PAUSE_MS >= 20_000, String(ENDPOINT_PAUSE_MS));
+  });
+
+  it("should keep each endpoint's checks inside one WAF bucket", () => {
+    // Every check sends one request; one endpoint's run must not reach 10.
+    assert.ok(CHECK_NAMES.length < WAF_BUCKET, String(CHECK_NAMES.length));
+    const a2a = Object.keys(A2A_CHECKS).length;
+    assert.ok(a2a < WAF_BUCKET, String(a2a));
   });
 
   it("should declare the production smoke over /mcp and /a2a", () => {
