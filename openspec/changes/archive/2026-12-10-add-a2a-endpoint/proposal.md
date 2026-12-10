@@ -1,3 +1,5 @@
+> Completed: 2026-12-10
+
 ## Why
 
 The owner rule for agent discovery is that a document may only describe
