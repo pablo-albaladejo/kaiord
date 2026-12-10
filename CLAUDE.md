@@ -125,9 +125,9 @@ Claude Code 2.1.304).
 
 Kaiord runs no backend that stores user data. The one server it runs is the
 stateless remote Worker behind `kaiord.com/mcp` and `kaiord.com/a2a`, which
-converts workouts in transit and keeps nothing. User data lives in the browser and in the athlete's
-third-party accounts, which is why the athlete-data class covers Garmin
-Connect.
+converts workouts in transit and keeps nothing. User data lives in the browser
+and in the athlete's third-party accounts, which is why the athlete-data class
+covers Garmin Connect.
 
 **Enforced by code** (`.claude/settings.json`, spec `agent-guardrails`). These rules are not advice to follow:
 
