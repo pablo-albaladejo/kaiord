@@ -77,9 +77,13 @@
       2026-12-10: `main` at `b17824d04`, version
       `e73350fd-85b5-40e3-b6ca-6d5763873ce6`, routes `kaiord.com/mcp` and
       `kaiord.com/a2a`.
-- [ ] 4.2 **Pablo** lists the zone routes: `kaiord.com/a2a` on `kaiord-mcp`
+- [x] 4.2 **Pablo** lists the zone routes: `kaiord.com/a2a` on `kaiord-mcp`
       and failing closed, `/mcp` unchanged, `kaiord.com/*` failing open.
-      Pending: not checked yet.
+      Done 2026-12-10 in the dashboard: three routes, `/a2a` and `/mcp` on
+      `kaiord-mcp` failing closed. `kaiord.com/*` on `kaiord-agent-edge` was
+      failing closed too; switched to fail open with Pablo's approval. Wrangler
+      4.155 has no route key for the failure mode, so check it again in the
+      dashboard after any `kaiord-agent-edge` deploy.
 - [x] 4.3 `GetTask` on `/a2a` returns JSON-RPC `-32001` (the Worker, not
       Pages), the `/a2a` smoke passes, and the `/mcp` smoke passes. Done
       2026-12-10: `-32001` `TASK_NOT_FOUND`; smokes as in 3.3.
