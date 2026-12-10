@@ -459,7 +459,7 @@ importers:
         version: link:../core
       fast-xml-parser:
         specifier: ^5.11.2
-        version: 5.11.2
+        version: 5.12.1
     devDependencies:
       '@types/node':
         specifier: ^26.6.5
