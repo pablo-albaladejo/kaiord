@@ -43,8 +43,9 @@ OpenSpec changes: `add-remote-mcp-endpoint` (design D1, D6, D8, D9) and
   JSON-RPC method, tool name and error class, each from an allowlist.
 - `scripts/smoke.mjs` — post-deploy smoke test (`pnpm smoke <url>...`); a URL
   ending in `/a2a` runs `scripts/smoke-a2a-checks.mjs` instead. `pnpm
-smoke:prod` runs both production endpoints and is the step after every
-  deploy: `npx wrangler@4 deploy && pnpm smoke:prod`.
+smoke:prod` runs both production endpoints, 20 s apart so the shared
+  10-per-10 s WAF bucket never trips, and is the step after every deploy:
+  `npx wrangler@4 deploy && pnpm smoke:prod`.
 - `ops/` — the owner's Cloudflare scripts for `/a2a` (WAF widening, SVCB
   record): a dry run unless `--apply`, nothing account-specific in the repo,
   tested against a fake `curl` by `scripts/a2a-ops.test.mjs`. Never run them
