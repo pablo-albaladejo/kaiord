@@ -120,8 +120,16 @@
 - [x] 5.4 Require the card in the deploy artifact (`test -f`).
 - [x] 5.5 Add the live-guard rows: the card, a `SendMessage` reaching
       `TASK_STATE_COMPLETED`, and card skills equal to live `tools/list`.
-- [ ] 5.6 Live checks pass, the guard workflow is green, and the
+- [x] 5.6 Live checks pass, the guard workflow is green, and the
       isitagentready scan shows `a2aAgentCard` passing; level recorded.
+      Done 2026-12-10 on `main` at `8e8e4c6f5`: `node
+      scripts/geo/agent-surfaces.mjs` passes every row, and the dispatched
+      `agent-surfaces` workflow run 48601909497 is green. The isitagentready
+      scan reports Level 5 (Agent-Native), score 100: Discoverability 4/4,
+      Content 1/1, Bot Access Control 2/2, API, Auth, MCP & Skill Discovery
+      5/5. The scanner no longer lists an `a2aAgentCard` check; it reads the
+      `/a2a` anchor in the api-catalog (2 APIs listed) and the ARD manifest
+      (5 entries). The live guard checks the card itself.
 
 ## 6. `_a2a` SVCB record (optional, Pablo)
 
