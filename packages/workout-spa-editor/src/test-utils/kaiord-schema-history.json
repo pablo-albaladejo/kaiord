@@ -296,6 +296,13 @@
       "stores": {
         "athleteNotes": "id, profileId"
       }
+    },
+    {
+      "version": 42,
+      "upgrade": false,
+      "stores": {
+        "routes": "id, profileId"
+      }
     }
   ]
 }

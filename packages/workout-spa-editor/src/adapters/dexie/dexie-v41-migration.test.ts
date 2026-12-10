@@ -17,7 +17,7 @@ import { V40_STORES } from "./dexie-v40-migration";
 import { V38_STORES } from "./register-kaiord-v38";
 
 const SEED_VERSION = 40;
-const SCHEMA_HEAD = 41;
+const SCHEMA_HEAD = 42;
 const AT = "2026-11-25T10:00:00.000Z";
 const ACTIVITY_ID = "p-1:train2go:42";
 

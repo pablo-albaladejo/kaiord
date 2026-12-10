@@ -44,6 +44,7 @@ import type {
   CoachingSyncStateRepository,
   WorkoutRepository,
 } from "../../ports/persistence-port";
+import type { RouteRepository } from "../../ports/route-repository";
 import type { SessionMatchRepository } from "../../ports/session-match-repository";
 import type { UserPreferencesRepository } from "../../ports/user-preferences-repository";
 import type { ConnectionRepository } from "../connections/connection-repository.port";
@@ -54,6 +55,8 @@ export type DeleteProfileWithCascadeDeps = {
   coaching: CoachingRepository;
   coachingDayNotes: CoachingDayNotesRepository;
   athleteNotes: AthleteNoteRepository;
+  // The athlete's Routes; device-local, bulk delete.
+  routes: RouteRepository;
   coachingSyncState: CoachingSyncStateRepository;
   sessionMatch: SessionMatchRepository;
   autoMatchDismissal: AutoMatchDismissalRepository;
@@ -93,6 +96,7 @@ export const deleteProfileWithCascade = async (
     deps.coaching.deleteByProfile(deletedProfileId),
     deps.coachingDayNotes.deleteByProfile(deletedProfileId),
     deps.athleteNotes.deleteByProfile(deletedProfileId),
+    deps.routes.deleteByProfile(deletedProfileId),
     deps.coachingSyncState.deleteByProfile(deletedProfileId),
     deps.sessionMatch.deleteByProfile(deletedProfileId),
     deps.autoMatchDismissal.deleteByProfile(deletedProfileId),

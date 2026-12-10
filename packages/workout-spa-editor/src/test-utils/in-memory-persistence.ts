@@ -40,6 +40,7 @@ import {
   createInMemoryProfileRepository,
   type ActiveIdRef,
 } from "./in-memory-profile-repository";
+import { createInMemoryRouteRepository } from "./in-memory-route-repository";
 import { createInMemorySessionMatchRepository } from "./in-memory-session-match-repository";
 import { createInMemorySyncStateRepository } from "./in-memory-sync-state-repository";
 import { createInMemoryTombstoneRepository } from "./in-memory-tombstone-repository";
@@ -102,6 +103,7 @@ export function createInMemoryPersistence(): PersistencePort {
       stores.coachingDayNotes
     ),
     athleteNotes: createInMemoryAthleteNoteRepository(),
+    routes: createInMemoryRouteRepository(),
     connections: createInMemoryConnectionRepository(),
     integrationPolicy: createInMemoryIntegrationPolicyRepository(
       stores.integrationPolicies

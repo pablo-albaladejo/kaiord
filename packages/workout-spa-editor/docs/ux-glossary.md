@@ -10,35 +10,42 @@ The trace and reflection that motivate this glossary live in
 
 ## Verbs (one per goal)
 
-| Verb                 | Use when…                                                                 | Avoid               |
-| -------------------- | ------------------------------------------------------------------------- | ------------------- |
-| **Create**           | The user starts a brand-new workout from scratch (manual / AI / template) | "Add", "New"        |
-| **Schedule**         | The user places an existing workout/template on a specific calendar day   | "Plan", "Set"       |
-| **Send**             | The user pushes a workout to a connected device (Garmin)                  | "Push", "Upload"    |
-| **Save**             | The user persists changes to a workout in storage                         | "Store", "Commit"   |
-| **Save as template** | The user persists a workout as a reusable template in the library         | "Save to Library"   |
-| **Load**             | The user opens an existing workout/template into the editor               | "Open"              |
-| **Polish with AI**   | The user transforms a manually-edited workout via AI                      | "Improve", "Refine" |
-| **Match**            | The user pairs a coaching prescription with an existing workout           | "Link", "Connect"   |
-| **Connect**          | The user pairs an external account/device (Garmin, Train2Go)              | "Link", "Pair"      |
-| **Switch**           | The user changes the active profile                                       | "Change"            |
+| Verb                 | Use when…                                                                       | Avoid               |
+| -------------------- | ------------------------------------------------------------------------------- | ------------------- |
+| **Create**           | The user starts a brand-new workout from scratch (manual / AI / template)       | "Add", "New"        |
+| **Schedule**         | The user places an existing workout/template on a specific calendar day         | "Plan", "Set"       |
+| **Send**             | The user pushes a workout to a connected device (Garmin)                        | "Push", "Upload"    |
+| **Save**             | The user persists changes to a workout in storage                               | "Store", "Commit"   |
+| **Save as template** | The user persists a workout as a reusable template in the library               | "Save to Library"   |
+| **Load**             | The user opens an existing workout/template into the editor                     | "Open"              |
+| **Polish with AI**   | The user transforms a manually-edited workout via AI                            | "Improve", "Refine" |
+| **Match**            | The user pairs a coaching prescription with an existing workout                 | "Link", "Connect"   |
+| **Connect**          | The user pairs an external account/device (Garmin, Train2Go)                    | "Link", "Pair"      |
+| **Switch**           | The user changes the active profile                                             | "Change"            |
+| **Add**              | The athlete brings a GPX file in as a Route (Routes only; a workout is Created) | "Import", "Upload"  |
+| **Export**           | The athlete takes a Route out of Kaiord as a KRD file                           | "Download", "Save"  |
+| **Delete**           | The athlete removes a Route at once; an Undo follows, never a question          | "Remove", "Discard" |
+| **Undo**             | The athlete takes back the Delete just made, while its notice is shown          | "Restore", "Revert" |
 
 ## Nouns
 
-| Noun                 | Means                                                          |
-| -------------------- | -------------------------------------------------------------- |
-| **Workout**          | A single training session, structured or imported              |
-| **Template**         | A reusable workout saved in the library                        |
-| **Step**             | A single interval inside a workout                             |
-| **Repetition block** | A grouped sequence of steps that repeats N times               |
-| **Step note**        | The coach's cue for one step; "AI" when the AI wrote it        |
-| **Coach**            | The external coaching prescription source (Train2Go etc.)      |
-| **Your note**        | The athlete's note on a coach's activity; Spanish "Tu nota"    |
-| **Zone**             | A training intensity band (HR or power), defined per profile   |
-| **Profile**          | The athlete identity (zones · linked accounts · personal data) |
-| **Calendar week**    | The Monday-anchored week shown on `/calendar`                  |
-| **Trace**            | What one run of the assistant did; Spanish "Traza"             |
-| **Feature**          | A part turned on in Settings, Features; Spanish "Función"      |
+| Noun                 | Means                                                                                                 |
+| -------------------- | ----------------------------------------------------------------------------------------------------- |
+| **Workout**          | A single training session, structured or imported                                                     |
+| **Template**         | A reusable workout saved in the library                                                               |
+| **Step**             | A single interval inside a workout                                                                    |
+| **Repetition block** | A grouped sequence of steps that repeats N times                                                      |
+| **Step note**        | The coach's cue for one step; "AI" when the AI wrote it                                               |
+| **Coach**            | The external coaching prescription source (Train2Go etc.)                                             |
+| **Your note**        | The athlete's note on a coach's activity; Spanish "Tu nota"                                           |
+| **Zone**             | A training intensity band (HR or power), defined per profile                                          |
+| **Profile**          | The athlete identity (zones · linked accounts · personal data)                                        |
+| **Calendar week**    | The Monday-anchored week shown on `/calendar`                                                         |
+| **Trace**            | What one run of the assistant did; Spanish "Traza"                                                    |
+| **Feature**          | A part turned on in Settings, Features; Spanish "Función"                                             |
+| **Route**            | A road the athlete rides, added from a GPX file; Spanish "Ruta"                                       |
+| **Stretch**          | One part of a Route with a single character (a climb, a descent, a slope); Spanish "Tramo"            |
+| **Trait**            | What the terrain of a Route is like, in a word (Hilly, Sustained climb, Tight turns); Spanish "Rasgo" |
 
 The code and internal docs call a Feature a Capability; the athlete never
 reads "Capability" or "Capacidad" (`pnpm lint:retired-terms`).

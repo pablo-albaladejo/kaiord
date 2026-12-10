@@ -52,6 +52,7 @@ export function useProfileDelete(params: UseProfileDeleteParams) {
               coaching: persistence.coaching,
               coachingDayNotes: persistence.coachingDayNotes,
               athleteNotes: persistence.athleteNotes,
+              routes: persistence.routes,
               coachingSyncState: persistence.coachingSyncState,
               sessionMatch: persistence.sessionMatch,
               autoMatchDismissal: persistence.autoMatchDismissal,

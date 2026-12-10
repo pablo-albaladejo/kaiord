@@ -47,6 +47,9 @@ const SNAPSHOT_TABLE_BY_REPO: Record<string, string> = {
   intakeEntries: "intakeEntries",
   intakePresets: "intakePresets",
   energyTargets: "energyTargets",
+  // Device-local (`DEVICE_LOCAL_TABLES`): a Route never rides the snapshot,
+  // so its delete needs no tombstone.
+  routes: "routes",
 };
 
 /**

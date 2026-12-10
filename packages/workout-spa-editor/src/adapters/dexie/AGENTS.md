@@ -5,7 +5,7 @@
 
 ## Purpose
 
-The Dexie/IndexedDB implementation of `PersistencePort`. Owns the schema (v1 → v41), every per-table repository, the cascade-on-profile-delete logic, the storage probe, and the migration runner.
+The Dexie/IndexedDB implementation of `PersistencePort`. Owns the schema (v1 → v42), every per-table repository, the cascade-on-profile-delete logic, the storage probe, and the migration runner.
 
 ## Key Files
 
@@ -33,6 +33,7 @@ The Dexie/IndexedDB implementation of `PersistencePort`. Owns the schema (v1 →
 - `dexie-user-preferences-repository.ts` — per-profile UI prefs (calendar density).
 - `dexie-capability-decision-repository.ts` — the v40 `capabilityDecisions` store: one row per (profile, Capability), apart from the preferences row so no older build rewriting that row can erase a decision; `dexie-v40-migration.ts` moves the old `capabilities` map off the preferences row.
 - `dexie-athlete-note-repository.ts` — the v41 `athleteNotes` store (`register-kaiord-v41.ts`): one Athlete note per Coaching Activity, keyed by its composite id, apart from the activity row a coach re-sync rewrites; cleared as empty text, never deleted.
+- `dexie-route-repository.ts` — the v42 `routes` store (`register-kaiord-v42.ts`): one row per Route (`types/route`: the KRD course, its description, when it was added), owned by one profile. Device-local (`DEVICE_LOCAL_TABLES`): out of the sync snapshot and the backup file, re-keyed in place with the default profile, removed by the profile cascade. `readRoutesOf` is the read `hooks/use-routes-live.ts` shares.
 - `session-match-conflict.ts` — `SessionAlreadyMatchedError` mapping.
 - `storage-probe.ts` — quick "is IndexedDB usable?" check for the `StorageAvailabilityBanner`.
 

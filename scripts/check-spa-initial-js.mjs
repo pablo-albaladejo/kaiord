@@ -78,6 +78,9 @@ import { gzipSync } from "node:zlib";
 //   send and list, behind `loadGarminWorkoutOperations`: the Garmin provider
 //   mounts at boot; a send whose code cannot load says so and asks Garmin
 //   nothing)
+// The Routes block keeps what only a Route needs out of the entry graph:
+// - `core/dist/route.js` (the Route description, behind `@kaiord/core/route`:
+//   `addRoute` loads it on the first Route added)
 //
 // Usage: node scripts/check-spa-initial-js.mjs <spa-dist> [--report]
 // Exit 1 when <spa-dist>/index.html is missing, has no recognisable entry
@@ -109,6 +112,7 @@ export const FORBIDDEN_LAZY_SOURCES = [
   "src/lib/service-worker/apply-update.ts",
   "ai/dist/providers.js",
   "src/adapters/garmin/connector/garmin-workout-operations.ts",
+  "core/dist/route.js",
 ];
 
 // The entry chunk MUST have a sourcemap: a static import of a seam gets

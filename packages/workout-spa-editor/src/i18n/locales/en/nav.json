@@ -2,6 +2,7 @@
   "daily": "Daily",
   "calendar": "Calendar",
   "library": "Library",
+  "routes": "Your routes",
   "nutrition": "Nutrition",
   "athlete": "Athlete",
   "trends": "Trends",
@@ -23,6 +24,7 @@
     "daily": "Go to daily",
     "calendar": "Go to calendar",
     "library": "Open workout library",
+    "routes": "Open your routes",
     "nutrition": "Open nutrition",
     "athlete": "Open athlete",
     "trends": "Open wellness trends",
@@ -36,6 +38,7 @@
   },
   "announce": {
     "library": "Library page",
+    "routes": "Your routes page",
     "chat": "Chat page",
     "athlete": "Athlete page",
     "athletes": "Athletes page",

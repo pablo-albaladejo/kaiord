@@ -60,6 +60,7 @@ export const BACKUP_TABLE_POLICY: Readonly<Record<string, BackupTableRule>> = {
   meta: "include",
   plannedSessions: "include",
   profiles: asRealProfile,
+  routes: "exclude", // the athlete's Routes never leave this device
   sessionMatches: "include",
   syncState: "exclude", // integration cursor: restoring it skips syncs
   templates: "include",

@@ -1,7 +1,10 @@
 import { liveQuery } from "dexie";
 
 import { db, type KaiordDatabase } from "../adapters/dexie/dexie-database";
-import { CAPABILITY_CATALOGUE } from "../lib/capabilities/capability-catalogue";
+import {
+  CAPABILITY_CATALOGUE,
+  type CapabilityDeclaration,
+} from "../lib/capabilities/capability-catalogue";
 import {
   type CapabilityInputs,
   decisionsFrom,
@@ -29,11 +32,14 @@ const readWithData = async (
   database: KaiordDatabase,
   profileId: string
 ): Promise<Set<string>> => {
-  const adopting = CAPABILITY_CATALOGUE.filter(
-    (c) => c.adoptsExistingData !== undefined
+  const catalogue: readonly CapabilityDeclaration[] = CAPABILITY_CATALOGUE;
+  const adopting = catalogue.flatMap((c) =>
+    c.adoptsExistingData === undefined
+      ? []
+      : [{ id: c.id, table: c.adoptsExistingData }]
   );
   const flags = await Promise.all(
-    adopting.map((c) => hasRows(database, c.adoptsExistingData, profileId))
+    adopting.map((c) => hasRows(database, c.table, profileId))
   );
   return new Set(adopting.filter((_, i) => flags[i]).map((c) => c.id));
 };

@@ -17,6 +17,7 @@ import { createInMemoryConnectionRepository } from "../../test-utils/in-memory-c
 import { createInMemoryDataTypeSourcePolicyRepository } from "../../test-utils/in-memory-data-type-source-policy-repository";
 import { createInMemoryEnergyBalanceRepositories } from "../../test-utils/in-memory-energy-balance-repositories";
 import { createInMemoryLabRepository } from "../../test-utils/in-memory-lab-repository";
+import { createInMemoryRouteRepository } from "../../test-utils/in-memory-route-repository";
 import { createInMemorySessionMatchRepository } from "../../test-utils/in-memory-session-match-repository";
 import { createInMemoryUserPreferencesRepository } from "../../test-utils/in-memory-user-preferences-repository";
 import { createInMemoryWorkoutRepository } from "../../test-utils/in-memory-workout-repository";
@@ -25,6 +26,7 @@ import {
   buildCoachingActivityId,
   type CoachingActivityRecord,
 } from "../../types/coaching-activity-record";
+import type { RouteRecord } from "../../types/route";
 import type { DeleteProfileWithCascadeDeps } from "./delete-profile-with-cascade";
 import { deleteProfileWithCascade } from "./delete-profile-with-cascade";
 
@@ -75,6 +77,7 @@ const makeDeps = (
   coachingDayNotes:
     overrides.coachingDayNotes ?? createInMemoryCoachingDayNotesRepository(),
   athleteNotes: overrides.athleteNotes ?? createInMemoryAthleteNoteRepository(),
+  routes: overrides.routes ?? createInMemoryRouteRepository(),
   coachingSyncState:
     overrides.coachingSyncState ?? createInMemoryCoachingSyncStateRepository(),
   sessionMatch:
@@ -376,6 +379,25 @@ describe("deleteProfileWithCascade", () => {
     // Assert
     expect(await deps.athleteNotes.getById("p1:train2go:1")).toBeUndefined();
     expect(await deps.athleteNotes.getById("p2:train2go:1")).toBeDefined();
+  });
+
+  it("should cascade the Routes of the deleted profile only", async () => {
+    // Arrange
+    const deps = makeDeps();
+    for (const profileId of ["p1", "p2"]) {
+      await deps.routes.put({
+        id: `${profileId}-route`,
+        profileId,
+        addedAt: NOW,
+      } as RouteRecord);
+    }
+
+    // Act
+    await deleteProfileWithCascade(deps, "p1");
+
+    // Assert
+    expect(await deps.routes.listByProfile("p1")).toEqual([]);
+    expect(await deps.routes.listByProfile("p2")).toHaveLength(1);
   });
 
   it("should cascade both lab stores for the deleted profile only", async () => {

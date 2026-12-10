@@ -33,6 +33,8 @@ In-memory port implementations + console-spy + fixture loaders. The seam tests u
 - `application-fixtures.ts` — canonical inputs for application-layer tests.
 - `zone-fixtures.ts` — canonical zone configurations.
 - `mock-download.ts` — stubs the browser `<a download>` flow used by `backup-download.ts`.
+- `synthetic-gpx-document.ts` — the one writer of synthetic GPX text (a track or a planned route from made-up points). `synthetic-gpx.ts` (a straight line), `synthetic-terrain-gpx.ts` (legs at a gradient) and `synthetic-gpx-batch.ts` (files for adding several) only lay points and call it. Fixtures stay synthetic: no third-party GPX, no real ride.
+- `routes-page-harness.tsx` — the shared setup of every `RoutesPage*.test.tsx`: `seedRoutesAthlete`, `clearRoutesTables`, `renderRoutesPage`, `addRouteFiles` (waits for Add to be enabled, English or Spanish), `storedRoutes`, `textsOf`.
 
 ### Module surface
 

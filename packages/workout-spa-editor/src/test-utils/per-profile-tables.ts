@@ -34,13 +34,17 @@ export const PER_PROFILE_TABLES: ReadonlyArray<string> = [
   "labReports",
   "labValues",
   "plannedSessions",
+  "routes",
   "sessionMatches",
   "userPreferences",
   "workouts",
 ];
 
 /** Per-profile tables that never travel in the snapshot. */
-export const DEVICE_LOCAL_TABLES: ReadonlyArray<string> = ["connections"];
+export const DEVICE_LOCAL_TABLES: ReadonlyArray<string> = [
+  "connections",
+  "routes",
+];
 
 /** Imported-record tables, unique by `[profileId+sourceBridgeId+externalId]`. */
 export const PROVENANCE_TABLES: ReadonlyArray<string> = [

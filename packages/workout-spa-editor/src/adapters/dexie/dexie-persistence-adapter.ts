@@ -27,6 +27,7 @@ import { createDexieIntegrationPolicyRepository } from "./dexie-integration-poli
 import { createDexieLabRepository } from "./dexie-lab-repository";
 import { createDexieMatchedSessionsReadModel } from "./dexie-matched-sessions-read-model";
 import { createDexieProfileRepository } from "./dexie-profile-repository";
+import { createDexieRouteRepository } from "./dexie-route-repository";
 import { createDexieSessionMatchRepository } from "./dexie-session-match-repository";
 import { createDexieSyncStateRepository } from "./dexie-sync-state-repository";
 import { createDexieTemplateRepository } from "./dexie-template-repository";
@@ -52,6 +53,7 @@ export function createDexiePersistence(
     coachingSyncState: createDexieCoachingSyncStateRepository(database),
     coachingDayNotes: createDexieCoachingDayNotesRepository(database),
     athleteNotes: createDexieAthleteNoteRepository(database),
+    routes: createDexieRouteRepository(database),
     connections: createDexieConnectionRepository(database),
     integrationPolicy: createDexieIntegrationPolicyRepository(database),
     sessionMatch: createDexieSessionMatchRepository(database),

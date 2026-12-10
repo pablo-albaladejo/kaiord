@@ -1,0 +1,74 @@
+{
+  "page": {
+    "title": "Tus rutas",
+    "loading": "Cargando tus rutas...",
+    "empty": "Aún no tienes rutas.",
+    "emptyHint": "Elige Añadir y selecciona los archivos GPX de las carreteras por las que sales. Cada uno se convierte en una Ruta guardada en este dispositivo.",
+    "add": "Añadir",
+    "fileLabel": "Archivo GPX"
+  },
+  "failed": {
+    "title_one": "No se ha podido añadir {{count}} archivo.",
+    "title_other": "No se han podido añadir {{count}} archivos.",
+    "counted": "{{reason}} ({{count}})",
+    "reason": {
+      "not_gpx": "No es un archivo GPX",
+      "too_large": "Demasiado grande para leerlo",
+      "too_many_points": "Demasiados puntos para leerlo",
+      "too_few_points": "Menos de dos puntos: no hay recorrido",
+      "bad_position": "Un punto tiene una posición que no es válida",
+      "no_length": "El recorrido no tiene longitud",
+      "too_long": "Demasiado largo para ser una Ruta",
+      "unreadable": "No se ha podido leer"
+    }
+  },
+  "card": {
+    "unnamed": "Ruta sin nombre",
+    "distance": "Distancia",
+    "shape": "Forma",
+    "gain": "Desnivel positivo",
+    "relief": "Relieve",
+    "noRelief": "Esta ruta no tiene datos de relieve.",
+    "export": "Exportar",
+    "exportLabel": "Exportar {{name}}",
+    "delete": "Eliminar",
+    "deleteLabel": "Eliminar {{name}}"
+  },
+  "delete": {
+    "done": "Ruta eliminada",
+    "failed": "No se ha podido eliminar la Ruta.",
+    "undo": "Deshacer"
+  },
+  "shape": {
+    "loop": "Circular",
+    "point_to_point": "De punto a punto"
+  },
+  "relief": {
+    "flat": "Llano",
+    "rolling": "Ondulado",
+    "hilly": "Media montaña",
+    "mountainous": "Montañoso"
+  },
+  "traits": {
+    "title": "Rasgos",
+    "longest": "tramo más largo: {{length}}"
+  },
+  "trait": {
+    "sustained_climb": "Subida sostenida",
+    "short_climb": "Subida corta",
+    "sustained_descent": "Bajada sostenida",
+    "gentle_grade": "Pendiente suave",
+    "tight_turns": "Curvas cerradas"
+  },
+  "stretches": {
+    "title": "Tramos",
+    "name": "Tramo",
+    "start": "Empieza en",
+    "length": "Longitud",
+    "gradient": "Pendiente media"
+  },
+  "profile": {
+    "title": "Perfil de altitud",
+    "stretches": "Cada tramo marcado en este perfil aparece en la tabla Tramos."
+  }
+}

@@ -811,6 +811,9 @@ importers:
       '@kaiord/garmin':
         specifier: workspace:^
         version: link:../garmin
+      '@kaiord/gpx':
+        specifier: workspace:^
+        version: link:../gpx
       '@kaiord/i18n':
         specifier: workspace:^
         version: link:../i18n

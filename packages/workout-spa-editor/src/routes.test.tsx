@@ -52,6 +52,7 @@ describe("Routing", () => {
     await Promise.all([
       import("./components/pages/Daily"),
       import("./components/pages/LibraryPage"),
+      import("./components/pages/RoutesPage"),
       import("./new-workout-route"),
       import("./components/pages/CreateWorkout/CreateWorkout"),
       import("./components/pages/CalendarPage"),
@@ -123,6 +124,30 @@ describe("Routing", () => {
     expect(await screen.findByTestId("daily-page")).toBeInTheDocument();
     expect(location.history.at(-1)).toBe("/daily");
     expect(screen.queryByTestId("library-page")).toBeNull();
+  });
+
+  it("should render Your routes at /routes once Routes is on", async () => {
+    // Arrange
+    await seedCapabilities(["routes"]);
+
+    // Act
+    renderAtPath("/routes");
+
+    // Assert
+    expect(await screen.findByTestId("routes-page")).toBeInTheDocument();
+  });
+
+  it("should send /routes to the Day while Routes is off", async () => {
+    // Arrange
+    await seedCapabilities([]);
+
+    // Act
+    const { location } = renderAtPath("/routes");
+
+    // Assert
+    expect(await screen.findByTestId("daily-page")).toBeInTheDocument();
+    expect(location.history.at(-1)).toBe("/daily");
+    expect(screen.queryByTestId("routes-page")).toBeNull();
   });
 
   it("should render the Create overlay at /workout/new", async () => {

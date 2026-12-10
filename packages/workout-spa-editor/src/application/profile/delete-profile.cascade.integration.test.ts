@@ -103,6 +103,8 @@ const makeSeedRow = (
         text: "x",
         updatedAt: NOW,
       };
+    case "routes":
+      return { id: `${profileId}-route`, profileId, addedAt: NOW };
     case "coachingSyncState":
       return { source: "train2go", profileId, lastSyncedAt: NOW };
     case "sessionMatches":
@@ -293,6 +295,7 @@ const performCascadeOrchestration = async (
         coaching: persistence.coaching,
         coachingDayNotes: persistence.coachingDayNotes,
         athleteNotes: persistence.athleteNotes,
+        routes: persistence.routes,
         coachingSyncState: persistence.coachingSyncState,
         sessionMatch: persistence.sessionMatch,
         autoMatchDismissal: persistence.autoMatchDismissal,
