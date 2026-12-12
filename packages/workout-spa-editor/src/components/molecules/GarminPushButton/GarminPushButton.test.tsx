@@ -4,6 +4,7 @@
  * `EditorStateRibbon`'s — both have their own suites.
  */
 
+import type { LossReport } from "@kaiord/core";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -63,6 +64,25 @@ vi.mock("./useGarminPlacementActions", () => ({
   }),
 }));
 
+const losses = vi.hoisted(() => ({
+  report: vi.fn<() => Promise<LossReport>>(),
+}));
+
+vi.mock("../../../utils/take-targets", () => ({
+  reportLossesFor: losses.report,
+}));
+
+const CREATED_LOST: LossReport = {
+  items: [
+    {
+      what: "created_time",
+      count: 1,
+      reasons: ["Garmin Connect stamps createdDate on its server"],
+      fields: ["metadata.created"],
+    },
+  ],
+};
+
 vi.mock("wouter", () => ({
   useParams: () => ({ id: "workout-1" }),
 }));
@@ -73,6 +93,77 @@ describe("GarminPushButton", () => {
     mockState.pushing = { status: "idle" };
     push.mockReset();
     push.mockResolvedValue({ kind: "scheduled" });
+    losses.report.mockReset();
+    losses.report.mockResolvedValue({ items: [] });
+  });
+
+  describe("Loss notice", () => {
+    beforeEach(() => {
+      record.value = { id: "workout-1", date: "2026-10-12", krd: {} };
+    });
+
+    it("should name what Garmin Connect drops before sending anything", async () => {
+      // Arrange
+      losses.report.mockResolvedValue(CREATED_LOST);
+      render(<GarminPushButton notice={NO_NOTICE} />);
+
+      // Act
+      await userEvent.click(screen.getByTestId("send-to-garmin-button"));
+
+      // Assert
+      expect(
+        await screen.findByText("This send to Garmin Connect drops data")
+      ).toBeInTheDocument();
+      expect(
+        screen.getByText("Garmin Connect cannot carry: the creation date (1).")
+      ).toBeInTheDocument();
+      expect(losses.report).toHaveBeenCalledWith("gcn", {});
+      expect(push).not.toHaveBeenCalled();
+    });
+
+    it("should send once the athlete confirms the Loss notice", async () => {
+      // Arrange
+      losses.report.mockResolvedValue(CREATED_LOST);
+      render(<GarminPushButton notice={NO_NOTICE} />);
+      await userEvent.click(screen.getByTestId("send-to-garmin-button"));
+
+      // Act
+      await userEvent.click(
+        await screen.findByRole("button", { name: "Send anyway" })
+      );
+
+      // Assert
+      expect(push).toHaveBeenCalledTimes(1);
+    });
+
+    it("should send nothing when the athlete cancels the Loss notice", async () => {
+      // Arrange
+      losses.report.mockResolvedValue(CREATED_LOST);
+      render(<GarminPushButton notice={NO_NOTICE} />);
+      await userEvent.click(screen.getByTestId("send-to-garmin-button"));
+
+      // Act
+      await userEvent.click(
+        await screen.findByRole("button", { name: "Cancel" })
+      );
+
+      // Assert
+      expect(push).not.toHaveBeenCalled();
+    });
+
+    it("should send straight away, with no notice, when nothing is lost", async () => {
+      // Arrange
+      render(<GarminPushButton notice={NO_NOTICE} />);
+
+      // Act
+      await userEvent.click(screen.getByTestId("send-to-garmin-button"));
+
+      // Assert
+      expect(push).toHaveBeenCalledTimes(1);
+      expect(
+        screen.queryByText("This send to Garmin Connect drops data")
+      ).not.toBeInTheDocument();
+    });
   });
 
   it("should render the one send verb", () => {

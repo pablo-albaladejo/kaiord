@@ -458,6 +458,14 @@
       "step_ends": "how steps end",
       "step_targets": "step targets",
       "step_intensities": "step intensities"
+    },
+    "send": {
+      "title": "This send to {{format}} drops data",
+      "confirm": "Send anyway"
+    },
+    "platforms": {
+      "garmin": "Garmin Connect",
+      "trainingpeaks": "TrainingPeaks"
     }
   }
 }

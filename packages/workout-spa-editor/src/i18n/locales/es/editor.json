@@ -458,6 +458,14 @@
       "step_ends": "cómo acaban los pasos",
       "step_targets": "objetivos de paso",
       "step_intensities": "intensidades de paso"
+    },
+    "send": {
+      "title": "Este envío a {{format}} pierde datos",
+      "confirm": "Enviar igualmente"
+    },
+    "platforms": {
+      "garmin": "Garmin Connect",
+      "trainingpeaks": "TrainingPeaks"
     }
   }
 }

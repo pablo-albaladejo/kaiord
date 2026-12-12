@@ -27,22 +27,22 @@ The trace and reflection that motivate this glossary live in
 
 ## Nouns
 
-| Noun                 | Means                                                                                                                                                |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Workout**          | A single training session, structured or imported                                                                                                    |
-| **Template**         | A reusable workout saved in the library                                                                                                              |
-| **Step**             | A single interval inside a workout                                                                                                                   |
-| **Repetition block** | A grouped sequence of steps that repeats N times                                                                                                     |
-| **Step note**        | The coach's cue for one step; "AI" when the AI wrote it                                                                                              |
-| **Coach**            | The external coaching prescription source (Train2Go etc.)                                                                                            |
-| **Your note**        | The athlete's note on a coach's activity; Spanish "Tu nota"                                                                                          |
-| **Zone**             | A training intensity band (HR or power), defined per profile                                                                                         |
-| **Profile**          | The athlete identity (zones · linked accounts · personal data)                                                                                       |
-| **Calendar week**    | The Monday-anchored week shown on `/calendar`                                                                                                        |
-| **Loss notice**      | What the App says before an Export to a format that cannot carry everything: what is dropped and how many; never for KRD. Spanish "Aviso de pérdida" |
-| **Trace**            | What one run of the assistant did; Spanish "Traza"                                                                                                   |
-| **Feature**          | A part turned on in Settings, Features; Spanish "Función"                                                                                            |
-| **Platform export**  | A Platform's ZIP or folder of an athlete's FIT, TCX, ZWO files                                                                                       |
+| Noun                 | Means                                                                                                                                                                          |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Workout**          | A single training session, structured or imported                                                                                                                              |
+| **Template**         | A reusable workout saved in the library                                                                                                                                        |
+| **Step**             | A single interval inside a workout                                                                                                                                             |
+| **Repetition block** | A grouped sequence of steps that repeats N times                                                                                                                               |
+| **Step note**        | The coach's cue for one step; "AI" when the AI wrote it                                                                                                                        |
+| **Coach**            | The external coaching prescription source (Train2Go etc.)                                                                                                                      |
+| **Your note**        | The athlete's note on a coach's activity; Spanish "Tu nota"                                                                                                                    |
+| **Zone**             | A training intensity band (HR or power), defined per profile                                                                                                                   |
+| **Profile**          | The athlete identity (zones · linked accounts · personal data)                                                                                                                 |
+| **Calendar week**    | The Monday-anchored week shown on `/calendar`                                                                                                                                  |
+| **Loss notice**      | What the App says before an Export to a format, or a Send to a Platform, that cannot carry everything: what is dropped and how many; never for KRD. Spanish "Aviso de pérdida" |
+| **Trace**            | What one run of the assistant did; Spanish "Traza"                                                                                                                             |
+| **Feature**          | A part turned on in Settings, Features; Spanish "Función"                                                                                                                      |
+| **Platform export**  | A Platform's ZIP or folder of an athlete's FIT, TCX, ZWO files                                                                                                                 |
 
 The code and internal docs call a Feature a Capability; the athlete never
 reads "Capability" or "Capacidad" (`pnpm lint:retired-terms`).

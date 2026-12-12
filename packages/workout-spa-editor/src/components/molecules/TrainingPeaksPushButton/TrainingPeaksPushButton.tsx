@@ -1,19 +1,14 @@
-import { forwardRef, useCallback, useState } from "react";
+import { forwardRef } from "react";
 
-import {
-  type TrainingPeaksPushOptions,
-  useTrainingPeaksPush,
-} from "../../../hooks/use-trainingpeaks-push";
 import { useTranslate } from "../../../i18n/use-translate";
 import type { WorkoutRecord } from "../../../types/calendar-record";
 import { Button, type ButtonSize } from "../../atoms/Button";
 import { Icon, ICON_MAP } from "../../atoms/Icon";
+import { LossNotice } from "../LossNotice/LossNotice";
 import { TrainingPeaksHorizonNotice } from "./TrainingPeaksHorizonNotice";
-import {
-  type TrainingPeaksPushFailure,
-  TrainingPeaksPushFeedback,
-} from "./TrainingPeaksPushFeedback";
+import { TrainingPeaksPushFeedback } from "./TrainingPeaksPushFeedback";
 import { TrainingPeaksSentButton } from "./TrainingPeaksSentButton";
+import { useTrainingPeaksSend } from "./use-trainingpeaks-send";
 
 /**
  * Sends a workout to the athlete's TrainingPeaks calendar.
@@ -28,8 +23,6 @@ import { TrainingPeaksSentButton } from "./TrainingPeaksSentButton";
  * TrainingPeaks refuses any date beyond the account's planning horizon, and the
  * athlete needs to read that rather than watch a button do nothing.
  */
-type PushStatus = "idle" | "pushing" | "done";
-
 export type TrainingPeaksPushButtonProps = {
   workout: WorkoutRecord | undefined;
   full?: boolean;
@@ -42,26 +35,9 @@ export const TrainingPeaksPushButton = forwardRef<
   TrainingPeaksPushButtonProps
 >(({ workout, full = false, size = "md", onSent }, ref) => {
   const t = useTranslate("workout-detail");
-  const { push } = useTrainingPeaksPush(workout);
-  const [status, setStatus] = useState<PushStatus>("idle");
-  const [failure, setFailure] = useState<TrainingPeaksPushFailure | null>(null);
+  const { status, failure, handlePush, send, lossNotice } =
+    useTrainingPeaksSend(workout, onSent);
   const widthClass = full ? "w-full" : "";
-
-  const handlePush = useCallback(
-    async (options?: TrainingPeaksPushOptions) => {
-      setStatus("pushing");
-      setFailure(null);
-      const outcome = await push(options);
-      if (outcome.ok) {
-        setStatus("done");
-        onSent?.();
-        return;
-      }
-      setStatus("idle");
-      setFailure(outcome);
-    },
-    [push, onSent]
-  );
 
   if (status === "done") {
     return (
@@ -77,7 +53,7 @@ export const TrainingPeaksPushButton = forwardRef<
         variant="primary"
         loading={status === "pushing"}
         disabled={status === "pushing"}
-        onClick={() => handlePush()}
+        onClick={() => void send()}
         className={widthClass}
         data-testid="send-to-trainingpeaks-button"
       >
@@ -94,6 +70,7 @@ export const TrainingPeaksPushButton = forwardRef<
           onSendAnyway={() => handlePush({ sendAnyway: true })}
         />
       )}
+      <LossNotice {...lossNotice} />
     </div>
   );
 });

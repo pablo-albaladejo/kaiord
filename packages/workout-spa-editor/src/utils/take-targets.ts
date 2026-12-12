@@ -1,4 +1,4 @@
-import type { LossReporter } from "@kaiord/core";
+import type { KRD, LossReport, LossReporter } from "@kaiord/core";
 
 import type { TakeTarget } from "../application/take/take";
 import { stripIds } from "../store/strip-ids";
@@ -44,3 +44,12 @@ export const takeTargetFor = async (
     reportLosses: (krd) => report(stripIds(krd)),
   };
 };
+
+/**
+ * What `format` drops of `krd`, from the same reporter an Export to it
+ * uses: a Send to a Platform that takes the format reports through this.
+ */
+export const reportLossesFor = async (
+  format: WorkoutFileFormat,
+  krd: KRD
+): Promise<LossReport> => (await lossReporterFor(format))(stripIds(krd));
