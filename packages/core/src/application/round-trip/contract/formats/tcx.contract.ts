@@ -17,10 +17,12 @@ export const TCX_ROUND_TRIP: RoundTripContract = {
     {
       field: "extensions.structured_workout.steps.**.notes",
       reason: "a TCX step has a name but no notes",
+      loss: "step_notes",
     },
     {
       field: "extensions.structured_workout.subSport",
       reason: "a TCX workout names only its sport",
+      loss: "sub_sport",
     },
   ],
   filledIn: [

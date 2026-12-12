@@ -1,3 +1,4 @@
+import { take } from "../../../application/take/take";
 import { getTranslate, type Translate } from "../../../i18n/use-translate";
 import { logFailure } from "../../../lib/log-failure";
 import { FtpUnavailableError } from "../../../types/ftp-unavailable-error";
@@ -5,8 +6,10 @@ import type { KRD, ValidationError } from "../../../types/krd";
 import { MaxHrUnavailableError } from "../../../types/max-hr-unavailable-error";
 import { PaceZonesUnavailableError } from "../../../types/pace-zones-unavailable-error";
 import type { Profile } from "../../../types/profile";
-import { downloadWorkout, exportWorkout } from "../../../utils/export-workout";
+import { downloadWorkout } from "../../../utils/export-workout";
 import type { WorkoutFileFormat } from "../../../utils/file-format-detector";
+import { takeTargetFor } from "../../../utils/take-targets";
+import type { PendingExport } from "./pending-export";
 import { generateWorkoutFilename } from "./workout-filename";
 
 /** A known cause names its fix; any other failure states none. */
@@ -33,7 +36,9 @@ export function createSaveHandler(
   onExported?: (format: string) => void,
   t: Translate = getTranslate("editor"),
   /** Reads a GCN export's profile at click time (`resolveExportProfile`). */
-  resolveProfile: () => Promise<Profile | null> = async () => null
+  resolveProfile: () => Promise<Profile | null> = async () => null,
+  /** Holds a lossy Export for the Loss notice; the files go only on confirm. */
+  review?: (pending: PendingExport) => void
 ) {
   return async () => {
     setIsSaving(true);
@@ -41,22 +46,30 @@ export function createSaveHandler(
     setExportProgress(0);
 
     try {
-      const buffer = await exportWorkout(
-        workout,
-        selectedFormat,
-        (progress) => {
-          setExportProgress(progress);
-        },
-        selectedFormat === "gcn" ? await resolveProfile() : null
+      const profile = selectedFormat === "gcn" ? await resolveProfile() : null;
+      const target = await takeTargetFor(selectedFormat, profile, (progress) =>
+        setExportProgress(progress)
       );
-
+      const fileName = generateWorkoutFilename(workout, selectedFormat);
+      const result = await take([{ krd: workout, fileName }], target);
       setExportProgress(100);
 
-      const filename = generateWorkoutFilename(workout, selectedFormat);
-      downloadWorkout(buffer, filename, selectedFormat);
-
-      success(t("save.savedTitle"), t("save.savedDescription", { filename }));
-      onExported?.(selectedFormat);
+      const deliver = () => {
+        for (const file of result.files) {
+          downloadWorkout(file.bytes, file.name, selectedFormat);
+        }
+        success(
+          t("save.savedTitle"),
+          t("save.savedDescription", { filename: fileName })
+        );
+        onExported?.(selectedFormat);
+      };
+      const { lossNotice } = result;
+      if (review && lossNotice.items.length > 0) {
+        review({ notice: lossNotice, format: selectedFormat, deliver });
+      } else {
+        deliver();
+      }
     } catch (err) {
       const errorMessage = exportErrorMessage(err, t);
       showError(t("save.exportFailedTitle"), errorMessage);

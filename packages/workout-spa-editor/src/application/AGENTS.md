@@ -36,6 +36,7 @@ Use cases. Pure functions and small orchestrators that take a `PersistencePort` 
 - `library/` — workout template use cases (add/update/delete/schedule).
 - `profile/` — profile + sport-zone use cases (CRUD + cascade-delete).
 - `shared/` — cross-domain helpers (date utilities).
+- `take/` — the Take use case: `take(selection, target)` writes every item of a selection to the target format and returns the files with the Loss notice for that exact selection (the writers' loss reports added up per concept). A `TakeTarget` is a writer plus its `LossReporter` (`utils/take-targets.ts` builds one per export format, KRD always empty). The UI shows the notice when it has items and hands the files over only on confirmation (`components/molecules/LossNotice`).
 
 ## For AI Agents
 

@@ -60,6 +60,8 @@ const COMMITS_ON_BLUR =
 
 /** Found files that hold nothing a reload would lose, and why. */
 const HOLDS_NOTHING_TO_LOSE: Record<string, string> = {
+  "components/molecules/SaveButton/use-save-workout.ts":
+    "an Export held for its Loss notice: files written from a workout kept elsewhere, written again on the next Export",
   "store/ai-runtime-store.ts":
     "the providers' runtime state, read again from the database at boot",
   "store/train2go-store.ts":

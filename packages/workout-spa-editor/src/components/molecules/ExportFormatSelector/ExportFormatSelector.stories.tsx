@@ -34,27 +34,27 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Binary Garmin device format — warns it may drop some workout features. */
+/** Binary Garmin device format. */
 export const FitFormat: Story = {
   args: { currentFormat: "fit" },
 };
 
-/** Garmin/TrainingPeaks/Strava XML — warns about limited advanced targets. */
+/** Garmin/TrainingPeaks/Strava XML. */
 export const TcxFormat: Story = {
   args: { currentFormat: "tcx" },
 };
 
-/** Garmin Connect's structured JSON — warns it's API-shaped, not archival. */
+/** Garmin Connect's structured JSON. */
 export const GcnFormat: Story = {
   args: { currentFormat: "gcn" },
 };
 
-/** The canonical Kaiord format — no compatibility warning to show. */
-export const KrdFormatNoWarning: Story = {
+/** The canonical Kaiord format: an Export to it never shows a Loss notice. */
+export const KrdFormat: Story = {
   args: { currentFormat: "krd" },
 };
 
-/** No workout loaded yet and the selector is disabled — nothing to warn about. */
+/** No workout loaded yet and the selector is disabled. */
 export const DisabledWithoutAWorkout: Story = {
   args: { currentFormat: "zwo", workout: undefined, disabled: true },
 };

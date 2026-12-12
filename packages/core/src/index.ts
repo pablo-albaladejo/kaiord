@@ -191,6 +191,12 @@ export type {
   TextWriter,
 } from "./ports/format-strategy";
 export type { Logger, LogLevel } from "./ports/logger";
+export type {
+  LossItem,
+  LossKind,
+  LossReport,
+  LossReporter,
+} from "./ports/loss-report";
 export type { TokenStore } from "./ports/token-store";
 export type {
   ListOptions,
@@ -264,6 +270,7 @@ export type { ComputePeriodizedTargetInput } from "./application/energy/periodiz
 export { computePeriodizedTarget } from "./application/energy/periodized-target";
 
 // Round-Trip Validation
+export { reportLosses } from "./application/loss/report-losses";
 export { compareKRDs } from "./application/round-trip/compare-krds";
 export { DECLARED_TOLERANCES } from "./application/round-trip/contract/declared-tolerances";
 export { diffRoundTrip } from "./application/round-trip/contract/diff-round-trip";
