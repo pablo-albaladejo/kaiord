@@ -2,6 +2,7 @@
  * The detail and dialog state of a Garmin entry left on another day, and
  * its Update Garmin action (design §3.11, AC-19, AC-20, AC-29).
  */
+import type { LossReport } from "@kaiord/core";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -37,6 +38,25 @@ vi.mock("../GarminPushButton/useGarminPlacementActions", () => ({
   useGarminPlacementActions: () => ({ confirm: vi.fn(), dismiss: vi.fn() }),
 }));
 
+const losses = vi.hoisted(() => ({
+  report: vi.fn<() => Promise<LossReport>>(),
+}));
+
+vi.mock("../../../utils/take-targets", () => ({
+  reportLossesFor: losses.report,
+}));
+
+const CREATED_LOST: LossReport = {
+  items: [
+    {
+      what: "created_time",
+      count: 1,
+      reasons: ["Garmin Connect stamps createdDate on its server"],
+      fields: ["metadata.created"],
+    },
+  ],
+};
+
 const WORKOUT = { id: "w1", date: "2026-10-08" } as unknown as WorkoutRecord;
 
 const rowOn = (date: string, kind: "scheduled" | "unconfirmed" = "scheduled") =>
@@ -66,6 +86,8 @@ const updateButton = () =>
 describe("GarminDriftNotice", () => {
   beforeEach(() => {
     pushMock.mockClear();
+    losses.report.mockReset();
+    losses.report.mockResolvedValue({ items: [] });
     Object.assign(bridge, {
       connection: "working",
       features: [CALENDAR_WRITE_FEATURE],
@@ -81,6 +103,32 @@ describe("GarminDriftNotice", () => {
 
     // Assert
     expect(screen.getByText("Garmin still on Tue, Oct 6")).toBeInTheDocument();
+    await waitFor(() => expect(pushMock).toHaveBeenCalledTimes(1));
+  });
+
+  it("should update Garmin once the athlete confirms the Loss notice", async () => {
+    // Arrange
+    losses.report.mockResolvedValue(CREATED_LOST);
+    const workout = { ...WORKOUT, krd: {} } as unknown as WorkoutRecord;
+    render(
+      <PlacementOutcomeProvider>
+        <GarminDriftNotice
+          workout={workout}
+          placementRow={rowOn("2026-10-06")}
+          locked={false}
+        />
+      </PlacementOutcomeProvider>
+    );
+    fireEvent.click(updateButton());
+    expect(
+      await screen.findByText("This send to Garmin Connect drops data")
+    ).toBeInTheDocument();
+    expect(pushMock).not.toHaveBeenCalled();
+
+    // Act
+    fireEvent.click(screen.getByRole("button", { name: "Send anyway" }));
+
+    // Assert
     await waitFor(() => expect(pushMock).toHaveBeenCalledTimes(1));
   });
 
