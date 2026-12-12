@@ -29,9 +29,17 @@ export type PlatformExportReading = {
   unreadable: Array<UnreadableFile>;
 };
 
+/** How far a reading has got: files read so far, of every file found. */
+export type ReadProgress = { read: number; total: number };
+
+export type OnReadProgress = (progress: ReadProgress) => void;
+
 /** Reads a whole Platform export (one ZIP, or the files of a folder). */
 export type PlatformExportReader = {
-  read: (files: ReadonlyArray<File>) => Promise<PlatformExportReading>;
+  read: (
+    files: ReadonlyArray<File>,
+    onProgress?: OnReadProgress
+  ) => Promise<PlatformExportReading>;
 };
 
 const UNREADABLE_FILE = "UnreadableFileError";

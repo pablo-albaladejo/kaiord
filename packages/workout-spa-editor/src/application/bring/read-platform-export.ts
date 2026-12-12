@@ -2,8 +2,10 @@ import { healthFileTypes, isHealthFileType } from "@kaiord/core";
 
 import type { KRD } from "../../types/krd";
 import { classifyImportedKrd } from "../../utils/classify-imported-krd";
+import { filesOf } from "./platform-export-files";
 import {
   type BringKind,
+  type OnReadProgress,
   type PlatformExportEntry,
   type PlatformExportReading,
   unreadableReasonOf,
@@ -22,47 +24,17 @@ const emptyHealthCounts = () =>
     number
   >;
 
-const isSkipped = (name: string) =>
-  name.endsWith("/") || /(^|\/)__MACOSX\//.test(name);
-
 const kindOf = (krd: KRD): BringKind =>
   isHealthFileType(krd.type) ? "health" : classifyImportedKrd(krd).kind;
 
 const reasonOf = (error: unknown) =>
   unreadableReasonOf(error) ?? "importFailed";
 
-// A lone ZIP is the export's root; any other ZIP keeps its own path.
-const expandArchive = (
+const readFileInto = async (
   entry: PlatformExportEntry,
   deps: ReadPlatformExportDeps,
-  nested: boolean
-): ReadonlyArray<PlatformExportEntry> | null => {
-  try {
-    return deps.unzip(entry.bytes).map((inner) => ({
-      ...inner,
-      name: nested ? `${entry.name}/${inner.name}` : inner.name,
-    }));
-  } catch {
-    return null;
-  }
-};
-
-const readEntry = async (
-  entry: PlatformExportEntry,
-  deps: ReadPlatformExportDeps,
-  reading: PlatformExportReading,
-  nested = false
+  reading: PlatformExportReading
 ): Promise<void> => {
-  if (isSkipped(entry.name)) return;
-  if (entry.name.toLowerCase().endsWith(".zip")) {
-    const inner = expandArchive(entry, deps, nested);
-    if (!inner) {
-      reading.unreadable.push({ name: entry.name, reason: "brokenArchive" });
-      return;
-    }
-    for (const child of inner) await readEntry(child, deps, reading, true);
-    return;
-  }
   try {
     const krd = await deps.readFile(entry);
     const kind = kindOf(krd);
@@ -77,11 +49,13 @@ const readEntry = async (
 /**
  * Reads a Platform export whole: ZIPs (nested ones too) are opened, every
  * file is read into KRD and sorted by kind, and every file that cannot be
- * read is listed with the reason. Nothing is kept anywhere.
+ * read is listed with the reason. `onProgress` hears how many files have
+ * been read of the total. Nothing is kept anywhere.
  */
 export const readPlatformExport = async (
   entries: ReadonlyArray<PlatformExportEntry>,
-  deps: ReadPlatformExportDeps
+  deps: ReadPlatformExportDeps,
+  onProgress: OnReadProgress = () => undefined
 ): Promise<PlatformExportReading> => {
   const reading: PlatformExportReading = {
     items: [],
@@ -90,7 +64,12 @@ export const readPlatformExport = async (
     unreadable: [],
   };
   const nested = entries.length > 1;
-  for (const entry of entries) await readEntry(entry, deps, reading, nested);
+  const files = entries.flatMap((e) => filesOf(e, deps.unzip, reading, nested));
+  onProgress({ read: 0, total: files.length });
+  for (const [index, file] of files.entries()) {
+    await readFileInto(file, deps, reading);
+    onProgress({ read: index + 1, total: files.length });
+  }
   reading.unreadable.sort((a, b) => a.name.localeCompare(b.name));
   return reading;
 };

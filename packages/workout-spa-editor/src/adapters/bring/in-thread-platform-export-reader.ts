@@ -31,7 +31,7 @@ const toEntry = async (file: File): Promise<PlatformExportEntry> => ({
  * loaded on demand so it never weighs on the App's first load.
  */
 export const createInThreadPlatformExportReader = (): PlatformExportReader => ({
-  read: async (files) => {
+  read: async (files, onProgress) => {
     const { unzipSync } = await import("fflate");
     const entries = await Promise.all(files.map(toEntry));
     const unzip = (bytes: Uint8Array) =>
@@ -39,6 +39,6 @@ export const createInThreadPlatformExportReader = (): PlatformExportReader => ({
         name,
         bytes: data,
       }));
-    return readPlatformExport(entries, { unzip, readFile });
+    return readPlatformExport(entries, { unzip, readFile }, onProgress);
   },
 });

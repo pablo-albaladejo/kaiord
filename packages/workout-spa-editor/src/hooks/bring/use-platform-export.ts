@@ -5,14 +5,17 @@ import {
   convertOnly,
   type ConvertOnlyResult,
 } from "../../application/bring/convert-only";
-import type { PlatformExportReading } from "../../application/bring/platform-export-types";
+import type {
+  PlatformExportReading,
+  ReadProgress,
+} from "../../application/bring/platform-export-types";
 import { downloadZip } from "../../utils/download-zip";
 import { exportWorkout } from "../../utils/export-workout";
 import type { WorkoutFileFormat } from "../../utils/file-format-detector";
 
 export type PlatformExportState =
   | { phase: "idle" }
-  | { phase: "reading" }
+  | { phase: "reading"; progress?: ReadProgress }
   | { phase: "failed" }
   | { phase: "read"; reading: PlatformExportReading }
   | { phase: "converting"; reading: PlatformExportReading }
@@ -29,7 +32,8 @@ const write = (
 ) => exportWorkout(krd, f);
 
 /**
- * Bring, Convert only: reads a Platform export off the main thread, then
+ * Bring, Convert only: reads a Platform export off the main thread,
+ * reporting how many files it has read of the total, then
  * converts what it holds and downloads the result as one ZIP. The reading
  * lives in this hook's state only: no store, no persistence, no storage.
  */
@@ -41,7 +45,10 @@ export function usePlatformExport() {
     if (files.length === 0) return;
     setState({ phase: "reading" });
     try {
-      setState({ phase: "read", reading: await reader.read(files) });
+      const reading = await reader.read(files, (progress) =>
+        setState({ phase: "reading", progress })
+      );
+      setState({ phase: "read", reading });
     } catch {
       setState({ phase: "failed" });
     }

@@ -352,6 +352,7 @@
     "chooseZip": "Elegir un ZIP",
     "chooseFolder": "Elegir una carpeta",
     "reading": "Leyendo la exportación…",
+    "readingProgress": "Leídos {{read}} de {{total}} archivos…",
     "failed": "No se pudo leer la exportación. Inténtalo de nuevo o elige otro ZIP u otra carpeta.",
     "found": "2. Qué contiene",
     "kinds": {
