@@ -5,7 +5,7 @@
 
 ## Purpose
 
-FIT format adapter for the Kaiord health & fitness data framework. Uses Garmin FIT SDK to encode/decode binary FIT files (Garmin's proprietary format for workouts and activities) and maps them bidirectionally to KRD (Kaiord's canonical format). Implements the `BinaryReader` and `BinaryWriter` ports from `@kaiord/core` via strategy factories.
+FIT format adapter for the Kaiord SDK. Uses Garmin FIT SDK to encode/decode binary FIT files (Garmin's proprietary format for workouts and activities) and maps them bidirectionally to KRD (Kaiord's canonical format). Implements the `BinaryReader` and `BinaryWriter` ports from `@kaiord/core` via strategy factories.
 
 ## Key Files
 

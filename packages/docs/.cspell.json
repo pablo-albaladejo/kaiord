@@ -96,7 +96,7 @@
     {
       "filename": "es/**",
       "language": "es,en",
-      "words": ["biomarcadores", "ciclocomputador", "conversor"]
+      "words": ["biomarcadores", "ciclocomputador", "conversor", "llévatelos"]
     }
   ],
   "patterns": [

@@ -18,6 +18,8 @@ Lets the Kaiord App send workouts to your TrainingPeaks calendar and read your w
 
 Kaiord for TrainingPeaks connects the Kaiord App (https://kaiord.com/app) to your TrainingPeaks account. You sign in to TrainingPeaks in Chrome as usual; the extension never sees your password.
 
+This extension is a shortcut to bring your data into the Kaiord App. The App also reads a Platform export, a ZIP or a folder of FIT, TCX or ZWO files, without any extension, and hands everything back at once in a Full export that loses nothing.
+
 What it does:
 
 • Sends the workouts you create in the Kaiord App to your TrainingPeaks calendar, each on its day.
@@ -53,6 +55,8 @@ Kaiord App envía entrenamientos a tu calendario de TrainingPeaks y lee tu peso,
 ## Detailed Description, Spanish
 
 Kaiord for TrainingPeaks conecta Kaiord App (https://kaiord.com/app) con tu cuenta de TrainingPeaks. Inicias sesión en TrainingPeaks en Chrome como siempre; la extensión nunca ve tu contraseña.
+
+Esta extensión es un atajo para traer tus datos a Kaiord App. La aplicación también lee la exportación de una plataforma, un ZIP o una carpeta de archivos FIT, TCX o ZWO, sin ninguna extensión, y te lo devuelve todo de una vez en una exportación completa que no pierde nada.
 
 Qué hace:
 

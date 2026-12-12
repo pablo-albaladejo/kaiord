@@ -1,10 +1,13 @@
 # Kaiord
 
-> Kaiord gathers an athlete's training and health data from the platforms
-> where it is scattered. It comes as two products: the Kaiord App, a browser
-> application to plan, build and send workouts, with no account; and the
-> Kaiord SDK, TypeScript libraries, a CLI and an MCP server for the FIT, TCX,
-> ZWO and Garmin Connect workout formats. MIT licensed, by Pablo Albaladejo.
+> All your training and health data is yours: the plan, what you did, your
+> notes and your health. Bring it from anywhere, take it anywhere. Kaiord is
+> for athletes who plan and manage their own training, with or without a
+> coach. It comes as two products: the Kaiord App, a browser application with
+> no account to bring that data in, plan with it and take it out; and, for
+> developers, the Kaiord SDK, TypeScript libraries, a CLI and an MCP server
+> for the FIT, TCX, ZWO and Garmin Connect workout formats. MIT licensed, by
+> Pablo Albaladejo.
 
 Key facts:
 
@@ -17,6 +20,19 @@ Key facts:
   analytics, which records anonymous page views and product events, never
   workouts, health data or keys. Kaiord keeps no accounts and stores no user
   data on its servers.
+- Bring: the Kaiord App reads a Platform export, a ZIP or a folder of FIT,
+  TCX or ZWO files with their health records, and counts what it holds per
+  kind. With Convert only nothing stays in the browser; with Import each item
+  is kept on the athlete's device, on its Day.
+- Take: a Full export takes everything out at once in one ZIP, with every
+  item that has a KRD type as a KRD file, and loses nothing. The App also
+  exports to CSV, FIT, TCX, ZWO, Garmin Connect and, for an Activity's track,
+  GPX, and sends Workouts to Garmin Connect, TrainingPeaks and intervals.icu.
+- Before an Export or a send to a format that cannot carry everything, a Loss
+  notice names what will be dropped. An Export to KRD never shows one.
+- KRD is a public, versioned standard, and an older KRD file stays readable:
+  every published format version keeps a fixture of every KRD type, read as
+  valid KRD of the current version.
 - The Kaiord SDK converts workout files between FIT, TCX, ZWO and GCN
   (Garmin Connect) through KRD, a public, versioned standard.
 - A CLI (`kaiord convert`) and an MCP server (`@kaiord/mcp`) expose the same
@@ -57,8 +73,8 @@ Key facts:
   file to TCX in TypeScript
 - [Converters](https://kaiord.com/docs/convert/): how to convert workout files
   between FIT, TCX, ZWO, and Garmin Connect (with per-pair fidelity notes)
-- [Why Kaiord?](https://kaiord.com/docs/guide/why-kaiord.md): one SDK for
-  every workout file format
+- [Why Kaiord?](https://kaiord.com/docs/guide/why-kaiord.md): your training
+  and health data is yours, in and out
 - [KRD format](https://kaiord.com/docs/formats/krd.md): the public, versioned
   standard every conversion goes through, with a JSON Schema for each format
   version

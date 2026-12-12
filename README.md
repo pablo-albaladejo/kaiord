@@ -13,12 +13,14 @@
 [![Glama MCP server](https://glama.ai/mcp/servers/@pablo-albaladejo/kaiord/badges/score.svg)](https://glama.ai/mcp/servers/@pablo-albaladejo/kaiord)
 [![Sponsor](https://img.shields.io/badge/Sponsor-❤️-pink?logo=github-sponsors)](https://github.com/sponsors/pablo-albaladejo)
 
-**Kaiord** gathers an athlete's training and health data from the platforms where it is scattered, and lets them plan, convert and move it between those platforms. It keeps no accounts and stores no user data on its own infrastructure.
+**Kaiord** makes one promise. All your training and health data is yours: the plan, what you did, your notes and your health. Bring it from anywhere, take it anywhere.
+
+It is for athletes who plan and manage their own training, with or without a coach. It keeps no accounts and stores no user data on its own infrastructure.
 
 It comes as two products:
 
-- **Kaiord SDK**: the published libraries and tools that read, validate and convert training data. That is `@kaiord/core`, the format adapters (`@kaiord/fit`, `@kaiord/tcx`, `@kaiord/zwo`, `@kaiord/garmin`), the command-line tool `@kaiord/cli`, and the MCP server `@kaiord/mcp`.
-- **[Kaiord App](https://kaiord.com/app/)**: the browser application an athlete uses to see, plan and move their data, together with the browser extensions it relies on.
+- **[Kaiord App](https://kaiord.com/app/)**: the browser application an athlete uses to bring their data in, see and plan it, and take it out, together with the browser extensions that are a shortcut to each Platform.
+- **Kaiord SDK**, for developers: the published libraries and tools that read, validate and convert training data. That is `@kaiord/core`, the format adapters (`@kaiord/fit`, `@kaiord/tcx`, `@kaiord/zwo`, `@kaiord/garmin`), the CSV and GPX writers (`@kaiord/csv`, `@kaiord/gpx`), the command-line tool `@kaiord/cli`, and the MCP server `@kaiord/mcp`.
 
 Kaiord is a personal project, not affiliated with any employer.
 
@@ -26,9 +28,15 @@ Kaiord is a personal project, not affiliated with any employer.
 
 ## ✨ Features
 
+- **Bring**: drop a Platform export (a ZIP or a folder of FIT, TCX or ZWO files, health records included) into the [Kaiord App](https://kaiord.com/app/). It counts what it found per kind and lists every file it could not read, with the reason.
+- **Convert only or Import**: with Convert only, the files come out in the format you choose and nothing stays in the browser; with Import, each item is kept on your device, on its Day, and importing the same export again adds nothing twice.
+- **Take**: a Full export takes everything out at once, in one ZIP with every item that has a KRD type as a KRD file, and loses nothing. You can also Export to CSV (one file per kind, one row per item with its totals), FIT, TCX, ZWO and Garmin Connect (GCN), an Activity's track to GPX, and send Workouts to Garmin Connect, TrainingPeaks and intervals.icu.
+- **Loss notice**: before an Export or a send to a format that cannot carry everything, the App names what will be dropped, and sends or downloads only once you confirm. An Export to KRD never shows one.
 - **[Kaiord App](https://kaiord.com/app/)**: create and edit workouts in your browser, with no account.
 - **KRD**, a public, versioned standard: every format adapter converts to and from it. It is JSON, with a published specification and a JSON Schema for each format version.
+- An older KRD file stays readable: every published format version keeps a fixture of every KRD type, and each one is read as valid KRD of the current version.
 - Conversions between FIT, TCX, ZWO and Garmin Connect (GCN) workouts, each going through KRD.
+- For developers, every writer of the Kaiord SDK reports what it cannot carry for a given KRD, so a tool can show its own Loss notice.
 - `@kaiord/mcp` is published in the [official MCP registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.pablo-albaladejo/kaiord) as `io.github.pablo-albaladejo/kaiord`.
 - Hexagonal architecture, checked by a script on every pull request, and a TypeScript API in strict mode.
 
