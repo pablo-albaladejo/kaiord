@@ -18,6 +18,7 @@ import {
   rememberIfUnanswered,
 } from "./trainingpeaks-unanswered";
 import { useActiveProfileLive } from "./use-active-profile-live";
+import { useTrainingPeaksLossReport } from "./use-trainingpeaks-loss-report";
 
 export type {
   TrainingPeaksBlock,
@@ -96,5 +97,7 @@ export const useTrainingPeaksPush = (workout: WorkoutRecord | undefined) => {
     [workout, profile, analytics]
   );
 
-  return { push };
+  const reportLosses = useTrainingPeaksLossReport(workout, profile);
+
+  return { push, reportLosses };
 };

@@ -471,6 +471,14 @@
       "extra_sessions": "sesiones después de la primera",
       "device": "el dispositivo que la grabó",
       "format_extensions": "datos propios de un formato"
+    },
+    "send": {
+      "title": "Este envío a {{format}} pierde datos",
+      "confirm": "Enviar igualmente"
+    },
+    "platforms": {
+      "garmin": "Garmin Connect",
+      "trainingpeaks": "TrainingPeaks"
     }
   }
 }

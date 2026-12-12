@@ -471,6 +471,14 @@
       "extra_sessions": "sessions after the first",
       "device": "the recording device",
       "format_extensions": "data kept for one format"
+    },
+    "send": {
+      "title": "This send to {{format}} drops data",
+      "confirm": "Send anyway"
+    },
+    "platforms": {
+      "garmin": "Garmin Connect",
+      "trainingpeaks": "TrainingPeaks"
     }
   }
 }
