@@ -71,7 +71,7 @@ Kaiord keeps no accounts and stores no user data on its own infrastructure. It r
 - **Conversions run on your machine.** In the Kaiord App and in [`@kaiord/cli`](./packages/cli), FIT / TCX / ZWO / GCN ↔ KRD conversion happens in-process ([`import-workout-formats.ts`](./packages/workout-spa-editor/src/utils/import-workout-formats.ts), [`export-workout-formats.ts`](./packages/workout-spa-editor/src/utils/export-workout-formats.ts)).
 - **The assistant calls the AI provider whose key you enter.** Anthropic, OpenAI or Google is called directly from your browser, with what the conversation needs, including summaries of your workouts and health data. The App's content security policy lists those three hosts and no other model service.
 - **Each extension reaches one platform, with your own session.** Garmin Connect, Train2Go, Tanita, TrainingPeaks and WHOOP each have their own browser extension, which may only reach that platform's hosts. The Garmin extension keeps its Garmin tokens in your browser; they never travel to Kaiord.
-- **intervals.icu, if you save its API key.** The App sends the key to intervals.icu to check it.
+- **intervals.icu, if you save its API key.** The App sends the key to intervals.icu to check it, and with it the workouts you send there.
 - **Sync is opt-in and goes to _your_ cloud.** If you connect Google Drive, the [cloud-sync adapter](./packages/workout-spa-editor/src/adapters/cloud-sync) uses the Google Identity Services `drive.appdata` scope, so synced data lands in your own Drive's app folder.
 
 ---

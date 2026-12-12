@@ -14,7 +14,7 @@ The trace and reflection that motivate this glossary live in
 | -------------------- | ----------------------------------------------------------------------------------------------------------------- | --------------------- |
 | **Create**           | The user starts a brand-new workout from scratch (manual / AI / template)                                         | "Add", "New"          |
 | **Schedule**         | The user places an existing workout/template on a specific calendar day                                           | "Plan", "Set"         |
-| **Send**             | The user pushes a workout to a connected device (Garmin)                                                          | "Push", "Upload"      |
+| **Send**             | The user pushes a workout to a connected device or Platform (Garmin, intervals.icu)                               | "Push", "Upload"      |
 | **Export**           | The user takes a workout or Activities out of Kaiord as a file (FIT, TCX, ZWO, GCN, KRD, CSV); Spanish "Exportar" | "Download", "Back up" |
 | **Save**             | The user persists changes to a workout in storage                                                                 | "Store", "Commit"     |
 | **Save as template** | The user persists a workout as a reusable template in the library                                                 | "Save to Library"     |

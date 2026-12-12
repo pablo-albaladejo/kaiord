@@ -478,7 +478,8 @@
     },
     "platforms": {
       "garmin": "Garmin Connect",
-      "trainingpeaks": "TrainingPeaks"
+      "trainingpeaks": "TrainingPeaks",
+      "intervals": "intervals.icu"
     }
   }
 }
