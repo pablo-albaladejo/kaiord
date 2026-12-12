@@ -14,6 +14,7 @@ import {
   seedGarminReadyWorkouts,
 } from "./helpers/garmin-calendar-seed";
 import { makeWorkout } from "./helpers/seed-dexie";
+import { sendThroughLossNotice } from "./helpers/send-loss-notice";
 
 const PLACEMENT_TIMEOUT_MS = 20_000;
 
@@ -46,7 +47,10 @@ test.describe("Coach session reschedule with Garmin", () => {
       makeWorkout({ id: workoutId, date: DAY.TUE, state: "ready" }),
     ]);
     await openDetailWhenReady(page, workoutId);
-    await page.getByRole("button", { name: "Send to Garmin" }).click();
+    await sendThroughLossNotice(
+      page,
+      page.getByRole("button", { name: "Send to Garmin" })
+    );
     await expect(
       page.getByRole("button", { name: "On your Garmin" })
     ).toBeVisible({ timeout: PLACEMENT_TIMEOUT_MS });
@@ -60,7 +64,10 @@ test.describe("Coach session reschedule with Garmin", () => {
     await expect(notice).toContainText("Garmin still on Tue, Oct 6");
 
     // Act
-    await notice.getByRole("button", { name: "Update Garmin" }).click();
+    await sendThroughLossNotice(
+      page,
+      notice.getByRole("button", { name: "Update Garmin" })
+    );
 
     // Assert
     await expect(notice).toHaveCount(0, { timeout: PLACEMENT_TIMEOUT_MS });

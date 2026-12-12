@@ -16,6 +16,7 @@ import {
   seedDefaultProfile,
   seedWorkouts,
 } from "./helpers/seed-dexie";
+import { sendThroughLossNotice } from "./helpers/send-loss-notice";
 import {
   installTrainingPeaksBridgeStub,
   readTrainingPeaksStub,
@@ -58,13 +59,13 @@ test.describe("TrainingPeaks — a send that got no answer", () => {
   }) => {
     // Arrange
     await openReadyWorkout(page, 1);
-    await sendButton(page).click();
+    await sendThroughLossNotice(page, sendButton(page));
     await expect(sendButton(page)).toBeEnabled({
       timeout: NO_ANSWER_TIMEOUT_MS,
     });
 
     // Act
-    await sendButton(page).click();
+    await sendThroughLossNotice(page, sendButton(page));
 
     // Assert
     await expect(page.getByTestId("trainingpeaks-unanswered")).toContainText(
@@ -85,7 +86,7 @@ test.describe("TrainingPeaks — a send that got no answer", () => {
     await openReadyWorkout(page, 0);
 
     // Act
-    await sendButton(page).click();
+    await sendThroughLossNotice(page, sendButton(page));
 
     // Assert
     await expect(page.getByText("On TrainingPeaks")).toBeVisible();

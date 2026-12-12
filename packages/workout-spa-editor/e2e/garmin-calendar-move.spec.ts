@@ -20,6 +20,7 @@ import {
   seedGarminReadyWorkouts,
 } from "./helpers/garmin-calendar-seed";
 import { getWeekDates, makeWorkout } from "./helpers/seed-dexie";
+import { sendThroughLossNotice } from "./helpers/send-loss-notice";
 
 const PLACEMENT_TIMEOUT_MS = 20_000;
 const [MON, , WED] = getWeekDates();
@@ -35,7 +36,10 @@ const UNSCHEDULE_500 = {
 const SENT_CLAIM = "On your Garmin calendar on";
 
 const send = (page: Page) =>
-  page.getByRole("button", { name: "Send to Garmin" }).click();
+  sendThroughLossNotice(
+    page,
+    page.getByRole("button", { name: "Send to Garmin" })
+  );
 
 const entryDates = async (page: Page) =>
   ((await readGarminStubState(page))?.entries ?? []).map((e) => e.date);

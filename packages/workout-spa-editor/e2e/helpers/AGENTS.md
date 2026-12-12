@@ -22,6 +22,7 @@ Flow-specific Playwright helpers. Distinguished from `e2e/test-utils/` (generic 
 - `seed-empty-workout.ts` — navigates to `/workout/new?action=import` so the hidden `<input type="file">` is mounted in the DOM; optional `krd` arg short-circuits via the `__KAIORD_WORKOUT_STORE__` dev global to pre-seed the editor with a built workout.
 - `focus-management-helpers.ts` — assertions for the focus-after-action suite.
 - `mobile-menu.ts` — open / close the mobile menu surface.
+- `send-loss-notice.ts` — `sendThroughLossNotice` clicks a Send to a Platform (or Update Garmin) and confirms the Loss notice it opens; the factory workout always holds data those Platforms cannot carry.
 - `train2go-bridge-stub.ts` + `train2go-bridge-stub-page-script.ts` — installs an in-page Train2Go bridge so coaching flows can run without the real extension.
 
 ## For AI Agents
