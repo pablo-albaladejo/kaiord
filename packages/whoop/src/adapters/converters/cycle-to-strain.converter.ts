@@ -2,7 +2,7 @@ import type { StrainSummary } from "@kaiord/core";
 
 import type { WhoopCycleRecord } from "../schemas/whoop-cycles.schema";
 
-const KRD_VERSION = "2.0" as const;
+const HEALTH_VERSION = "2.0" as const;
 const SOURCE_BRIDGE_ID = "whoop-bridge";
 const DATE_PATTERN = /\d{4}-\d{2}-\d{2}/;
 
@@ -43,7 +43,7 @@ export const cycleToStrain = (
 
   return {
     kind: "strain",
-    version: KRD_VERSION,
+    version: HEALTH_VERSION,
     date: dateMatch[0],
     strainScore: cycle.scaled_strain,
     ...(cycle.day_kilojoules != null

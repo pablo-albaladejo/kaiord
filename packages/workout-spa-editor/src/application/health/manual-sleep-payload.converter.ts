@@ -12,7 +12,7 @@ import {
   type SleepRecord,
 } from "@kaiord/core";
 
-const KRD_VERSION = "2.0";
+const HEALTH_VERSION = "2.0";
 const MS_PER_SECOND = 1000;
 
 export type ManualSleepEntry = {
@@ -80,7 +80,7 @@ export const buildSleepPayload = (
   if (duration === undefined && entry.score === undefined) return undefined;
   return {
     kind: "sleep",
-    version: KRD_VERSION,
+    version: HEALTH_VERSION,
     ...resolveWindow(entry, day, duration ?? 0),
     ...(duration !== undefined ? { totalDurationSeconds: duration } : {}),
     stages: [],

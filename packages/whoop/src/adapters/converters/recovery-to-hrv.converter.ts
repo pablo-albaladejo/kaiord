@@ -5,7 +5,7 @@ import type {
   WhoopCycleRecovery,
 } from "../schemas/whoop-cycles.schema";
 
-const KRD_VERSION = "2.0" as const;
+const HEALTH_VERSION = "2.0" as const;
 const SOURCE_BRIDGE_ID = "whoop-bridge";
 const RMSSD_S_TO_MS = 1000;
 
@@ -20,7 +20,7 @@ export const recoveryToHrv = (
   cycle: WhoopCycle
 ): HrvSummary => ({
   kind: "hrv",
-  version: KRD_VERSION,
+  version: HEALTH_VERSION,
   measuredAt: recovery.created_at,
   rMSSD: recovery.hrv_rmssd * RMSSD_S_TO_MS,
   measurementWindow: "overnight",

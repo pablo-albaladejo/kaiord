@@ -2,7 +2,7 @@ import type { HeartRateSeries } from "@kaiord/core";
 
 import type { WhoopMetricsResponse } from "../schemas/whoop-metrics.schema";
 
-const KRD_VERSION = "2.0" as const;
+const HEALTH_VERSION = "2.0" as const;
 const SOURCE_BRIDGE_ID = "whoop-bridge";
 const MIN_BPM = 0;
 const MAX_BPM = 300;
@@ -57,7 +57,7 @@ export const metricsToHeartRateSeries = (
 
   return {
     kind: "heart-rate-series",
-    version: KRD_VERSION,
+    version: HEALTH_VERSION,
     startTime: new Date(first.time).toISOString(),
     intervalSeconds: opts.stepSeconds,
     samples: bucketed,

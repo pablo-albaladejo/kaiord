@@ -2,7 +2,7 @@ import type { VitalsSummary } from "@kaiord/core";
 
 import type { WhoopCycleRecord } from "../schemas/whoop-cycles.schema";
 
-const KRD_VERSION = "2.0" as const;
+const HEALTH_VERSION = "2.0" as const;
 const SOURCE_BRIDGE_ID = "whoop-bridge";
 
 /**
@@ -43,7 +43,7 @@ export const cycleToVitals = (
 
   return {
     kind: "vitals",
-    version: KRD_VERSION,
+    version: HEALTH_VERSION,
     measuredAt: recovery.created_at,
     ...(respiratoryRate != null ? { respiratoryRate } : {}),
     ...(spo2Percent != null ? { spo2Percent } : {}),

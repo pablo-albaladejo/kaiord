@@ -14,7 +14,7 @@ import type { HrvSummary, WeightMeasurement } from "@kaiord/core";
 import type { StoredDailyWellness } from "../../types/health/stored-daily-wellness";
 import { todayIsoDate } from "../../utils/today-iso-date";
 
-const KRD_VERSION = "2.0";
+const HEALTH_VERSION = "2.0";
 
 const noonOf = (day: string): string => `${day}T12:00:00.000Z`;
 
@@ -23,14 +23,14 @@ export const buildWeightPayload = (
   day: string
 ): WeightMeasurement => ({
   kind: "weight",
-  version: KRD_VERSION,
+  version: HEALTH_VERSION,
   measuredAt: day === todayIsoDate() ? new Date().toISOString() : noonOf(day),
   weightKilograms,
 });
 
 export const buildHrvPayload = (rMSSD: number, day: string): HrvSummary => ({
   kind: "hrv",
-  version: KRD_VERSION,
+  version: HEALTH_VERSION,
   measuredAt: noonOf(day),
   rMSSD,
   measurementWindow: "spot",
@@ -41,7 +41,7 @@ export const buildStepsPayload = (
   day: string
 ): StoredDailyWellness => ({
   kind: "daily",
-  version: KRD_VERSION,
+  version: HEALTH_VERSION,
   date: day,
   steps,
 });

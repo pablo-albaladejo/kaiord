@@ -5,7 +5,7 @@ import {
   type WhoopStressResponse,
 } from "../schemas/whoop-stress.schema";
 
-const KRD_VERSION = "2.0" as const;
+const HEALTH_VERSION = "2.0" as const;
 const SOURCE_BRIDGE_ID = "whoop-bridge";
 const MIN_LEVEL = 0;
 const MAX_LEVEL = 100;
@@ -46,7 +46,7 @@ export const stressBffToEpisode = (
 
   return {
     kind: "stress",
-    version: KRD_VERSION,
+    version: HEALTH_VERSION,
     startTime: `${opts.date}T00:00:00.000Z`,
     endTime: `${opts.date}T23:59:59.999Z`,
     averageLevel,
