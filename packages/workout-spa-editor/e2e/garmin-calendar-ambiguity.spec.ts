@@ -17,6 +17,7 @@ import {
   seedGarminReadyWorkouts,
 } from "./helpers/garmin-calendar-seed";
 import { getWeekDates, makeWorkout } from "./helpers/seed-dexie";
+import { sendThroughLossNotice } from "./helpers/send-loss-notice";
 
 /** The SPA's `SETTLE_MS` and `POST_GATE_MS`, passed on the page clock. */
 const SETTLE_MS = 3_000;
@@ -47,7 +48,7 @@ const sendReadyWorkout = async (page: Page, options: GarminStubOptions) => {
     options
   );
   await openDetailWhenReady(page, workoutId);
-  await sendButton(page).click();
+  await sendThroughLossNotice(page, sendButton(page));
   await expect.poll(() => garminStubActions(page)).toContain("schedule");
 };
 

@@ -301,6 +301,20 @@
       ]
     },
     {
+      "id": "app.dataflows.en.flows.intervalsWorkouts",
+      "text": "When you send a workout to intervals.icu",
+      "proof": [
+        {
+          "test": "packages/workout-spa-editor/src/application/data-flows/data-flows-coverage.test.ts",
+          "title": "should declare every file that sends data off the device against its flows"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/data-flows/build-inventory.test.ts",
+          "title": "should list every destination once and every flow under each destination it reaches"
+        }
+      ]
+    },
+    {
       "id": "app.dataflows.en.flows.driveSync",
       "text": "While cross-device sync is on",
       "proof": [
@@ -830,6 +844,20 @@
     {
       "id": "app.dataflows.es.flows.intervalsKeyCheck",
       "text": "Cuando guardas tu clave de API, para comprobarla",
+      "proof": [
+        {
+          "test": "packages/workout-spa-editor/src/application/data-flows/data-flows-coverage.test.ts",
+          "title": "should declare every file that sends data off the device against its flows"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/data-flows/build-inventory.test.ts",
+          "title": "should list every destination once and every flow under each destination it reaches"
+        }
+      ]
+    },
+    {
+      "id": "app.dataflows.es.flows.intervalsWorkouts",
+      "text": "Cuando envías un entrenamiento a intervals.icu",
       "proof": [
         {
           "test": "packages/workout-spa-editor/src/application/data-flows/data-flows-coverage.test.ts",

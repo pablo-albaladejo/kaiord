@@ -1,0 +1,581 @@
+{
+  "surfaces": [
+    {
+      "file": "packages/whoop-bridge/_locales/en/messages.json",
+      "keys": ["extDescription"]
+    },
+    {
+      "file": "packages/whoop-bridge/_locales/es/messages.json",
+      "keys": ["extDescription"]
+    },
+    {
+      "file": "packages/whoop-bridge/store-listing.md",
+      "sections": [
+        "Short Description (132 chars max)",
+        "Detailed Description",
+        "Short Description, Spanish (132 chars max)",
+        "Detailed Description, Spanish"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "whoop.listing.short",
+      "text": "Connects the Kaiord App to your WHOOP recovery & sleep data via your own browser session",
+      "proof": [
+        {
+          "test": "packages/whoop-bridge/test/inject-main.test.js",
+          "title": "should capture the bearer from init.headers and still call the original fetch"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/whoop/sync-whoop-cycles.use-case.test.ts",
+          "title": "should persist hrv and sleep records stamped with the whoop bridge id"
+        },
+        {
+          "test": "packages/whoop/src/adapters/converters/recovery-to-hrv.converter.test.ts",
+          "title": "should map recovery to an overnight HRV summary"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "id": "whoop.listing.intro",
+      "text": "Kaiord for WHOOP connects the Kaiord App (https://kaiord.com/app) to your WHOOP account through your existing signed-in app.whoop.com session. No passwords, no developer app, and no API key — the extension rides your own WHOOP login.",
+      "proof": [
+        {
+          "endpoint": "https://kaiord.com/app",
+          "servedBy": "packages/workout-spa-editor/index.html"
+        },
+        {
+          "test": "packages/whoop-bridge/test/inject-main.test.js",
+          "title": "should capture the bearer from init.headers and still call the original fetch"
+        },
+        {
+          "file": "packages/whoop-bridge/manifest.prod.json",
+          "contains": "\"matches\": [\"https://app.whoop.com/*\"]"
+        },
+        {
+          "test": "packages/whoop-bridge/test/background.test.js",
+          "title": "should declare no credential handshake"
+        }
+      ]
+    },
+    {
+      "id": "whoop.listing.shortcut",
+      "text": "This extension is a shortcut to bring your data into the Kaiord App. The App also reads a Platform export, a ZIP or a folder of FIT, TCX or ZWO files, without any extension, and hands everything back at once in a Full export that loses nothing.",
+      "proof": [
+        {
+          "file": "docs/adr/0006-the-athletes-data-is-theirs.md",
+          "contains": "the extensions are a shortcut, not the only way in"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/adapters/bring/in-thread-platform-export-reader.test.ts",
+          "title": "should count what a ZIP Platform export holds per kind, nested ZIPs included"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/adapters/bring/in-thread-platform-export-reader.test.ts",
+          "title": "should read a folder of files the same way as a ZIP"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/take/full-export.test.ts",
+          "title": "should lose nothing: re-reading the Full export yields the athlete's store"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/take/full-export.test.ts",
+          "title": "should write each KRD file as valid KRD stamped with the format version"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/components/organisms/SettingsPanel/FullExportSection.test.tsx",
+          "title": "should take everything as KRD in one action, with no Loss notice"
+        },
+        {
+          "file": "packages/workout-spa-editor/docs/full-export.md",
+          "contains": "A Full export (Settings, Data) is one ZIP."
+        }
+      ]
+    },
+    {
+      "id": "whoop.listing.label-features",
+      "text": "Features:",
+      "kind": "label"
+    },
+    {
+      "id": "whoop.listing.imports-health",
+      "text": "Import recovery, HRV, sleep, vitals, strain, and stress data",
+      "proof": [
+        {
+          "test": "packages/whoop/src/adapters/converters/recovery-to-hrv.converter.test.ts",
+          "title": "should map recovery to an overnight HRV summary"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/whoop/sync-whoop-cycles.use-case.test.ts",
+          "title": "should persist hrv and sleep records stamped with the whoop bridge id"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/whoop/sync-whoop-cycles.use-case.test.ts",
+          "title": "should persist strain and vitals records stamped with the whoop bridge id"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/whoop/sync-whoop-stress.use-case.test.ts",
+          "title": "should import one episode per day in the window"
+        }
+      ]
+    },
+    {
+      "id": "whoop.listing.imports-hr",
+      "text": "Import heart-rate series and workouts as activities",
+      "proof": [
+        {
+          "test": "packages/workout-spa-editor/src/application/whoop/sync-whoop-heart-rate.use-case.test.ts",
+          "title": "should import one series per day in the window"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/whoop/sync-whoop-activities.use-case.test.ts",
+          "title": "should import workouts resolved through the sports catalog and record sync freshness"
+        }
+      ]
+    },
+    {
+      "id": "whoop.listing.imports-labs",
+      "text": "Import Advanced-Labs biomarker test results as lab reports",
+      "proof": [
+        {
+          "test": "packages/workout-spa-editor/src/application/whoop/import-whoop-labs.use-case.test.ts",
+          "title": "should import a test's measured biomarkers as one report with its values"
+        },
+        {
+          "file": "packages/whoop/src/index.ts",
+          "contains": "`advanced-labs-service` biomarkers"
+        }
+      ]
+    },
+    {
+      "id": "whoop.listing.popup-status",
+      "text": "Session status indicator in the popup",
+      "proof": [
+        {
+          "test": "packages/whoop-bridge/test/popup.test.js",
+          "title": "renders connected state with feed chips and the editor as primary CTA"
+        },
+        {
+          "test": "packages/whoop-bridge/test/popup.test.js",
+          "title": "renders the no-tab state when the bearer is held but no WHOOP tab is open"
+        }
+      ]
+    },
+    {
+      "id": "whoop.listing.label-how",
+      "text": "How it works:",
+      "kind": "label"
+    },
+    {
+      "id": "whoop.listing.step-sign-in",
+      "text": "Log into WHOOP in your browser (app.whoop.com)",
+      "proof": [
+        {
+          "file": "packages/whoop-bridge/manifest.prod.json",
+          "contains": "\"matches\": [\"https://app.whoop.com/*\"]"
+        },
+        {
+          "test": "packages/whoop-bridge/test/inject-main.test.js",
+          "title": "should capture the bearer from init.headers and still call the original fetch"
+        }
+      ]
+    },
+    {
+      "id": "whoop.listing.label-step-open",
+      "text": "Open the Kaiord App",
+      "kind": "label"
+    },
+    {
+      "id": "whoop.listing.step-import",
+      "text": "The Kaiord App imports your WHOOP data through the extension",
+      "proof": [
+        {
+          "test": "packages/whoop-bridge/test/thin-bridge.test.js",
+          "title": "should return WHOOP's raw answer for a request on a listed path, read from the WHOOP tab"
+        }
+      ]
+    },
+    {
+      "id": "whoop.listing.label-privacy",
+      "text": "Privacy:",
+      "kind": "label"
+    },
+    {
+      "id": "whoop.listing.no-collection",
+      "text": "No data collection, no analytics, no telemetry",
+      "proof": [
+        {
+          "test": "packages/whoop-bridge/test/content.test.js",
+          "title": "should block a path on another host without making a network call"
+        },
+        {
+          "test": "packages/whoop-bridge/test/content.test.js",
+          "title": "should answer an unlisted WHOOP API read refused, with no request sent"
+        },
+        {
+          "test": "packages/whoop-bridge/test/session-confinement.test.js",
+          "title": "should check a session with no request and store nothing, answering only yes or no"
+        }
+      ]
+    },
+    {
+      "id": "whoop.listing.session-memory",
+      "text": "No OAuth, no developer API key, no password stored — the extension captures the session bearer your own signed-in WHOOP tab already uses, and holds it only in memory (`chrome.storage.session`), never on disk",
+      "proof": [
+        {
+          "test": "packages/whoop-bridge/test/background.test.js",
+          "title": "should declare no credential handshake"
+        },
+        {
+          "test": "packages/whoop-bridge/test/inject-main.test.js",
+          "title": "should capture the bearer from init.headers and still call the original fetch"
+        },
+        {
+          "test": "packages/whoop-bridge/test/background.test.js",
+          "title": "should persist the token to session storage and decode the user id"
+        },
+        {
+          "test": "packages/whoop-bridge/test/background.test.js",
+          "title": "should report session presence as a boolean and never expose the token"
+        }
+      ]
+    },
+    {
+      "id": "whoop.listing.read-only",
+      "text": "Read-only: the extension exposes no path to write to WHOOP",
+      "proof": [
+        {
+          "test": "packages/whoop-bridge/test/thin-bridge.test.js",
+          "title": "should list only reads"
+        },
+        {
+          "test": "packages/whoop-bridge/test/content.test.js",
+          "title": "should reject any non-GET method on an allowlisted path"
+        }
+      ]
+    },
+    {
+      "id": "whoop.listing.secrets",
+      "text": "Before it hands the Kaiord App an answer, the extension removes anything in it tied to your WHOOP sign-in: a field named as a token, CSRF, session or nonce value, or a JSON entry named as a token, key, password, cookie or session id.",
+      "proof": [
+        {
+          "test": "packages/whoop-bridge/test/answer-secrets.test.js",
+          "title": "should drop a token WHOOP echoes in an answer"
+        },
+        {
+          "test": "packages/whoop-bridge/test/bridge-answer.test.js",
+          "title": "should drop every listed JSON member at any depth, by its name in any case or separator"
+        },
+        {
+          "test": "packages/whoop-bridge/test/bridge-answer.test.js",
+          "title": "should drop listed form controls from HTML, a select or a textarea with its content"
+        }
+      ]
+    },
+    {
+      "id": "whoop.listing.personal",
+      "text": "It also removes the personal details the Kaiord App does not read, such as a lab test's patient name, and any field named as your name, birth date, gender, email, phone or address.",
+      "proof": [
+        {
+          "test": "packages/whoop-bridge/test/answer-secrets.test.js",
+          "title": "should remove a lab test's patient and contact details, keeping its biomarkers"
+        },
+        {
+          "test": "packages/whoop-bridge/test/personal-fields-fail-closed.test.js",
+          "title": "should fail the request and ask nothing of WHOOP"
+        }
+      ]
+    },
+    {
+      "id": "whoop.listing.open-source",
+      "text": "Open source: https://github.com/pablo-albaladejo/kaiord",
+      "proof": [
+        {
+          "file": "LICENSE",
+          "contains": "Permission is hereby granted, free of charge, to any person obtaining a copy"
+        }
+      ]
+    },
+    {
+      "id": "whoop.es.listing.short",
+      "text": "Conecta Kaiord App con tus datos de recuperación y sueño de WHOOP a través de tu propia sesión del navegador",
+      "proof": [
+        {
+          "test": "packages/whoop-bridge/test/inject-main.test.js",
+          "title": "should capture the bearer from init.headers and still call the original fetch"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/whoop/sync-whoop-cycles.use-case.test.ts",
+          "title": "should persist hrv and sleep records stamped with the whoop bridge id"
+        },
+        {
+          "test": "packages/whoop/src/adapters/converters/recovery-to-hrv.converter.test.ts",
+          "title": "should map recovery to an overnight HRV summary"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "id": "whoop.es.listing.intro",
+      "text": "Kaiord for WHOOP conecta Kaiord App (https://kaiord.com/app) con tu cuenta de WHOOP a través de la sesión de app.whoop.com que ya tienes iniciada. Sin contraseñas, sin app de desarrollador y sin clave de API: la extensión aprovecha tu propio inicio de sesión de WHOOP.",
+      "proof": [
+        {
+          "endpoint": "https://kaiord.com/app",
+          "servedBy": "packages/workout-spa-editor/index.html"
+        },
+        {
+          "test": "packages/whoop-bridge/test/inject-main.test.js",
+          "title": "should capture the bearer from init.headers and still call the original fetch"
+        },
+        {
+          "file": "packages/whoop-bridge/manifest.prod.json",
+          "contains": "\"matches\": [\"https://app.whoop.com/*\"]"
+        },
+        {
+          "test": "packages/whoop-bridge/test/background.test.js",
+          "title": "should declare no credential handshake"
+        }
+      ]
+    },
+    {
+      "id": "whoop.es.listing.shortcut",
+      "text": "Esta extensión es un atajo para traer tus datos a Kaiord App. La aplicación también lee la exportación de una plataforma, un ZIP o una carpeta de archivos FIT, TCX o ZWO, sin ninguna extensión, y te lo devuelve todo de una vez en una exportación completa que no pierde nada.",
+      "proof": [
+        {
+          "file": "docs/adr/0006-the-athletes-data-is-theirs.md",
+          "contains": "the extensions are a shortcut, not the only way in"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/adapters/bring/in-thread-platform-export-reader.test.ts",
+          "title": "should count what a ZIP Platform export holds per kind, nested ZIPs included"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/adapters/bring/in-thread-platform-export-reader.test.ts",
+          "title": "should read a folder of files the same way as a ZIP"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/take/full-export.test.ts",
+          "title": "should lose nothing: re-reading the Full export yields the athlete's store"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/take/full-export.test.ts",
+          "title": "should write each KRD file as valid KRD stamped with the format version"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/components/organisms/SettingsPanel/FullExportSection.test.tsx",
+          "title": "should take everything as KRD in one action, with no Loss notice"
+        },
+        {
+          "file": "packages/workout-spa-editor/docs/full-export.md",
+          "contains": "A Full export (Settings, Data) is one ZIP."
+        }
+      ]
+    },
+    {
+      "id": "whoop.es.listing.label-features",
+      "text": "Funciones:",
+      "kind": "label"
+    },
+    {
+      "id": "whoop.es.listing.imports-health",
+      "text": "Importa datos de recuperación, VFC, sueño, constantes vitales, esfuerzo y estrés",
+      "proof": [
+        {
+          "test": "packages/whoop/src/adapters/converters/recovery-to-hrv.converter.test.ts",
+          "title": "should map recovery to an overnight HRV summary"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/whoop/sync-whoop-cycles.use-case.test.ts",
+          "title": "should persist hrv and sleep records stamped with the whoop bridge id"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/whoop/sync-whoop-cycles.use-case.test.ts",
+          "title": "should persist strain and vitals records stamped with the whoop bridge id"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/whoop/sync-whoop-stress.use-case.test.ts",
+          "title": "should import one episode per day in the window"
+        }
+      ]
+    },
+    {
+      "id": "whoop.es.listing.imports-hr",
+      "text": "Importa series de frecuencia cardiaca y entrenamientos como actividades",
+      "proof": [
+        {
+          "test": "packages/workout-spa-editor/src/application/whoop/sync-whoop-heart-rate.use-case.test.ts",
+          "title": "should import one series per day in the window"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/whoop/sync-whoop-activities.use-case.test.ts",
+          "title": "should import workouts resolved through the sports catalog and record sync freshness"
+        }
+      ]
+    },
+    {
+      "id": "whoop.es.listing.imports-labs",
+      "text": "Importa los resultados de los análisis de biomarcadores de Advanced Labs como informes de laboratorio",
+      "proof": [
+        {
+          "test": "packages/workout-spa-editor/src/application/whoop/import-whoop-labs.use-case.test.ts",
+          "title": "should import a test's measured biomarkers as one report with its values"
+        },
+        {
+          "file": "packages/whoop/src/index.ts",
+          "contains": "`advanced-labs-service` biomarkers"
+        }
+      ]
+    },
+    {
+      "id": "whoop.es.listing.popup-status",
+      "text": "Indicador del estado de la sesión en la ventana emergente",
+      "proof": [
+        {
+          "test": "packages/whoop-bridge/test/popup.test.js",
+          "title": "renders connected state with feed chips and the editor as primary CTA"
+        },
+        {
+          "test": "packages/whoop-bridge/test/popup.test.js",
+          "title": "renders the no-tab state when the bearer is held but no WHOOP tab is open"
+        }
+      ]
+    },
+    {
+      "id": "whoop.es.listing.label-how",
+      "text": "Cómo funciona:",
+      "kind": "label"
+    },
+    {
+      "id": "whoop.es.listing.step-sign-in",
+      "text": "Inicia sesión en WHOOP en tu navegador (app.whoop.com)",
+      "proof": [
+        {
+          "file": "packages/whoop-bridge/manifest.prod.json",
+          "contains": "\"matches\": [\"https://app.whoop.com/*\"]"
+        },
+        {
+          "test": "packages/whoop-bridge/test/inject-main.test.js",
+          "title": "should capture the bearer from init.headers and still call the original fetch"
+        }
+      ]
+    },
+    {
+      "id": "whoop.es.listing.label-step-open",
+      "text": "Abre Kaiord App",
+      "kind": "label"
+    },
+    {
+      "id": "whoop.es.listing.step-import",
+      "text": "Kaiord App importa tus datos de WHOOP a través de la extensión",
+      "proof": [
+        {
+          "test": "packages/whoop-bridge/test/thin-bridge.test.js",
+          "title": "should return WHOOP's raw answer for a request on a listed path, read from the WHOOP tab"
+        }
+      ]
+    },
+    {
+      "id": "whoop.es.listing.label-privacy",
+      "text": "Privacidad:",
+      "kind": "label"
+    },
+    {
+      "id": "whoop.es.listing.no-collection",
+      "text": "Sin recogida de datos, sin analítica, sin telemetría",
+      "proof": [
+        {
+          "test": "packages/whoop-bridge/test/content.test.js",
+          "title": "should block a path on another host without making a network call"
+        },
+        {
+          "test": "packages/whoop-bridge/test/content.test.js",
+          "title": "should answer an unlisted WHOOP API read refused, with no request sent"
+        },
+        {
+          "test": "packages/whoop-bridge/test/session-confinement.test.js",
+          "title": "should check a session with no request and store nothing, answering only yes or no"
+        }
+      ]
+    },
+    {
+      "id": "whoop.es.listing.session-memory",
+      "text": "Sin OAuth, sin clave de API de desarrollador y sin contraseña guardada: la extensión captura el token de sesión que ya usa tu propia pestaña de WHOOP con la sesión iniciada, y lo guarda solo en memoria (`chrome.storage.session`), nunca en disco",
+      "proof": [
+        {
+          "test": "packages/whoop-bridge/test/background.test.js",
+          "title": "should declare no credential handshake"
+        },
+        {
+          "test": "packages/whoop-bridge/test/inject-main.test.js",
+          "title": "should capture the bearer from init.headers and still call the original fetch"
+        },
+        {
+          "test": "packages/whoop-bridge/test/background.test.js",
+          "title": "should persist the token to session storage and decode the user id"
+        },
+        {
+          "test": "packages/whoop-bridge/test/background.test.js",
+          "title": "should report session presence as a boolean and never expose the token"
+        }
+      ]
+    },
+    {
+      "id": "whoop.es.listing.read-only",
+      "text": "Solo lectura: la extensión no ofrece ninguna forma de escribir en WHOOP",
+      "proof": [
+        {
+          "test": "packages/whoop-bridge/test/thin-bridge.test.js",
+          "title": "should list only reads"
+        },
+        {
+          "test": "packages/whoop-bridge/test/content.test.js",
+          "title": "should reject any non-GET method on an allowlisted path"
+        }
+      ]
+    },
+    {
+      "id": "whoop.es.listing.secrets",
+      "text": "Antes de entregar una respuesta a Kaiord App, la extensión quita lo que en ella esté ligado a tu inicio de sesión de WHOOP: un campo con nombre de token, CSRF, sesión o nonce, o una entrada JSON con nombre de token, clave, contraseña, cookie o id de sesión.",
+      "proof": [
+        {
+          "test": "packages/whoop-bridge/test/answer-secrets.test.js",
+          "title": "should drop a token WHOOP echoes in an answer"
+        },
+        {
+          "test": "packages/whoop-bridge/test/bridge-answer.test.js",
+          "title": "should drop every listed JSON member at any depth, by its name in any case or separator"
+        },
+        {
+          "test": "packages/whoop-bridge/test/bridge-answer.test.js",
+          "title": "should drop listed form controls from HTML, a select or a textarea with its content"
+        }
+      ]
+    },
+    {
+      "id": "whoop.es.listing.personal",
+      "text": "También quita los datos personales que Kaiord App no lee, como el nombre del paciente de un análisis, y cualquier campo con nombre de tu nombre, fecha de nacimiento, género, email, teléfono o dirección.",
+      "proof": [
+        {
+          "test": "packages/whoop-bridge/test/answer-secrets.test.js",
+          "title": "should remove a lab test's patient and contact details, keeping its biomarkers"
+        },
+        {
+          "test": "packages/whoop-bridge/test/personal-fields-fail-closed.test.js",
+          "title": "should fail the request and ask nothing of WHOOP"
+        }
+      ]
+    },
+    {
+      "id": "whoop.es.listing.open-source",
+      "text": "Código abierto: https://github.com/pablo-albaladejo/kaiord",
+      "proof": [
+        {
+          "file": "LICENSE",
+          "contains": "Permission is hereby granted, free of charge, to any person obtaining a copy"
+        }
+      ]
+    }
+  ]
+}

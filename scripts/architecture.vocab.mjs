@@ -32,7 +32,7 @@ export const DOMAIN_EXTERNAL_ALLOWLIST = ["@noble/hashes", "zod"];
 
 // Format-adapter packages whose cross-imports (sibling-format → sibling-format)
 // are forbidden by R-ArchAdapterCross. Order is normative.
-export const FORMAT_ADAPTERS = ["fit", "garmin", "tcx", "zwo"];
+export const FORMAT_ADAPTERS = ["csv", "fit", "garmin", "gpx", "tcx", "zwo"];
 
 // Workspace-dep allowlist for R-ArchPackageDeps. Each entry maps a package
 // folder name to the set of allowed `@kaiord/*` workspace deps it may
@@ -47,6 +47,8 @@ export const PACKAGE_DEPS = {
   fit: ["@kaiord/core"],
   tcx: ["@kaiord/core"],
   zwo: ["@kaiord/core"],
+  csv: ["@kaiord/core"],
+  gpx: ["@kaiord/core"],
   garmin: ["@kaiord/core"],
   whoop: ["@kaiord/core"],
   tanita: ["@kaiord/core"],
@@ -86,8 +88,10 @@ export const PACKAGE_DEPS = {
   "workout-spa-editor": [
     "@kaiord/core",
     "@kaiord/ai",
+    "@kaiord/csv",
     "@kaiord/fit",
     "@kaiord/garmin",
+    "@kaiord/gpx",
     "@kaiord/i18n",
     "@kaiord/tanita",
     "@kaiord/tcx",

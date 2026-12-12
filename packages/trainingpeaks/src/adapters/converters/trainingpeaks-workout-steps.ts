@@ -31,7 +31,7 @@ export const ASSUMED_OPEN_STEP_SECONDS = 300;
 export const UNTARGETED_BAND = { minValue: 0, maxValue: 0 };
 
 /** KRD's seven intensities collapse onto TrainingPeaks' four classes. */
-const INTENSITY_CLASS: Record<Intensity, TrainingPeaksIntensityClass> = {
+export const INTENSITY_CLASS: Record<Intensity, TrainingPeaksIntensityClass> = {
   warmup: "warmUp",
   cooldown: "coolDown",
   rest: "rest",
@@ -56,7 +56,7 @@ const toSeconds = (
   }
   logger?.warn(
     `Lossy conversion: substituted a ${ASSUMED_OPEN_STEP_SECONDS}s placeholder for a ${step.duration.type} duration — TrainingPeaks structured steps are time-based`,
-    { ...context, durationType: step.duration.type }
+    { ...context, loss: "step_ends", durationType: step.duration.type }
   );
   return { seconds: ASSUMED_OPEN_STEP_SECONDS, open: true };
 };
@@ -73,7 +73,7 @@ export const toTrainingPeaksStep = (
     step.target,
     thresholds,
     logger,
-    context,
+    { ...context, loss: "step_targets" },
     primaryMetric
   );
   return {

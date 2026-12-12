@@ -2,6 +2,7 @@ export { convertLengthToMeters } from "./converters/length-unit.converter";
 export { createWorkoutKRD } from "./converters/workout-to-krd.converter";
 export { canonicalHash } from "./hash/canonical-hash";
 export { deriveExternalId } from "./ingest/derive-external-id";
+export { LOSS_KINDS } from "./loss-kinds";
 export type {
   BridgeId,
   HashProjection,
@@ -133,6 +134,16 @@ export {
   workoutSchema,
   workoutStepSchema,
 } from "./schemas";
+export type {
+  KrdFormatVersion,
+  KrdVersionParts,
+} from "./schemas/krd/format-version";
+export {
+  compareKrdVersions,
+  CURRENT_KRD_VERSION,
+  parseKrdVersion,
+  PUBLISHED_KRD_VERSIONS,
+} from "./schemas/krd/format-version";
 export {
   clearNoteOrigin,
   isAiNote,
@@ -181,6 +192,7 @@ export {
   toleranceConfigSchema,
   toleranceViolationSchema,
 } from "./validation/tolerance-checker";
+export { upcastKrd } from "./validation/upcast-krd";
 export { validateKrd } from "./validation/validate-krd";
 export type { PowerZone } from "./zones/power-zones";
 export {

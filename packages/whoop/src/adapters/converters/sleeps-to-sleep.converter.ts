@@ -3,7 +3,7 @@ import type { SleepRecord } from "@kaiord/core";
 import type { WhoopCycleSleep } from "../schemas/whoop-cycles.schema";
 import { buildSleepStages } from "./sleep-stages.builder";
 
-const KRD_VERSION = "2.0" as const;
+const HEALTH_VERSION = "2.0" as const;
 const SOURCE_BRIDGE_ID = "whoop-bridge";
 const MS_PER_S = 1000;
 const DURING_RANGE = /'([^']+)'\s*,\s*'([^']+)'/;
@@ -40,7 +40,7 @@ export const sleepsToSleep = (sleep: WhoopCycleSleep): SleepRecord => {
 
   return {
     kind: "sleep",
-    version: KRD_VERSION,
+    version: HEALTH_VERSION,
     startTime: start,
     endTime: end,
     totalDurationSeconds: Math.round(sleep.time_in_bed / MS_PER_S),

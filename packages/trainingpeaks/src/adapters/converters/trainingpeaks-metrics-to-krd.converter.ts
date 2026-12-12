@@ -1,5 +1,5 @@
 import type { KRD, WeightMeasurement } from "@kaiord/core";
-import { krdSchema } from "@kaiord/core";
+import { krdSchema, CURRENT_KRD_VERSION } from "@kaiord/core";
 
 import {
   type TrainingPeaksMetricDetail,
@@ -7,7 +7,6 @@ import {
   TRAININGPEAKS_WEIGHT_METRIC_TYPE,
 } from "../schemas/trainingpeaks-metric.schema";
 
-const KRD_VERSION = "2.0" as const;
 const HEALTH_VERSION = "2.0";
 const MANUFACTURER = "trainingpeaks";
 const WEIGHT_MEASUREMENT_TYPE = "weight_measurement" as const;
@@ -67,7 +66,7 @@ export const trainingPeaksMetricsToKrd = (response: unknown): KRD[] => {
       weightKilograms: weightDetail.value,
     };
     const result = krdSchema.safeParse({
-      version: KRD_VERSION,
+      version: CURRENT_KRD_VERSION,
       type: WEIGHT_MEASUREMENT_TYPE,
       metadata: { created: measuredAt, manufacturer: MANUFACTURER },
       extensions: { health: { weight } },

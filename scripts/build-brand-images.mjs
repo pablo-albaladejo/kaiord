@@ -48,7 +48,7 @@ export const APP_ICONS = [
   },
 ];
 
-export const LANDING_SUBTITLE = "Your training and health data, in one place.";
+export const LANDING_SUBTITLE = "All your training and health data is yours.";
 
 // package public dir → the assets it serves verbatim.
 export const MIRRORS = {

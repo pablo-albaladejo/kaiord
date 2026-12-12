@@ -1,5 +1,5 @@
 import type { KRD } from "@kaiord/core";
-import { createToleranceChecker } from "@kaiord/core";
+import { createToleranceChecker, CURRENT_KRD_VERSION } from "@kaiord/core";
 import { createMockLogger, loadTcxFixture } from "@kaiord/core/test-utils";
 import { describe, expect, it } from "vitest";
 
@@ -390,7 +390,7 @@ describe("Round-trip: KRD → TCX → KRD", () => {
     const writer = createFastXmlTcxWriter(logger, validator);
     const toleranceChecker = createToleranceChecker();
     const originalKrd: KRD = {
-      version: "1.0",
+      version: CURRENT_KRD_VERSION,
       type: "structured_workout",
       metadata: {
         created: "2025-01-15T10:30:00Z",

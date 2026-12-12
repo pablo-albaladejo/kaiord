@@ -21,9 +21,9 @@ import {
 // purpose: it shares no code with the injector, so removing the policy, or
 // loosening it, is seen here whatever the injector does.
 
-// Only the App may start a worker, and only its own, named by its exact URL
-// at the origin the site is served from: `'self'` would admit any
-// same-origin script.
+// Only the App may start a worker, and only its own two (the service worker
+// and the Platform export reader), named by their exact URLs at the origin
+// the site is served from: `'self'` would admit any same-origin script.
 const workerProblem = (policy, worker) => {
   const sources = policy.get("worker-src")?.join(" ");
   if (!worker) return sources === "'none'" ? [] : ["worker-src is not 'none'"];
@@ -66,7 +66,9 @@ const htmlFiles = (dir) =>
 
 export function checkSiteCsp(dir, { origin = APP_ORIGIN } = {}) {
   return htmlFiles(dir).flatMap((file) => {
-    const worker = file.startsWith("app/") ? `${origin}/app/sw.js` : null;
+    const worker = file.startsWith("app/")
+      ? `${origin}/app/sw.js ${origin}/app/assets/platform-export.worker.js`
+      : null;
     return checkPage(readFileSync(join(dir, file), "utf8"), { worker }).map(
       (problem) => `${file}: ${problem}`
     );

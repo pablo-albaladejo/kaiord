@@ -1,5 +1,5 @@
 import type { KRD, Logger } from "@kaiord/core";
-import { fileTypeSchema } from "@kaiord/core";
+import { CURRENT_KRD_VERSION, fileTypeSchema } from "@kaiord/core";
 
 import { fitMessageKeySchema } from "../../schemas/fit-message-keys";
 import type { FitMessages } from "../../shared/types";
@@ -9,8 +9,6 @@ import {
   fitWeightScaleSchema,
 } from "./fit-weight-scale.schema";
 import { mapFitWeightScaleToKrd } from "./health-weight.converter";
-
-const KRD_VERSION = "2.0" as const;
 
 const parseFirstWeight = (
   raw: unknown[],
@@ -51,7 +49,7 @@ export const convertFitToKrdHealthWeight = (
   const weight = fitWeight ? mapFitWeightScaleToKrd(fitWeight) : undefined;
 
   return {
-    version: KRD_VERSION,
+    version: CURRENT_KRD_VERSION,
     type: fileTypeSchema.enum.weight_measurement,
     metadata: buildHealthMetadata(fileId),
     extensions: weight ? { health: { weight } } : undefined,

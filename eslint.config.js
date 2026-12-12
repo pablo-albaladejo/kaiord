@@ -30,7 +30,15 @@ import noNarrativeComments from "./scripts/eslint-rules/no-narrative-comments.mj
 const REPO_ROOT = import.meta.dirname;
 const fromRepoRoot = (...segments) => path.join(REPO_ROOT, ...segments);
 
-const adapterPackages = ["fit", "tcx", "zwo", "garmin", "garmin-connect"];
+const adapterPackages = [
+  "fit",
+  "tcx",
+  "zwo",
+  "csv",
+  "gpx",
+  "garmin",
+  "garmin-connect",
+];
 
 // garmin-connect legitimately depends on garmin (GCN format)
 const adapterAllowedDeps = {
@@ -199,6 +207,8 @@ export default tseslint.config(
       "packages/fit/**/*.ts",
       "packages/tcx/**/*.ts",
       "packages/zwo/**/*.ts",
+      "packages/csv/**/*.ts",
+      "packages/gpx/**/*.ts",
       "packages/garmin/**/*.ts",
       "packages/garmin-connect/**/*.ts",
       "packages/cli/**/*.ts",

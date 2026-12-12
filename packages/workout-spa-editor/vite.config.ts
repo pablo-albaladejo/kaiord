@@ -67,6 +67,16 @@ export default defineConfig({
       },
     ],
   },
+  // The Platform export reader runs in a module worker that loads its readers
+  // on demand. Its entry keeps a stable name because the site's policy names
+  // the one worker script the App may start by its exact URL
+  // (scripts/lib/site-csp-policy.mjs).
+  worker: {
+    format: "es",
+    rolldownOptions: {
+      output: { entryFileNames: "assets/[name].js" },
+    },
+  },
   // GitHub Pages deployment configuration
   base: process.env.VITE_BASE_PATH || "/",
   build: {

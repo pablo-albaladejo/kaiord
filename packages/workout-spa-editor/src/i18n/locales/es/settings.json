@@ -134,7 +134,12 @@
       "syncing": "Espera a que termine la sincronización en curso.",
       "confirm": "Borrar todo",
       "cancel": "Cancelar"
-    }
+    },
+    "csv": "Exportar a CSV",
+    "csvHint": "Un archivo CSV por tipo, en un ZIP: lo que planificaste, lo que hiciste, tus notas y tu salud, una fila por elemento con sus totales, para abrirlo en una hoja de cálculo. Las columnas están documentadas y no cambian.",
+    "csvFailed": "No se pudo exportar a CSV; vuelve a intentarlo.",
+    "csvChoose": "Elegir tipos y días para CSV",
+    "csvExportSelection": "Exportar selección a CSV"
   },
   "about": {
     "helpDocs": "Ayuda y documentación",
@@ -322,5 +327,22 @@
     "picked": "{{name}} decide {{type}}; las demás se usan los días en que no tenga nada.",
     "keepsAll": "Kaiord guarda {{type}} de todas las fuentes a la vez.",
     "stalled": "No se está leyendo nada de {{type}}: la fuente que elegiste está apagada. Elige otra, o Automático."
+  },
+  "fullExport": {
+    "title": "Exportación completa",
+    "action": "Exportación completa",
+    "hint": "Saca todo lo que Kaiord guarda de ti como KRD en un único archivo ZIP: lo que planificaste, lo que hiciste, tus notas y tu salud. No pierde nada.",
+    "choose": "Elegir tipos y días",
+    "kindsLabel": "Tipos que sacar",
+    "kinds": {
+      "planned": "Planificado",
+      "done": "Hecho",
+      "notes": "Notas",
+      "health": "Salud"
+    },
+    "from": "Desde",
+    "to": "Hasta",
+    "exportSelection": "Exportar selección",
+    "failed": "No se pudo hacer la exportación completa. Inténtalo de nuevo."
   }
 }

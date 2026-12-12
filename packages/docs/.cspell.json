@@ -9,6 +9,8 @@
     "gcn",
     "zwo",
     "tcx",
+    "trkpt",
+    "trkseg",
     "vitepress",
     "twoslash",
     "shikijs",
@@ -86,7 +88,10 @@
     "agente",
     "valueonly",
     "coderabbit",
-    "umami"
+    "umami",
+    "rmssd",
+    "brpm",
+    "carb"
   ],
   "ignorePaths": ["api/**", "node_modules/**", ".vitepress/**", "CHANGELOG.md"],
   "import": ["@cspell/dict-es-es/cspell-ext.json"],
@@ -94,7 +99,7 @@
     {
       "filename": "es/**",
       "language": "es,en",
-      "words": ["biomarcadores", "ciclocomputador", "conversor"]
+      "words": ["biomarcadores", "ciclocomputador", "conversor", "llévatelos"]
     }
   ],
   "patterns": [

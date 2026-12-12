@@ -38,6 +38,7 @@
     "trainingpeaksWorkouts": "Cuando envías un entrenamiento a TrainingPeaks",
     "platformReads": "Cuando Kaiord lee allí tus datos",
     "intervalsKeyCheck": "Cuando guardas tu clave de API, para comprobarla",
+    "intervalsWorkouts": "Cuando envías un entrenamiento a intervals.icu",
     "driveSync": "Mientras la sincronización entre dispositivos está activada",
     "analytics": "En cada página"
   },

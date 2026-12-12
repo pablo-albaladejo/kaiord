@@ -286,4 +286,16 @@ describe("buildDataHubMatrix", () => {
       "not-connected"
     );
   });
+
+  it("should mark the intervals.icu workout export active while its Connection is linked", () => {
+    // Arrange
+    const linked = signals({ isConnected: (id) => id === "intervals" });
+
+    // Act
+    const rows = buildDataHubMatrix(INTEGRATIONS, linked);
+
+    // Assert
+    expect(cell(rows, "workout", "intervals", "export")?.state).toBe("active");
+    expect(cell(rows, "workout", "intervals", "import")?.state).toBe("na");
+  });
 });

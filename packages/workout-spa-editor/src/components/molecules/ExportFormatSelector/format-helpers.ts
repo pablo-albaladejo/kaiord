@@ -1,25 +1,5 @@
 import { getTranslate, type Translate } from "../../../i18n/use-translate";
 import type { KRD, ValidationError } from "../../../types/krd";
-import type { WorkoutFileFormat } from "../../../utils/file-format-detector";
-
-const WARNED_FORMATS: ReadonlySet<WorkoutFileFormat> = new Set([
-  "fit",
-  "tcx",
-  "zwo",
-  "gcn",
-]);
-
-/**
- * Gets the format-specific warning for a workout, in the active locale
- */
-export const getFormatWarnings = (
-  format: WorkoutFileFormat,
-  workout?: KRD,
-  t: Translate = getTranslate("editor")
-): string | null => {
-  if (!workout || !WARNED_FORMATS.has(format)) return null;
-  return t(`exportFormat.warnings.${format}`);
-};
 
 /**
  * Validates workout before export

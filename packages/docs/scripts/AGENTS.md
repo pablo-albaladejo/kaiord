@@ -21,6 +21,8 @@ Build and lint utilities for the documentation site. Includes TypeDoc API genera
 - `indexing.test.mjs` — Tests `.vitepress/indexing.mjs` (noindex predicate, git `lastmod`, shallow-clone handling)
 - `dist-seo-uniqueness.test.mjs` — Indexing guard over the built dist (noindex, unique titles/descriptions, sitemap ⇄ indexable pages, lastmods); reads the dist only with `REQUIRE_DOCS_DIST=1`
 - `no-hex-literals.test.mjs` — Lints CSS for hardcoded hex colors; enforces use of CSS custom properties (covered by `pnpm test`)
+- `publish-krd-schemas.mjs` — copies each frozen KRD JSON Schema (`packages/core/schema/krd/<version>/`) into `public/schema/krd/<version>/` with its published address as `$id`
+- `publish-krd-schemas.test.mjs` — every frozen version is published unchanged apart from `$id` and has a spec page under `formats/krd/<version>/`; with `REQUIRE_DOCS_DIST=1`, the dist serves both
 - `generate-og-image.mjs` — (Legacy) Open Graph image generator
 
 ## Subdirectories

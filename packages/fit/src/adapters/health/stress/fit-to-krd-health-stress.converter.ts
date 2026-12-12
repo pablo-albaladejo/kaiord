@@ -1,13 +1,11 @@
 import type { KRD, Logger } from "@kaiord/core";
-import { fileTypeSchema } from "@kaiord/core";
+import { CURRENT_KRD_VERSION, fileTypeSchema } from "@kaiord/core";
 
 import { fitMessageKeySchema } from "../../schemas/fit-message-keys";
 import type { FitMessages } from "../../shared/types";
 import { buildHealthMetadata } from "../shared/health-metadata.builder";
 import { type FitStressLevel, fitStressLevelSchema } from "./fit-stress.schema";
 import { mapFitStressToKrd } from "./health-stress.converter";
-
-const KRD_VERSION = "2.0" as const;
 
 const parseSamples = (raw: unknown[], logger: Logger): FitStressLevel[] => {
   const out: FitStressLevel[] = [];
@@ -42,7 +40,7 @@ export const convertFitToKrdHealthStress = (
   const stress = mapFitStressToKrd(samples);
 
   return {
-    version: KRD_VERSION,
+    version: CURRENT_KRD_VERSION,
     type: fileTypeSchema.enum.stress_episode,
     metadata: buildHealthMetadata(fileId),
     extensions: stress ? { health: { stress } } : undefined,

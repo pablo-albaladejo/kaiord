@@ -1,16 +1,18 @@
 ---
 layout: home
 title: "Kaiord Documentation"
-description: "Kaiord SDK documentation: open-source TypeScript libraries, a CLI and an MCP server that read, validate and convert FIT, TCX, ZWO and Garmin Connect workouts."
+description: "Kaiord documentation. All your training and health data is yours: bring it from anywhere, take it anywhere. For developers, the Kaiord SDK reads, validates and converts FIT, TCX, ZWO and Garmin Connect workouts."
 ---
 
 <script setup>
 import { VPHomeHero, VPHomeFeatures } from 'vitepress/theme-without-fonts'
 </script>
 
-# One model. Four formats.
+# All your training and health data is yours.
 
-The Kaiord SDK reads, validates and converts FIT, TCX, ZWO and Garmin Connect workouts in TypeScript, through KRD, its internal canonical model.
+The plan, what you did, your notes and your health. Bring it from anywhere, take it anywhere: the [Kaiord App](https://kaiord.com/app/) reads a Platform export, a ZIP or a folder of FIT, TCX or ZWO files, and a Full export takes everything back out at once and loses nothing.
+
+For developers, the Kaiord SDK reads, validates and converts FIT, TCX, ZWO and Garmin Connect workouts in TypeScript, through KRD, a public, versioned standard.
 
 <div class="hero-actions">
   <a class="action-btn primary" href="/docs/guide/quick-start">Quick Start</a>

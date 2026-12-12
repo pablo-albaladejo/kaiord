@@ -187,10 +187,13 @@ describe("assemble-site", () => {
     const atLocal = appPolicy(localOut);
 
     // Assert
-    assert.match(atKaiord, /worker-src https:\/\/kaiord\.com\/app\/sw\.js;/);
+    assert.match(
+      atKaiord,
+      /worker-src https:\/\/kaiord\.com\/app\/sw\.js https:\/\/kaiord\.com\/app\/assets\/platform-export\.worker\.js;/
+    );
     assert.match(
       atLocal,
-      /worker-src http:\/\/127\.0\.0\.1:4173\/app\/sw\.js;/
+      /worker-src http:\/\/127\.0\.0\.1:4173\/app\/sw\.js http:\/\/127\.0\.0\.1:4173\/app\/assets\/platform-export\.worker\.js;/
     );
     assert.deepEqual(checkSiteCsp(localOut, { origin: local }), []);
     assert.deepEqual(

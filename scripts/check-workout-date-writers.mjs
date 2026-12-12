@@ -91,6 +91,10 @@ export const WORKOUT_DATE_WRITERS = [
     "Creates an imported workout."
   ),
   creator(
+    "application/bring/keep-bring-item.ts",
+    "Creates a planned workout imported from a Platform export, only when none with its content id exists."
+  ),
+  creator(
     "components/organisms/ScratchEditorSurface/persist-scratch-workout.ts",
     "Creates a workout from the scratch editor."
   ),

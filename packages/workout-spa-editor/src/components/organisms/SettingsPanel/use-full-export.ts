@@ -1,0 +1,36 @@
+import { useCallback } from "react";
+
+import { fullExport } from "../../../application/take/full-export";
+import { useSnapshotSource } from "../../../contexts/sync-context";
+import { useToastContext } from "../../../contexts/ToastContext";
+import { useTranslate } from "../../../i18n/use-translate";
+import { downloadZip } from "../../../utils/download-zip";
+import type { KindsAndDays } from "./KindsAndDaysChoice";
+
+const zipName = (now: Date): string =>
+  `kaiord-full-export-${now.toISOString().slice(0, 10)}.zip`;
+
+/**
+ * Takes the athlete's data as KRD in one ZIP: everything by default, or the
+ * chosen kinds and Days. A Full export never holds for a Loss notice.
+ */
+export function useFullExport(): (selection?: KindsAndDays) => Promise<void> {
+  const t = useTranslate("settings");
+  const { snapshotPort } = useSnapshotSource();
+  const toast = useToastContext();
+
+  return useCallback(
+    async (selection = {}) => {
+      try {
+        const { files } = await fullExport({
+          port: snapshotPort,
+          ...selection,
+        });
+        await downloadZip(files, zipName(new Date()));
+      } catch {
+        toast.error(t("fullExport.failed"));
+      }
+    },
+    [snapshotPort, toast, t]
+  );
+}

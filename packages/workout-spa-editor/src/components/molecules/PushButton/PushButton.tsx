@@ -10,6 +10,7 @@ import type { ButtonSize } from "../../atoms/Button";
 import { GarminConnectionNotice } from "../ConnectionNotice/GarminConnectionNotice";
 import { PlacementFeedback } from "../GarminPushButton/PlacementFeedback";
 import { useGarminPlacement } from "../GarminPushButton/useGarminPlacement";
+import { LossNotice } from "../LossNotice/LossNotice";
 import { PushButtonFace, type PushStatus } from "./PushButtonFace";
 
 export type PushButtonProps = {
@@ -71,6 +72,7 @@ export const PushButton = forwardRef<HTMLButtonElement, PushButtonProps>(
             onDismiss={(id) => void placement.dismiss(id)}
           />
         )}
+        <LossNotice {...placement.lossNotice} />
       </div>
     );
   }

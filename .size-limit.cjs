@@ -56,6 +56,20 @@ module.exports = [
     ]),
   },
   {
+    name: "@kaiord/csv",
+    path: "packages/csv/dist/index.js",
+    limit: "3 kB",
+    import: "*",
+    modifyEsbuildConfig: externalize(["@kaiord/core"]),
+  },
+  {
+    name: "@kaiord/gpx",
+    path: "packages/gpx/dist/index.js",
+    limit: "3 kB",
+    import: "*",
+    modifyEsbuildConfig: externalize(["fast-xml-parser", "@kaiord/core"]),
+  },
+  {
     name: "@kaiord/garmin",
     path: "packages/garmin/dist/index.js",
     limit: "30 kB",

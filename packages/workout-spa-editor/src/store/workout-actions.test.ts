@@ -8,6 +8,7 @@
  * cannot survive into the new workout.
  */
 
+import { CURRENT_KRD_VERSION } from "@kaiord/core";
 import { describe, expect, it } from "vitest";
 
 import { createEmptyWorkoutAction } from "./workout-actions";
@@ -37,5 +38,16 @@ describe("createEmptyWorkoutAction", () => {
     // Assert
     expect(patch.selectedStepId).toBeNull();
     expect(patch.selectedStepIds).toEqual([]);
+  });
+
+  it("should stamp the new workout with the current KRD format version", () => {
+    // Arrange
+    const name = "New ride";
+
+    // Act
+    const patch = createEmptyWorkoutAction(name, "cycling");
+
+    // Assert
+    expect(patch.currentWorkout?.version).toBe(CURRENT_KRD_VERSION);
   });
 });

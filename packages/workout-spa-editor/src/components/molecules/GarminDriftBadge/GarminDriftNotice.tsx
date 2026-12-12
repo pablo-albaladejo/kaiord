@@ -9,6 +9,7 @@ import { Button } from "../../atoms/Button/Button";
 import { GarminConnectionNotice } from "../ConnectionNotice/GarminConnectionNotice";
 import { PlacementFeedback } from "../GarminPushButton/PlacementFeedback";
 import { useGarminPlacement } from "../GarminPushButton/useGarminPlacement";
+import { LossNotice } from "../LossNotice/LossNotice";
 import { useGarminDriftSentence } from "./GarminDriftBadge";
 import { useUpdateGarminReason } from "./use-update-garmin-reason";
 
@@ -23,8 +24,9 @@ export type GarminDriftNoticeProps = {
 
 /**
  * "Garmin still on {date}" and Update Garmin (design §3.11, AC-19, AC-20).
- * Update runs the ordinary placement move — schedule, verify, delete — and
- * records its outcome in the record's shared placement notice. The state
+ * Update runs the ordinary placement move — schedule, verify, delete — held
+ * behind the Loss notice like any Send to Garmin, and records its outcome
+ * in the record's shared placement notice. The state
  * clears when the ledger shows Garmin on the workout's day.
  */
 export function GarminDriftNotice({
@@ -77,6 +79,7 @@ export function GarminDriftNotice({
         </div>
       )}
       {feedback}
+      <LossNotice {...placement.lossNotice} />
     </div>
   );
 }

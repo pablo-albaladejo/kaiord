@@ -6,6 +6,7 @@ import { useToast } from "../../../hooks/use-toast";
 import { useTranslate } from "../../../i18n/use-translate";
 import type { KRD, ValidationError } from "../../../types/krd";
 import type { WorkoutFileFormat } from "../../../utils/file-format-detector";
+import type { PendingExport } from "./pending-export";
 import { createSaveHandler } from "./save-handler";
 
 /**
@@ -26,6 +27,7 @@ export function useSaveWorkout(
   const [exportProgress, setExportProgress] = useState(0);
   const [selectedFormat, setSelectedFormat] =
     useState<WorkoutFileFormat>(initialFormat);
+  const [pending, setPending] = useState<PendingExport | null>(null);
   const toast = useToast();
   const { success, error: showError } = toast;
   const analytics = useAnalytics();
@@ -42,7 +44,8 @@ export function useSaveWorkout(
       showError,
       (exported) => analytics.event("workout-exported", { format: exported }),
       t,
-      () => resolveExportProfile(ownerProfileId)
+      () => resolveExportProfile(ownerProfileId),
+      setPending
     );
   const handleSave = handlerFor(selectedFormat);
   /** Picks the format and downloads it in one step. */
@@ -52,6 +55,14 @@ export function useSaveWorkout(
   };
 
   const clearErrors = () => setSaveErrors(null);
+  const lossNotice = {
+    pending,
+    onConfirm: () => {
+      pending?.deliver();
+      setPending(null);
+    },
+    onCancel: () => setPending(null),
+  };
 
   return {
     saveErrors,
@@ -60,6 +71,7 @@ export function useSaveWorkout(
     handleSave,
     downloadAs,
     clearErrors,
+    lossNotice,
     selectedFormat,
     setSelectedFormat,
     toast,

@@ -3,3 +3,6 @@ api/
 
 # Brand font copied from styles/fonts/ at build (scripts/copy-brand-font.mjs)
 public/fonts/
+
+# KRD JSON Schemas copied from packages/core/schema/krd/ at build (scripts/publish-krd-schemas.mjs)
+public/schema/

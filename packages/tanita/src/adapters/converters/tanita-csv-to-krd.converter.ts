@@ -1,12 +1,11 @@
 import type { BodyComposition, KRD, WeightMeasurement } from "@kaiord/core";
-import { krdSchema } from "@kaiord/core";
+import { krdSchema, CURRENT_KRD_VERSION } from "@kaiord/core";
 
 import {
   type TanitaMeasurement,
   tanitaMeasurementSchema,
 } from "../schemas/tanita-measurement.schema";
 
-const KRD_VERSION = "2.0" as const;
 const HEALTH_VERSION = "2.0";
 const MANUFACTURER = "tanita";
 const WEIGHT_MEASUREMENT_TYPE = "weight_measurement" as const;
@@ -212,7 +211,7 @@ const measurementToKrd = (measurement: TanitaMeasurement): KRD | undefined => {
   if (weight) health.weight = weight;
   if (bodyComposition) health.bodyComposition = bodyComposition;
   return krdSchema.parse({
-    version: KRD_VERSION,
+    version: CURRENT_KRD_VERSION,
     type: bodyComposition ? BODY_COMPOSITION_TYPE : WEIGHT_MEASUREMENT_TYPE,
     metadata: { created: measurement.measuredAt, manufacturer: MANUFACTURER },
     extensions: { health },

@@ -4,6 +4,8 @@ import type { PlacementResult } from "../../../application/garmin-placement/plac
 import type { GarminPlacementNotice } from "../../../hooks/use-garmin-placement-notice";
 import { useUnsavedWork } from "../../../lib/use-unsaved-work";
 import type { WorkoutRecord } from "../../../types/calendar-record";
+import { useLossNoticeHold } from "../LossNotice/use-loss-notice-hold";
+import { reportGarminLosses } from "./report-garmin-losses";
 import { useGarminPlacementActions } from "./useGarminPlacementActions";
 import { useGarminPush } from "./useGarminPush";
 
@@ -30,6 +32,7 @@ export const useGarminPlacement = (
   const { push } = useGarminPush(workout, onSent);
   const actions = useGarminPlacementActions(workout?.id);
   const [busy, setBusy] = useState(false);
+  const { hold, lossNotice } = useLossNoticeHold("garmin");
   useUnsavedWork(busy);
   const { setLastRun, result, placedDate } = notice;
   const date = workout?.date;
@@ -64,7 +67,9 @@ export const useGarminPlacement = (
     result,
     removable: notice.removable,
     busy,
-    send: () => run(() => push()),
+    lossNotice,
+    send: async () =>
+      hold(await reportGarminLosses(workout), () => run(() => push())),
     sendAnyway: () => run(() => push({ sendAnyway: true })),
     confirm: () => run(actions.confirm),
     dismiss,

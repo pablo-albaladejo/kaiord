@@ -7,6 +7,7 @@
  * button must SAY so rather than fall silently back to idle.
  */
 
+import type { LossReport } from "@kaiord/core";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -29,8 +30,21 @@ const push =
     (options?: TrainingPeaksPushOptions) => Promise<TrainingPeaksPushOutcome>
   >();
 
+const NOTHING_LOST: LossReport = { items: [] };
+const NOTES_LOST: LossReport = {
+  items: [
+    {
+      what: "step_notes",
+      count: 2,
+      reasons: ["a TrainingPeaks step has a name but no notes"],
+      fields: [],
+    },
+  ],
+};
+const reportLosses = vi.fn<() => LossReport>();
+
 vi.mock("../../../hooks/use-trainingpeaks-push", () => ({
-  useTrainingPeaksPush: () => ({ push }),
+  useTrainingPeaksPush: () => ({ push, reportLosses }),
 }));
 
 vi.mock("../../../i18n/use-translate", () => ({
@@ -50,7 +64,79 @@ const HORIZON_REFUSAL = "footer.trainingPeaksHorizon.refused";
 describe("TrainingPeaksPushButton", () => {
   beforeEach(() => {
     push.mockReset();
+    reportLosses.mockReset();
+    reportLosses.mockReturnValue(NOTHING_LOST);
     locale.active = "en";
+  });
+
+  describe("Loss notice", () => {
+    it("should name what TrainingPeaks drops before sending anything", async () => {
+      // Arrange
+      reportLosses.mockReturnValue(NOTES_LOST);
+      render(<TrainingPeaksPushButton workout={workout} />);
+
+      // Act
+      await userEvent.click(screen.getByTestId("send-to-trainingpeaks-button"));
+
+      // Assert
+      expect(screen.getByText(/lossNotice\.send\.title/)).toBeInTheDocument();
+      expect(
+        screen.getByText(/lossNotice\.items\.step_notes \(2\)/)
+      ).toBeInTheDocument();
+      expect(push).not.toHaveBeenCalled();
+    });
+
+    it("should send once the athlete confirms the Loss notice", async () => {
+      // Arrange
+      reportLosses.mockReturnValue(NOTES_LOST);
+      push.mockResolvedValue({ ok: true, workoutId: "77" });
+      render(<TrainingPeaksPushButton workout={workout} />);
+      await userEvent.click(screen.getByTestId("send-to-trainingpeaks-button"));
+
+      // Act
+      await userEvent.click(
+        screen.getByRole("button", { name: "lossNotice.send.confirm" })
+      );
+
+      // Assert
+      expect(push).toHaveBeenCalledTimes(1);
+      expect(
+        await screen.findByText("footer.sentToTrainingPeaks")
+      ).toBeInTheDocument();
+    });
+
+    it("should send nothing when the athlete cancels the Loss notice", async () => {
+      // Arrange
+      reportLosses.mockReturnValue(NOTES_LOST);
+      render(<TrainingPeaksPushButton workout={workout} />);
+      await userEvent.click(screen.getByTestId("send-to-trainingpeaks-button"));
+
+      // Act
+      await userEvent.click(
+        screen.getByRole("button", { name: "lossNotice.cancel" })
+      );
+
+      // Assert
+      expect(push).not.toHaveBeenCalled();
+      expect(
+        screen.queryByText(/lossNotice\.send\.title/)
+      ).not.toBeInTheDocument();
+    });
+
+    it("should send straight away, with no notice, when nothing is lost", async () => {
+      // Arrange
+      push.mockResolvedValue({ ok: true, workoutId: "78" });
+      render(<TrainingPeaksPushButton workout={workout} />);
+
+      // Act
+      await userEvent.click(screen.getByTestId("send-to-trainingpeaks-button"));
+
+      // Assert
+      expect(push).toHaveBeenCalledTimes(1);
+      expect(
+        screen.queryByText(/lossNotice\.send\.title/)
+      ).not.toBeInTheDocument();
+    });
   });
 
   it("should offer the send action before anything is pushed", () => {

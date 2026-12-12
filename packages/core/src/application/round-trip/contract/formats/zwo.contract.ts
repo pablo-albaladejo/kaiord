@@ -17,10 +17,12 @@ export const ZWO_ROUND_TRIP: RoundTripContract = {
     {
       field: "extensions.structured_workout.steps.**.notes",
       reason: "a ZWO interval has no notes; a text event is a timed message",
+      loss: "step_notes",
     },
     {
       field: "extensions.structured_workout.subSport",
       reason: "a ZWO workout names only its sport type, bike or run",
+      loss: "sub_sport",
     },
   ],
   filledIn: [

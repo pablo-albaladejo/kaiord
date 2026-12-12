@@ -30,3 +30,4 @@ export const fitWriter: BinaryWriter = createFitWriter();
 
 export { createGarminFitSdkReader, createGarminFitSdkWriter };
 export type { FitWriterOptions };
+export { fitLossReporter } from "./adapters/fit-loss-reporter";

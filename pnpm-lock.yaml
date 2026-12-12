@@ -262,6 +262,12 @@ importers:
       '@vitest/coverage-v8':
         specifier: ^5.0.5
         version: 5.0.5(vitest@5.0.5)
+      ajv:
+        specifier: ^8.20.0
+        version: 8.20.0
+      ajv-formats:
+        specifier: ^3.0.1
+        version: 3.0.1(ajv@8.20.0)
       rosie:
         specifier: ^2.1.1
         version: 2.1.1
@@ -271,6 +277,28 @@ importers:
       tsx:
         specifier: ^4.23.15
         version: 4.23.15
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+      vitest:
+        specifier: ^5.0.5
+        version: 5.0.5(@opentelemetry/api@1.9.0)(@types/node@26.6.5)(@vitest/coverage-v8@5.0.5)(@vitest/ui@5.0.5)(jsdom@30.1.3(@noble/hashes@2.4.0))(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.46.1)(tsx@4.23.15)(yaml@2.9.1))
+
+  packages/csv:
+    dependencies:
+      '@kaiord/core':
+        specifier: workspace:*
+        version: link:../core
+    devDependencies:
+      '@types/node':
+        specifier: ^26.6.5
+        version: 26.6.5
+      '@vitest/coverage-v8':
+        specifier: ^5.0.5
+        version: 5.0.5(vitest@5.0.5)
+      tsdown:
+        specifier: ^0.23.1
+        version: 0.23.1(@vue/language-core@3.3.13)(oxc-resolver@11.24.2)(tsx@4.23.15)(typescript@7.0.2)
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
@@ -451,6 +479,34 @@ importers:
       vitest:
         specifier: ^5.0.5
         version: 5.0.5(@opentelemetry/api@1.9.0)(@types/node@26.6.5)(@vitest/coverage-v8@5.0.5)(@vitest/ui@5.0.5)(jsdom@30.1.3(@noble/hashes@2.4.0))(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.46.1)(tsx@4.23.15)(yaml@2.9.1))
+
+  packages/gpx:
+    dependencies:
+      '@kaiord/core':
+        specifier: workspace:^
+        version: link:../core
+      fast-xml-parser:
+        specifier: ^5.11.2
+        version: 5.11.2
+    devDependencies:
+      '@types/node':
+        specifier: ^26.6.5
+        version: 26.6.5
+      '@vitest/coverage-v8':
+        specifier: ^5.0.5
+        version: 5.0.5(vitest@5.0.5)
+      tsdown:
+        specifier: ^0.23.1
+        version: 0.23.1(@vue/language-core@3.3.13)(oxc-resolver@11.24.2)(tsx@4.23.15)(typescript@7.0.2)
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+      vitest:
+        specifier: ^5.0.5
+        version: 5.0.5(@opentelemetry/api@1.9.0)(@types/node@26.6.5)(@vitest/coverage-v8@5.0.5)(@vitest/ui@5.0.5)(jsdom@30.1.3(@noble/hashes@2.4.0))(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.46.1)(tsx@4.23.15)(yaml@2.9.1))
+      xsd-schema-validator:
+        specifier: ^0.11.0
+        version: 0.11.0
 
   packages/i18n:
     dependencies:
@@ -780,12 +836,18 @@ importers:
       '@kaiord/core':
         specifier: workspace:^
         version: link:../core
+      '@kaiord/csv':
+        specifier: workspace:^
+        version: link:../csv
       '@kaiord/fit':
         specifier: workspace:^
         version: link:../fit
       '@kaiord/garmin':
         specifier: workspace:^
         version: link:../garmin
+      '@kaiord/gpx':
+        specifier: workspace:^
+        version: link:../gpx
       '@kaiord/i18n':
         specifier: workspace:^
         version: link:../i18n
@@ -825,6 +887,9 @@ importers:
       dexie-react-hooks:
         specifier: ^4.4.0
         version: 4.4.0(dexie@4.4.6)(react@19.3.1)
+      fflate:
+        specifier: 0.8.3
+        version: 0.8.3
       i18next:
         specifier: ^26.4.7
         version: 26.4.7(typescript@7.0.2)

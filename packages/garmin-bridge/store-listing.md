@@ -18,6 +18,8 @@ Lets the Kaiord App send workouts to Garmin Connect and read your activities, us
 
 Kaiord for Garmin connects the Kaiord App (https://kaiord.com/app) to your Garmin Connect account. You sign in to Garmin Connect in Chrome as usual; the extension never sees your password.
 
+This extension is a shortcut to bring your data into the Kaiord App. The App also reads a Platform export, a ZIP or a folder of FIT, TCX or ZWO files, without any extension, and hands everything back at once in a Full export that loses nothing.
+
 What it does:
 
 • Sends the workouts you create in the Kaiord App to your Garmin Connect workout library.
@@ -50,6 +52,8 @@ Permite que Kaiord App envíe entrenamientos a Garmin Connect y lea tus activida
 ## Detailed Description, Spanish
 
 Kaiord for Garmin conecta Kaiord App (https://kaiord.com/app) con tu cuenta de Garmin Connect. Inicias sesión en Garmin Connect en Chrome como siempre; la extensión nunca ve tu contraseña.
+
+Esta extensión es un atajo para traer tus datos a Kaiord App. La aplicación también lee la exportación de una plataforma, un ZIP o una carpeta de archivos FIT, TCX o ZWO, sin ninguna extensión, y te lo devuelve todo de una vez en una exportación completa que no pierde nada.
 
 Qué hace:
 

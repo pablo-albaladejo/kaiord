@@ -1,3 +1,4 @@
+import { CURRENT_KRD_VERSION } from "@kaiord/core";
 import { createMockLogger, loadZwoFixture } from "@kaiord/core/test-utils";
 import { XMLParser } from "fast-xml-parser";
 import { describe, expect, it } from "vitest";
@@ -17,7 +18,7 @@ const parseZwiftXml = (xmlString: string): unknown => {
 };
 
 describe("convertZwiftToKRD (characterization)", () => {
-  it("should produce a structured_workout KRD at version 1.0", () => {
+  it("should produce a structured_workout KRD at the current format version", () => {
     // Arrange
     const zwoXml = loadZwoFixture("WorkoutIndividualSteps.zwo");
     const zwoData = parseZwiftXml(zwoXml);
@@ -27,7 +28,7 @@ describe("convertZwiftToKRD (characterization)", () => {
     const krd = convertZwiftToKRD(zwoData, logger);
 
     // Assert
-    expect(krd.version).toBe("1.0");
+    expect(krd.version).toBe(CURRENT_KRD_VERSION);
     expect(krd.type).toBe("structured_workout");
   });
 

@@ -1,0 +1,90 @@
+{
+  "version": "1.0",
+  "type": "structured_workout",
+  "metadata": {
+    "created": "2026-01-05T07:00:00.000Z",
+    "manufacturer": "kaiord",
+    "sport": "cycling"
+  },
+  "extensions": {
+    "structured_workout": {
+      "name": "Synthetic threshold set",
+      "sport": "cycling",
+      "steps": [
+        {
+          "stepIndex": 0,
+          "durationType": "time",
+          "duration": {
+            "type": "time",
+            "seconds": 600
+          },
+          "targetType": "power",
+          "target": {
+            "type": "power",
+            "value": {
+              "unit": "watts",
+              "value": 140
+            }
+          },
+          "intensity": "warmup"
+        },
+        {
+          "repeatCount": 3,
+          "steps": [
+            {
+              "stepIndex": 1,
+              "durationType": "time",
+              "duration": {
+                "type": "time",
+                "seconds": 300
+              },
+              "targetType": "power",
+              "target": {
+                "type": "power",
+                "value": {
+                  "unit": "watts",
+                  "value": 250
+                }
+              },
+              "intensity": "active"
+            },
+            {
+              "stepIndex": 2,
+              "durationType": "time",
+              "duration": {
+                "type": "time",
+                "seconds": 120
+              },
+              "targetType": "power",
+              "target": {
+                "type": "power",
+                "value": {
+                  "unit": "watts",
+                  "value": 140
+                }
+              },
+              "intensity": "warmup"
+            }
+          ]
+        },
+        {
+          "stepIndex": 3,
+          "durationType": "time",
+          "duration": {
+            "type": "time",
+            "seconds": 300
+          },
+          "targetType": "power",
+          "target": {
+            "type": "power",
+            "value": {
+              "unit": "watts",
+              "value": 120
+            }
+          },
+          "intensity": "warmup"
+        }
+      ]
+    }
+  }
+}

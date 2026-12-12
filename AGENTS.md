@@ -4,12 +4,18 @@
 
 ## Purpose
 
-Kaiord is an open-source health & fitness data framework: a TypeScript monorepo
-for creating, converting, and managing workout/activity data across FIT, TCX,
-ZWO, GCN, and the canonical KRD format. Built on a strict hexagonal /
-ports-and-adapters architecture, with a CLI, MCP server for AI/LLM integration,
-a React workout editor SPA, browser extensions for Garmin Connect and
-Train2Go, and a VitePress documentation site.
+Kaiord's axis (ADR 0006): "All your training and health data is yours: the
+plan, what you did, your notes and your health. Bring it from anywhere, take it
+anywhere." It is for athletes who plan and manage their own training, with or
+without a coach. The Kaiord App (`packages/workout-spa-editor`) brings a
+Platform export in (Convert only or Import), takes everything out (a Full
+export as KRD, CSV, FIT, TCX, ZWO, GCN, GPX, sends to Garmin Connect,
+TrainingPeaks and intervals.icu) and shows a Loss notice before any lossy
+Export; the browser extensions are a shortcut to each Platform. KRD is a
+public, versioned standard (ADR 0005). Developers are a secondary audience,
+served by the Kaiord SDK: the libraries, CLI and MCP server in this TypeScript
+monorepo, built on a strict hexagonal / ports-and-adapters architecture, with
+a VitePress documentation site.
 
 ## Key Files
 
@@ -196,8 +202,8 @@ Audit` job keeps its exact name, reports on every pull request and on push
 - `check-retired-terms.mjs` — no registered claims surface (English or
   Spanish) and no file listed in `scripts/retired-terms.vocab.mjs` uses a term
   GLOSSARY.md retired or withdrew: framework, cockpit, lossless, zero data
-  loss, round-trip safe, open standard, interchange format, platform for
-  Kaiord itself; and no athlete-facing text (the App's dictionaries and copy,
+  loss, round-trip safe, open standard, interchange format, internal model,
+  aggregator, developer-first, platform for Kaiord itself; and no athlete-facing text (the App's dictionaries and copy,
   the extensions' `_locales` and popups, the store listings, the privacy
   policy, the docs pages that address the athlete) says "bridge", "the
   Kaiord extension" or "Capability"/"Capacidad" (the athlete reads "Feature",

@@ -344,6 +344,53 @@
     "sameFormat": "Pick two different formats.",
     "wrongFormat": "That is not a {{from}} file. Choose a {{from}} file, or pick another format."
   },
+  "bring": {
+    "heading": "Bring a Platform export",
+    "scope": "Reads a whole Platform export, a ZIP or a folder of FIT, TCX or ZWO files such as Garmin's \"Export your data\". Then you choose: Convert only, and nothing is kept in the browser, or Import, and every item is kept on this device on its Day.",
+    "pickerLink": "Have a whole Platform export? Bring it at once",
+    "choose": "1. Choose your Platform export",
+    "chooseZip": "Choose a ZIP",
+    "chooseFolder": "Choose a folder",
+    "reading": "Reading the export…",
+    "readingProgress": "Read {{read}} of {{total}} files…",
+    "failed": "The export could not be read. Try again, or choose another ZIP or folder.",
+    "found": "2. What it holds",
+    "kinds": {
+      "workout": "Workouts: {{count}}",
+      "activity": "Activities: {{count}}",
+      "health": "Health records: {{count}}"
+    },
+    "healthKinds": {
+      "sleep_record": "Sleep: {{count}}",
+      "weight_measurement": "Weight: {{count}}",
+      "hrv_summary": "HRV: {{count}}",
+      "daily_wellness": "Daily wellness: {{count}}",
+      "body_composition": "Body composition: {{count}}",
+      "stress_episode": "Stress: {{count}}"
+    },
+    "allRead": "Every file was read.",
+    "unreadableHeading": "Files it could not read: {{count}}",
+    "reasons": {
+      "unsupportedFile": "not a FIT, TCX, ZWO, Garmin Connect or KRD file",
+      "jsonNotKrd": "a JSON file that is not KRD, such as Garmin's health summaries: Kaiord reads health records from FIT files only",
+      "brokenArchive": "the ZIP is damaged",
+      "parseFailed": "the file is damaged or is not what its name says",
+      "validationFailed": "the file does not hold valid data",
+      "conversionFailed": "the file could not be converted",
+      "importFailed": "the file could not be read"
+    },
+    "convertOnly": "Convert only",
+    "converted": "Files converted to {{to}} and downloaded as one ZIP: {{count}}. Nothing was kept in the browser.",
+    "notConvertedHeading": "Items {{to}} cannot hold: {{count}}",
+    "chooseWhere": "3. Convert only or Import",
+    "import": "Import",
+    "importing": "Importing {{done}} of {{total}}…",
+    "imported": "Kept on your device, each on its Day: {{count}}",
+    "alreadyKept": "Already on your device: {{count}}",
+    "notKeptHeading": "Items that could not be kept: {{count}}",
+    "noAthlete": "Select or create an athlete before importing.",
+    "importFailed": "The import stopped. Try again: nothing already kept is kept twice."
+  },
   "edits": {
     "save": "Save changes",
     "unsaved": "Unsaved changes",
@@ -399,12 +446,6 @@
   "exportFormat": {
     "selectAria": "Select export format",
     "cannotExport": "Cannot export structured workout:",
-    "warnings": {
-      "fit": "FIT format may not support all workout features",
-      "tcx": "TCX format has limited support for advanced targets",
-      "zwo": "ZWO format only supports cycling workouts",
-      "gcn": "GCN format is designed for the Garmin Connect API and may not preserve all features"
-    },
     "descriptions": {
       "fit": "Garmin FIT format - Binary format for fitness devices",
       "tcx": "Training Center XML - Garmin's XML workout format",
@@ -417,6 +458,43 @@
       "version": "Missing version",
       "type": "Missing type",
       "metadata": "Missing metadata"
+    }
+  },
+  "lossNotice": {
+    "title": "This Export to {{format}} drops data",
+    "message": "{{format}} cannot carry: {{items}}.",
+    "confirm": "Export anyway",
+    "cancel": "Cancel",
+    "items": {
+      "whole_item": "this item",
+      "sport": "the sport",
+      "sub_sport": "the sub-sport",
+      "created_time": "the creation date",
+      "step_names": "step names",
+      "step_notes": "step notes",
+      "step_ends": "how steps end",
+      "step_targets": "step targets",
+      "step_intensities": "step intensities",
+      "step_details": "other step details",
+      "samples": "per-second samples",
+      "laps": "laps",
+      "events": "events",
+      "extra_sessions": "sessions after the first",
+      "device": "the recording device",
+      "format_extensions": "data kept for one format",
+      "activity_totals": "the activity totals",
+      "sample_values": "sample values",
+      "unplaced_samples": "samples without a position",
+      "record_fields": "fields not in a column"
+    },
+    "send": {
+      "title": "This send to {{format}} drops data",
+      "confirm": "Send anyway"
+    },
+    "platforms": {
+      "garmin": "Garmin Connect",
+      "trainingpeaks": "TrainingPeaks",
+      "intervals": "intervals.icu"
     }
   }
 }

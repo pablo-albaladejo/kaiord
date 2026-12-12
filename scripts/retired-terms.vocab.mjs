@@ -48,6 +48,22 @@ export const TERMS = [
     why: `${RETIRED}: KRD is a public standard (ADR 0005); say "public standard"`,
   },
   {
+    term: "internal model",
+    pattern:
+      /\binternal (?:canonical )?model\b|\bmodelo (?:can[óo]nico )?interno\b/i,
+    why: `${RETIRED}: KRD is a public, versioned standard (ADR 0005)`,
+  },
+  {
+    term: "aggregator",
+    pattern: /\baggregators?\b|\bagregador(?:es)?\b/i,
+    why: `${RETIRED}: Kaiord's axis is "bring it from anywhere, take it anywhere" (ADR 0006)`,
+  },
+  {
+    term: "developer-first",
+    pattern: /\bdeveloper[- ]first\b/i,
+    why: `${RETIRED}: the promise is made to the athlete; developers are served by the Kaiord SDK (ADR 0006)`,
+  },
+  {
     term: "platform (for Kaiord itself)",
     pattern:
       /\bKaiord(?:'s)? (?:[\w-]+ )?platform\b|\bKaiord is (?:a|an|the) (?:[\w-]+ ){0,3}platform\b|\bplataforma (?:de )?Kaiord\b|\bKaiord es una (?:[\w-]+ ){0,3}plataforma\b/i,

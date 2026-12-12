@@ -18,6 +18,8 @@ Lets the Kaiord App read the plan your coach sets on Train2Go, your training zon
 
 Kaiord for Train2Go connects the Kaiord App (https://kaiord.com/app) to your Train2Go account. You sign in to Train2Go in Chrome as usual; the extension never sees your password.
 
+This extension is a shortcut to bring your data into the Kaiord App. The App also reads a Platform export, a ZIP or a folder of FIT, TCX or ZWO files, without any extension, and hands everything back at once in a Full export that loses nothing.
+
 What it does:
 
 • Fetches the week your coach planned on Train2Go when the Kaiord App asks, and the Kaiord App reads from it each coaching activity's date, sport, title, duration, workload and completion status.
@@ -51,6 +53,8 @@ Permite que Kaiord App lea el plan de tu entrenador en Train2Go, tus zonas y tu 
 ## Detailed Description, Spanish
 
 Kaiord for Train2Go conecta Kaiord App (https://kaiord.com/app) con tu cuenta de Train2Go. Inicias sesión en Train2Go en Chrome como siempre; la extensión nunca ve tu contraseña.
+
+Esta extensión es un atajo para traer tus datos a Kaiord App. La aplicación también lee la exportación de una plataforma, un ZIP o una carpeta de archivos FIT, TCX o ZWO, sin ninguna extensión, y te lo devuelve todo de una vez en una exportación completa que no pierde nada.
 
 Qué hace:
 

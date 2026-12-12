@@ -32,6 +32,9 @@ export {
   type KrdToTrainingPeaksWorkoutOptions,
 } from "./adapters/converters/krd-to-trainingpeaks-workout.converter";
 export type { TrainingPeaksThresholds } from "./adapters/converters/trainingpeaks-workout-targets";
+
+// What a send to TrainingPeaks drops of a KRD, stated before sending
+export { createTrainingPeaksLossReporter } from "./adapters/trainingpeaks-loss-reporter";
 export {
   type TrainingPeaksBlock,
   type TrainingPeaksIntensityMetric,

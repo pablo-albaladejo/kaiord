@@ -225,7 +225,11 @@
     "readOnly": "Es una actividad que hiciste: sus datos son de solo lectura.",
     "executedChip": "Hecho",
     "planPrefix": "Plan ·",
-    "actualPrefix": "Real ·"
+    "actualPrefix": "Real ·",
+    "exportGpx": "Exportar a GPX",
+    "exportGpxFailed": "No se pudo escribir el archivo GPX. Inténtalo de nuevo.",
+    "exportSamplesCsv": "Exportar muestras a CSV",
+    "exportSamplesCsvFailed": "No se pudo escribir el archivo CSV de muestras. Inténtalo de nuevo."
   },
   "steps": {
     "title": "Pasos del entrenador",

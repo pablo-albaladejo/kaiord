@@ -28,7 +28,7 @@ describe("kaiord_list_formats", () => {
     expect(names).toContain("krd");
   });
 
-  it("should list four formats besides KRD, the SDK's internal model", async () => {
+  it("should list four formats besides KRD itself", async () => {
     // Arrange
     const client = await createTestClient();
 

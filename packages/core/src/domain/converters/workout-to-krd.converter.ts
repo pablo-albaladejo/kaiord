@@ -1,4 +1,5 @@
 import type { KRD } from "../schemas/krd";
+import { CURRENT_KRD_VERSION } from "../schemas/krd/format-version";
 import { workoutSchema } from "../schemas/workout";
 import { createKrdValidationError } from "../types/errors";
 import { mapZodErrors } from "../validation/map-zod-errors";
@@ -35,7 +36,7 @@ export const createWorkoutKRD = (
   const parsed = result.data;
 
   return {
-    version: "1.0",
+    version: CURRENT_KRD_VERSION,
     type: "structured_workout",
     metadata: {
       created: options?.created ?? new Date().toISOString(),
