@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 import { csvKindTables } from "./csv-export-tables";
 
 const DOC = readFileSync(
-  join(import.meta.dirname, "../../../../docs/csv-export.md"),
+  join(import.meta.dirname, "../../../../../docs/formats/csv-app.md"),
   "utf-8"
 );
 

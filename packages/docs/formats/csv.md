@@ -143,7 +143,7 @@ The samples CSV drops everything but the samples: `activity_totals` (sessions; t
 
 ## Records of kinds with no KRD type
 
-`writeRecordsCsv(columns, rows)` writes any rows with the file shape above, each cell read from the row's dotted field named in `sources`. The caller owns those columns and documents them; `reportRecordsCsvLosses(columns, row)` names every field no column writes as `record_fields`. The Kaiord App uses it for Coaching Activities, notes, strain, vitals, nutrition and lab results; its columns are listed in `packages/workout-spa-editor/docs/csv-export.md` in the repository.
+`writeRecordsCsv(columns, rows)` writes any rows with the file shape above, each cell read from the row's dotted field named in `sources`. The caller owns those columns and documents them; `reportRecordsCsvLosses(columns, row)` names every field no column writes as `record_fields`. The Kaiord App uses it for Coaching Activities, notes, strain, vitals, nutrition and lab results; the columns of every file the App writes, one per kind, are on [CSV in the Kaiord App](/formats/csv-app).
 
 ## Stability
 

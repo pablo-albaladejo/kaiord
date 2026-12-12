@@ -15,6 +15,7 @@ Format specifications and adaptation guides. Documents the canonical KRD format 
 - `zwo.md` — ZWO format overview: Zwift Workout XML, XSD validation, interactive content
 - `gcn.md` — Garmin Connect Network format overview: JSON format, proprietary fields, metadata
 - `csv.md` — CSV writer: the Activities column contract (names, units, order) and what CSV drops
+- `csv-app.md` — The Kaiord App's Export to CSV: the columns of every kind's file (kept in step with the App by `csv-export-doc.test.ts`)
 - `gpx.md` — GPX writer: an Activity's track as GPX 1.1, and what GPX drops
 
 ## Subdirectories
