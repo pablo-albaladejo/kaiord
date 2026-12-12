@@ -3,6 +3,7 @@ import type {
   PlatformExportReading,
 } from "../../../application/bring/platform-export-types";
 import { useTranslate } from "../../../i18n/use-translate";
+import { PlatformExportHealthKinds } from "./PlatformExportHealthKinds";
 
 const KINDS: ReadonlyArray<BringKind> = ["workout", "activity", "health"];
 
@@ -11,7 +12,7 @@ type PlatformExportSummaryProps = { reading: PlatformExportReading };
 /** How many items of each kind the export holds, and what it could not read. */
 export function PlatformExportSummary({ reading }: PlatformExportSummaryProps) {
   const t = useTranslate("editor");
-  const { countsByKind, unreadable } = reading;
+  const { countsByKind, countsByHealthKind, unreadable } = reading;
 
   return (
     <div className="flex flex-col gap-2" data-testid="platform-export-summary">
@@ -19,6 +20,9 @@ export function PlatformExportSummary({ reading }: PlatformExportSummaryProps) {
         {KINDS.map((kind) => (
           <li key={kind} data-testid={`platform-export-count-${kind}`}>
             {t(`bring.kinds.${kind}`, { count: countsByKind[kind] })}
+            {kind === "health" && (
+              <PlatformExportHealthKinds counts={countsByHealthKind} />
+            )}
           </li>
         ))}
       </ul>

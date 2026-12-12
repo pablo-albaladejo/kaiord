@@ -30,6 +30,14 @@ const reading: PlatformExportReading = {
     },
   ],
   countsByKind: { workout: 2, activity: 1, health: 0 },
+  countsByHealthKind: {
+    sleep_record: 0,
+    weight_measurement: 0,
+    hrv_summary: 0,
+    daily_wellness: 0,
+    body_composition: 0,
+    stress_episode: 0,
+  },
   unreadable: [],
 };
 

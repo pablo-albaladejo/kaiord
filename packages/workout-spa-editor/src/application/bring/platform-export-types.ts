@@ -1,3 +1,5 @@
+import type { HealthFileType } from "@kaiord/core";
+
 import type { KRD } from "../../types/krd";
 
 /** One file of a Platform export: its path inside the ZIP or folder. */
@@ -8,6 +10,7 @@ export type BringKind = "workout" | "activity" | "health";
 
 export type UnreadableReason =
   | "unsupportedFile"
+  | "jsonNotKrd"
   | "brokenArchive"
   | "parseFailed"
   | "validationFailed"
@@ -21,6 +24,8 @@ export type UnreadableFile = { name: string; reason: UnreadableReason };
 export type PlatformExportReading = {
   items: Array<PlatformExportItem>;
   countsByKind: Record<BringKind, number>;
+  /** Health records split by the health kinds KRD knows. */
+  countsByHealthKind: Record<HealthFileType, number>;
   unreadable: Array<UnreadableFile>;
 };
 

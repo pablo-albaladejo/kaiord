@@ -1,4 +1,4 @@
-import { isHealthFileType } from "@kaiord/core";
+import { healthFileTypes, isHealthFileType } from "@kaiord/core";
 
 import type { KRD } from "../../types/krd";
 import { classifyImportedKrd } from "../../utils/classify-imported-krd";
@@ -15,6 +15,12 @@ export type ReadPlatformExportDeps = {
   /** Reads one file into KRD; throws `UnreadableFileError` with the reason. */
   readFile: (entry: PlatformExportEntry) => Promise<KRD>;
 };
+
+const emptyHealthCounts = () =>
+  Object.fromEntries(healthFileTypes.map((type) => [type, 0])) as Record<
+    (typeof healthFileTypes)[number],
+    number
+  >;
 
 const isSkipped = (name: string) =>
   name.endsWith("/") || /(^|\/)__MACOSX\//.test(name);
@@ -62,6 +68,7 @@ const readEntry = async (
     const kind = kindOf(krd);
     reading.items.push({ name: entry.name, kind, krd });
     reading.countsByKind[kind] += 1;
+    if (isHealthFileType(krd.type)) reading.countsByHealthKind[krd.type] += 1;
   } catch (error) {
     reading.unreadable.push({ name: entry.name, reason: reasonOf(error) });
   }
@@ -79,6 +86,7 @@ export const readPlatformExport = async (
   const reading: PlatformExportReading = {
     items: [],
     countsByKind: { workout: 0, activity: 0, health: 0 },
+    countsByHealthKind: emptyHealthCounts(),
     unreadable: [],
   };
   const nested = entries.length > 1;

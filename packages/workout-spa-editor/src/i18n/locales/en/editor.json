@@ -359,10 +359,19 @@
       "activity": "Activities: {{count}}",
       "health": "Health records: {{count}}"
     },
+    "healthKinds": {
+      "sleep_record": "Sleep: {{count}}",
+      "weight_measurement": "Weight: {{count}}",
+      "hrv_summary": "HRV: {{count}}",
+      "daily_wellness": "Daily wellness: {{count}}",
+      "body_composition": "Body composition: {{count}}",
+      "stress_episode": "Stress: {{count}}"
+    },
     "allRead": "Every file was read.",
     "unreadableHeading": "Files it could not read: {{count}}",
     "reasons": {
       "unsupportedFile": "not a FIT, TCX, ZWO, Garmin Connect or KRD file",
+      "jsonNotKrd": "a JSON file that is not KRD, such as Garmin's health summaries: Kaiord reads health records from FIT files only",
       "brokenArchive": "the ZIP is damaged",
       "parseFailed": "the file is damaged or is not what its name says",
       "validationFailed": "the file does not hold valid data",
