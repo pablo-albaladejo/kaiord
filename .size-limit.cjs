@@ -65,7 +65,7 @@ module.exports = [
   {
     name: "@kaiord/gpx",
     path: "packages/gpx/dist/index.js",
-    limit: "4 kB",
+    limit: "3 kB",
     import: "*",
     modifyEsbuildConfig: externalize(["fast-xml-parser", "@kaiord/core"]),
   },
