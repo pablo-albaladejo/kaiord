@@ -10,6 +10,7 @@
       "@kaiord/fit",
       "@kaiord/tcx",
       "@kaiord/zwo",
+      "@kaiord/csv",
       "@kaiord/gpx",
       "@kaiord/garmin",
       "@kaiord/garmin-connect",

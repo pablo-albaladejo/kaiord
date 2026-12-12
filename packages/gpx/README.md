@@ -41,17 +41,17 @@ The writer refuses (with a `KrdValidationError`) a KRD that is not a `recorded_a
 
 Everything else, once per concept, with how many values and the KRD paths:
 
-| `what`             | What is left out                                                                        |
-| ------------------ | --------------------------------------------------------------------------------------- |
-| `sample_values`    | Heart rate, power, cadence, speed, distance and the other values of a positioned record |
-| `unplaced_samples` | Records with no position, whole                                                         |
-| `sub_sport`        | `metadata.subSport`                                                                     |
-| `device`           | `metadata.manufacturer`, `product`, `serialNumber`                                      |
-| `activity_totals`  | `sessions`                                                                              |
-| `laps`             | `laps`                                                                                  |
-| `events`           | `events`                                                                                |
-| `extensions`       | Each KRD `extensions` namespace                                                         |
-| `whole_item`       | The whole KRD, when it has no track to write                                            |
+| `what`              | What is left out                                                                        |
+| ------------------- | --------------------------------------------------------------------------------------- |
+| `sample_values`     | Heart rate, power, cadence, speed, distance and the other values of a positioned record |
+| `unplaced_samples`  | Records with no position, whole                                                         |
+| `sub_sport`         | `metadata.subSport`                                                                     |
+| `device`            | `metadata.manufacturer`, `product`, `serialNumber`                                      |
+| `activity_totals`   | `sessions`                                                                              |
+| `laps`              | `laps`                                                                                  |
+| `events`            | `events`                                                                                |
+| `format_extensions` | Each KRD `extensions` namespace (data kept for one format)                              |
+| `whole_item`        | The whole KRD, when it has no track to write                                            |
 
 While writing, the same losses go to `logger.warn` as `Lossy conversion:` warnings with `{ loss, count }`.
 

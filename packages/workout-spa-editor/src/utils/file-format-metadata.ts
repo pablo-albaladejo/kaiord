@@ -6,6 +6,9 @@
 
 import type { WorkoutFileFormat } from "./file-format-detector";
 
+/** Every format the App can Export to: the workout formats, CSV and GPX. */
+export type TakeFormat = WorkoutFileFormat | "csv" | "gpx";
+
 /**
  * Gets the file extension for a given workout file format.
  *
@@ -22,7 +25,7 @@ export const getFileExtension = (format: WorkoutFileFormat): string => {
  * @param format - The workout file format
  * @returns The human-readable format name
  */
-export const getFormatName = (format: WorkoutFileFormat): string => {
+export const getFormatName = (format: TakeFormat): string => {
   switch (format) {
     case "fit":
       return "FIT";
@@ -34,5 +37,9 @@ export const getFormatName = (format: WorkoutFileFormat): string => {
       return "KRD";
     case "gcn":
       return "GCN";
+    case "csv":
+      return "CSV";
+    case "gpx":
+      return "GPX";
   }
 };

@@ -53,7 +53,10 @@
     "trainingPeaksHorizon": {
       "beforeSend": "A Basic TrainingPeaks account accepts only today and tomorrow, counted in the account's time zone, so TrainingPeaks may refuse this day.",
       "refused": "TrainingPeaks refused this day, so the workout was not sent: a Basic account accepts only today and tomorrow, counted in the TrainingPeaks account's time zone."
-    }
+    },
+    "sendToIntervals": "Send to intervals.icu",
+    "sentToIntervals": "On intervals.icu",
+    "intervalsNotWritten": "Kaiord could not write this workout for intervals.icu."
   },
   "summary": {
     "duration": "Duration",

@@ -79,6 +79,9 @@ flags:
     paths:
       - packages/zwo/src/
     carryforward: true
+  csv:
+    paths:
+      - packages/csv/src/
   gpx:
     paths:
       - packages/gpx/src/

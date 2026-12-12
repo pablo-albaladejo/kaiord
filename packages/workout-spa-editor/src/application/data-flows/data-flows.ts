@@ -68,6 +68,7 @@ export const DATA_FLOWS = {
   trainingpeaksWorkouts: { to: ["trainingpeaks"], kinds: ["workouts"] },
   platformReads: { to: READ_PLATFORMS, kinds: ["readRequests"] },
   intervalsKeyCheck: { to: ["intervals"], kinds: ["intervalsKey"] },
+  intervalsWorkouts: { to: ["intervals"], kinds: ["workouts"] },
   driveSync: { to: ["drive"], kinds: ["syncSnapshot"] },
   analytics: { to: ["umami"], kinds: ["pageViews", "productEvents"] },
 } as const satisfies Record<string, DataFlow>;

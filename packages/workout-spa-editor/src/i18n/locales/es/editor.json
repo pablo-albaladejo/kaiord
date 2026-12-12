@@ -345,9 +345,9 @@
     "wrongFormat": "Ese archivo no es {{from}}. Elige un archivo {{from}} o cambia de formato."
   },
   "bring": {
-    "heading": "Convertir una exportación de una plataforma",
-    "scope": "Lee entera la exportación de una plataforma, un ZIP o una carpeta de archivos FIT, TCX o ZWO como el \"Exportar tus datos\" de Garmin, y la convierte: sale el resultado y no se guarda nada en el navegador.",
-    "pickerLink": "¿Tienes la exportación entera de una plataforma? Conviértela de una vez",
+    "heading": "Traer una exportación de una plataforma",
+    "scope": "Lee entera la exportación de una plataforma, un ZIP o una carpeta de archivos FIT, TCX o ZWO como el \"Exportar tus datos\" de Garmin. Después eliges: Solo convertir, y no se guarda nada en el navegador, o Importar, y cada elemento se guarda en este dispositivo en su día.",
+    "pickerLink": "¿Tienes la exportación entera de una plataforma? Tráela de una vez",
     "choose": "1. Elige la exportación de tu plataforma",
     "chooseZip": "Elegir un ZIP",
     "chooseFolder": "Elegir una carpeta",
@@ -369,10 +369,17 @@
       "conversionFailed": "no se pudo convertir el archivo",
       "importFailed": "no se pudo leer el archivo"
     },
-    "convertHeading": "3. Solo convertir",
     "convertOnly": "Solo convertir",
     "converted": "Archivos convertidos a {{to}} y descargados en un solo ZIP: {{count}}. No se ha guardado nada en el navegador.",
-    "notConvertedHeading": "Elementos que {{to}} no admite: {{count}}"
+    "notConvertedHeading": "Elementos que {{to}} no admite: {{count}}",
+    "chooseWhere": "3. Solo convertir o Importar",
+    "import": "Importar",
+    "importing": "Importando {{done}} de {{total}}…",
+    "imported": "Guardados en tu dispositivo, cada uno en su día: {{count}}",
+    "alreadyKept": "Ya estaban en tu dispositivo: {{count}}",
+    "notKeptHeading": "Elementos que no se pudieron guardar: {{count}}",
+    "noAthlete": "Selecciona o crea un atleta antes de importar.",
+    "importFailed": "La importación se detuvo. Inténtalo de nuevo: nada de lo ya guardado se guarda dos veces."
   },
   "edits": {
     "save": "Guardar cambios",
@@ -458,13 +465,24 @@
       "step_ends": "cómo acaban los pasos",
       "step_targets": "objetivos de paso",
       "step_intensities": "intensidades de paso",
-      "activity_totals": "los totales de la actividad",
+      "samples": "muestras por segundo",
       "laps": "vueltas",
       "events": "eventos",
+      "extra_sessions": "sesiones después de la primera",
+      "device": "el dispositivo que la grabó",
+      "format_extensions": "datos propios de un formato",
+      "activity_totals": "los totales de la actividad",
       "sample_values": "valores de las muestras",
-      "unplaced_samples": "muestras sin posición",
-      "device": "los datos del dispositivo",
-      "extensions": "datos adicionales"
+      "unplaced_samples": "muestras sin posición"
+    },
+    "send": {
+      "title": "Este envío a {{format}} pierde datos",
+      "confirm": "Enviar igualmente"
+    },
+    "platforms": {
+      "garmin": "Garmin Connect",
+      "trainingpeaks": "TrainingPeaks",
+      "intervals": "intervals.icu"
     }
   }
 }

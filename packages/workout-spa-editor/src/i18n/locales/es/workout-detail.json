@@ -53,7 +53,10 @@
     "trainingPeaksHorizon": {
       "beforeSend": "Una cuenta Basic de TrainingPeaks solo acepta hoy y mañana, contados en la zona horaria de la cuenta, así que TrainingPeaks puede rechazar este día.",
       "refused": "TrainingPeaks ha rechazado este día, así que el entreno no se ha enviado: una cuenta Basic solo acepta hoy y mañana, contados en la zona horaria de la cuenta de TrainingPeaks."
-    }
+    },
+    "sendToIntervals": "Enviar a intervals.icu",
+    "sentToIntervals": "En intervals.icu",
+    "intervalsNotWritten": "Kaiord no pudo escribir este entrenamiento para intervals.icu."
   },
   "summary": {
     "duration": "Duración",

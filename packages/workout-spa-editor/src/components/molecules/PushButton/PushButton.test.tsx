@@ -139,6 +139,41 @@ describe("PushButton", () => {
     );
   });
 
+  it("should hold the send behind a Loss notice built from the GCN writer's report", async () => {
+    // Arrange
+    const withKrd = {
+      ...WORKOUT,
+      krd: {
+        version: "2.0",
+        type: "structured_workout",
+        metadata: { created: "2026-10-01T06:00:00Z", sport: "running" },
+        extensions: {
+          structured_workout: {
+            name: "Synthetic",
+            sport: "running",
+            steps: [],
+          },
+        },
+      },
+    } as unknown as WorkoutRecord;
+    render(<PushButton workout={withKrd} />);
+    fireEvent.click(screen.getByText("Send to Garmin"));
+    expect(
+      await screen.findByText(
+        "Garmin Connect cannot carry: the creation date (1)."
+      )
+    ).toBeInTheDocument();
+    expect(pushMock).not.toHaveBeenCalled();
+
+    // Act
+    fireEvent.click(screen.getByRole("button", { name: "Send anyway" }));
+
+    // Assert
+    await waitFor(() => {
+      expect(pushMock).toHaveBeenCalledTimes(1);
+    });
+  });
+
   it("should return to idle when the push rejects", async () => {
     // Arrange
     pushMock.mockRejectedValueOnce(new Error("boom"));

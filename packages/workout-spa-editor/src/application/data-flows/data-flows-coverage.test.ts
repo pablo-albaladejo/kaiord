@@ -75,6 +75,7 @@ const FLOW_SITES: Record<string, readonly DataFlowId[]> = {
     "platformReads",
   ],
   "adapters/connections/intervals-icu-validate.ts": ["intervalsKeyCheck"],
+  "adapters/connections/intervals-icu-send.ts": ["intervalsWorkouts"],
   "adapters/cloud-sync/drive-authed-fetch.ts": ["driveSync"],
   "lib/cloud-sync/google-oauth-config.ts": ["driveSync"],
   "adapters/analytics/umami-analytics.ts": ["analytics"],

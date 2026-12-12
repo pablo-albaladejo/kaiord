@@ -101,7 +101,7 @@ describe("gpxLossReporter", () => {
       ["activity_totals", 1],
       ["laps", 2],
       ["events", 1],
-      ["extensions", 1],
+      ["format_extensions", 1],
     ]);
   });
 

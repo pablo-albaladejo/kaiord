@@ -10,7 +10,7 @@ import { VPHomeHero, VPHomeFeatures } from 'vitepress/theme-without-fonts'
 
 # One model. Four formats.
 
-The Kaiord SDK reads, validates and converts FIT, TCX, ZWO and Garmin Connect workouts in TypeScript, through KRD, its internal canonical model.
+The Kaiord SDK reads, validates and converts FIT, TCX, ZWO and Garmin Connect workouts in TypeScript, through KRD, a public, versioned standard.
 
 <div class="hero-actions">
   <a class="action-btn primary" href="/docs/guide/quick-start">Quick Start</a>

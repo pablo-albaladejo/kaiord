@@ -345,9 +345,9 @@
     "wrongFormat": "That is not a {{from}} file. Choose a {{from}} file, or pick another format."
   },
   "bring": {
-    "heading": "Convert a Platform export",
-    "scope": "Reads a whole Platform export, a ZIP or a folder of FIT, TCX or ZWO files such as Garmin's \"Export your data\", and converts it: the output comes out and nothing is kept in the browser.",
-    "pickerLink": "Have a whole Platform export? Convert it at once",
+    "heading": "Bring a Platform export",
+    "scope": "Reads a whole Platform export, a ZIP or a folder of FIT, TCX or ZWO files such as Garmin's \"Export your data\". Then you choose: Convert only, and nothing is kept in the browser, or Import, and every item is kept on this device on its Day.",
+    "pickerLink": "Have a whole Platform export? Bring it at once",
     "choose": "1. Choose your Platform export",
     "chooseZip": "Choose a ZIP",
     "chooseFolder": "Choose a folder",
@@ -369,10 +369,17 @@
       "conversionFailed": "the file could not be converted",
       "importFailed": "the file could not be read"
     },
-    "convertHeading": "3. Convert only",
     "convertOnly": "Convert only",
     "converted": "Files converted to {{to}} and downloaded as one ZIP: {{count}}. Nothing was kept in the browser.",
-    "notConvertedHeading": "Items {{to}} cannot hold: {{count}}"
+    "notConvertedHeading": "Items {{to}} cannot hold: {{count}}",
+    "chooseWhere": "3. Convert only or Import",
+    "import": "Import",
+    "importing": "Importing {{done}} of {{total}}…",
+    "imported": "Kept on your device, each on its Day: {{count}}",
+    "alreadyKept": "Already on your device: {{count}}",
+    "notKeptHeading": "Items that could not be kept: {{count}}",
+    "noAthlete": "Select or create an athlete before importing.",
+    "importFailed": "The import stopped. Try again: nothing already kept is kept twice."
   },
   "edits": {
     "save": "Save changes",
@@ -458,13 +465,24 @@
       "step_ends": "how steps end",
       "step_targets": "step targets",
       "step_intensities": "step intensities",
-      "activity_totals": "the activity totals",
+      "samples": "per-second samples",
       "laps": "laps",
       "events": "events",
+      "extra_sessions": "sessions after the first",
+      "device": "the recording device",
+      "format_extensions": "data kept for one format",
+      "activity_totals": "the activity totals",
       "sample_values": "sample values",
-      "unplaced_samples": "samples without a position",
-      "device": "the device details",
-      "extensions": "extra data"
+      "unplaced_samples": "samples without a position"
+    },
+    "send": {
+      "title": "This send to {{format}} drops data",
+      "confirm": "Send anyway"
+    },
+    "platforms": {
+      "garmin": "Garmin Connect",
+      "trainingpeaks": "TrainingPeaks",
+      "intervals": "intervals.icu"
     }
   }
 }

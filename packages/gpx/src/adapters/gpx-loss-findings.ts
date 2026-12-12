@@ -63,6 +63,6 @@ export const gpxLossFindings = (krd: KRD): Array<GpxLossFinding> => [
   ...eachOf("events", REASON.events, "events", krd.events),
   ...(krd.records ?? []).flatMap(recordFindings),
   ...Object.keys(krd.extensions ?? {}).map((key) =>
-    finding("extensions", REASON.extensions, `extensions.${key}`)
+    finding("format_extensions", REASON.extensions, `extensions.${key}`)
   ),
 ];

@@ -278,11 +278,11 @@
     },
     {
       "id": "readme.root.krd-the-sdk-s",
-      "text": "**KRD**, the SDK's internal canonical model: every format adapter converts to and from it. It is JSON, validated by Zod schemas, and not offered to third parties as a standard.",
+      "text": "**KRD**, a public, versioned standard: every format adapter converts to and from it. It is JSON, with a published specification and a JSON Schema for each format version.",
       "proof": [
         {
-          "file": "docs/adr/0001-krd-as-internal-canonical-model.md",
-          "contains": "KRD is an internal model."
+          "file": "docs/adr/0005-krd-is-a-public-versioned-standard.md",
+          "contains": "it becomes a public standard with a published specification, a JSON Schema and a format version of its own"
         },
         {
           "file": "packages/core/src/domain/lab/lab-parameter.ts",
@@ -291,6 +291,10 @@
         {
           "test": "packages/core/src/application/from-format.test.ts",
           "title": "should propagate reader errors"
+        },
+        {
+          "test": "packages/docs/scripts/publish-krd-schemas.test.mjs",
+          "title": "should publish the JSON Schema of every frozen KRD format version"
         }
       ]
     },
@@ -514,11 +518,15 @@
     },
     {
       "id": "readme.root.intervals-icu-if-you",
-      "text": "**intervals.icu, if you save its API key.** The App sends the key to intervals.icu to check it.",
+      "text": "**intervals.icu, if you save its API key.** The App sends the key to intervals.icu to check it, and with it the workouts you send there.",
       "proof": [
         {
           "test": "packages/workout-spa-editor/src/adapters/connections/intervals-icu-validate.test.ts",
           "title": "should send Basic auth with the API_KEY username and report success"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/intervals/send-to-intervals-icu.test.ts",
+          "title": "should send the workout to the intervals.icu calendar as a ZWO with the athlete's key"
         },
         {
           "file": "scripts/lib/site-csp-policy.mjs",

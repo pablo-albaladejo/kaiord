@@ -18,6 +18,7 @@ types, schemas, ports, and use cases; every other package is an outer adapter
 | `ai/`                 | `@kaiord/ai` — LLM provider adapters, prompt templates, evals (see `ai/AGENTS.md`)                                          |
 | `cli/`                | `@kaiord/cli` — `kaiord` command-line tool (see `cli/AGENTS.md`)                                                            |
 | `core/`               | `@kaiord/core` — domain, application, ports, console logger (see `core/AGENTS.md`)                                          |
+| `csv/`                | `@kaiord/csv` — CSV writer, write only: one row per item with its totals (see `csv/AGENTS.md`)                              |
 | `docs/`               | `@kaiord/docs` — VitePress documentation site at kaiord.com/docs (see `docs/AGENTS.md`)                                     |
 | `fit/`                | `@kaiord/fit` — FIT binary adapter via `@garmin/fitsdk` (see `fit/AGENTS.md`)                                               |
 | `garmin/`             | `@kaiord/garmin` — GCN (Garmin Connect Native JSON) workout adapter (see `garmin/AGENTS.md`)                                |
