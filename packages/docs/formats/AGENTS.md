@@ -14,6 +14,7 @@ Format specifications and adaptation guides. Documents the canonical KRD format 
 - `tcx.md` — TCX format overview: XML structure, Time Zone eXtension, Garmin Connect compatibility
 - `zwo.md` — ZWO format overview: Zwift Workout XML, XSD validation, interactive content
 - `gcn.md` — Garmin Connect Network format overview: JSON format, proprietary fields, metadata
+- `csv.md` — CSV writer: the Activities column contract (names, units, order) and what CSV drops
 
 ## Subdirectories
 
