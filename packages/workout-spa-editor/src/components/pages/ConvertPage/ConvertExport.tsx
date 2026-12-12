@@ -5,6 +5,7 @@ import type { KRD } from "../../../types/krd";
 import type { WorkoutFileFormat } from "../../../utils/file-format-detector";
 import { Button } from "../../atoms/Button/Button";
 import { ExportFormatSelector } from "../../molecules/ExportFormatSelector/ExportFormatSelector";
+import { LossNotice } from "../../molecules/LossNotice/LossNotice";
 import { SaveButtonToasts } from "../../molecules/SaveButton/SaveButtonToasts";
 import { useSaveWorkout } from "../../molecules/SaveButton/use-save-workout";
 
@@ -40,6 +41,7 @@ export function ConvertExport({ workout, format }: ConvertExportProps) {
         <Download className="h-4 w-4" />
         {save.isSaving ? t("save.saving") : verbs("verbs.download")}
       </Button>
+      <LossNotice {...save.lossNotice} />
       <SaveButtonToasts toasts={toasts} onDismiss={dismiss} />
     </div>
   );

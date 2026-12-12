@@ -51,7 +51,13 @@ const trackedEvents = (page: Page): Promise<TrackedEvent[]> =>
     EVENTS_KEY
   );
 
-async function uploadAndDownload(page: Page, name: string, buffer: Buffer) {
+async function uploadAndDownload(
+  page: Page,
+  name: string,
+  buffer: Buffer,
+  /** The Loss notice text a lossy target shows; the file goes on confirm. */
+  lossNotice?: string
+) {
   await page.getByTestId("file-upload-input").setInputFiles({
     name,
     mimeType: "application/octet-stream",
@@ -59,6 +65,11 @@ async function uploadAndDownload(page: Page, name: string, buffer: Buffer) {
   });
   const download = page.waitForEvent("download");
   await page.getByTestId("convert-download").click();
+  if (lossNotice) {
+    const notice = page.getByRole("dialog");
+    await expect(notice).toContainText(lossNotice);
+    await notice.getByRole("button", { name: "Export anyway" }).click();
+  }
   return (await download).suggestedFilename();
 }
 
@@ -105,7 +116,8 @@ test.describe("Converter deep link", () => {
     const filename = await uploadAndDownload(
       page,
       "WorkoutIndividualSteps.fit",
-      fixture("fit/WorkoutIndividualSteps.fit")
+      fixture("fit/WorkoutIndividualSteps.fit"),
+      "TCX cannot carry: step targets (3)."
     );
 
     // Assert

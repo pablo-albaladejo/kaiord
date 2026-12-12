@@ -399,12 +399,6 @@
   "exportFormat": {
     "selectAria": "Seleccionar formato de exportación",
     "cannotExport": "No se puede exportar el entreno estructurado:",
-    "warnings": {
-      "fit": "Puede que el formato FIT no admita todas las funciones del entreno",
-      "tcx": "El formato TCX admite pocos objetivos avanzados",
-      "zwo": "El formato ZWO solo admite entrenos de ciclismo",
-      "gcn": "El formato GCN está pensado para la API de Garmin Connect y puede no conservar todas las funciones"
-    },
     "descriptions": {
       "fit": "Formato FIT de Garmin: binario, para dispositivos de entrenamiento",
       "tcx": "Training Center XML: formato XML de entrenos de Garmin",
@@ -417,6 +411,23 @@
       "version": "Falta la versión",
       "type": "Falta el tipo",
       "metadata": "Faltan los metadatos"
+    }
+  },
+  "lossNotice": {
+    "title": "Esta exportación a {{format}} pierde datos",
+    "message": "{{format}} no puede guardar: {{items}}.",
+    "confirm": "Exportar igualmente",
+    "cancel": "Cancelar",
+    "items": {
+      "whole_item": "este elemento",
+      "sport": "el deporte",
+      "sub_sport": "el subdeporte",
+      "created_time": "la fecha de creación",
+      "step_names": "nombres de pasos",
+      "step_notes": "notas de paso",
+      "step_ends": "cómo acaban los pasos",
+      "step_targets": "objetivos de paso",
+      "step_intensities": "intensidades de paso"
     }
   }
 }

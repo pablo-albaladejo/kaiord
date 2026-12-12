@@ -20,7 +20,10 @@ vi.mock("./workout-filename", () => ({
 }));
 
 describe("createSaveHandler — analytics call-site", () => {
-  const fakeWorkout = { extensions: { structured_workout: { name: "Test" } } };
+  const fakeWorkout = {
+    type: "structured_workout",
+    extensions: { structured_workout: { name: "Test", steps: [] } },
+  };
   const noop = vi.fn();
 
   beforeEach(() => {
