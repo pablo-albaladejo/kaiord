@@ -1,6 +1,6 @@
 import type { KRD } from "@kaiord/core";
 
-import { type CsvCell, formatRows } from "./csv-cell";
+import { type CsvCell, formatRows, toCell } from "./csv-cell";
 import type { CsvColumn, CsvTable } from "./csv-table";
 import { leavesOf } from "./krd-leaves";
 
@@ -12,7 +12,7 @@ export const cellOf = (
 ): CsvCell => {
   if (column.derive) return column.derive(leaves, item);
   const source = column.sources.find((s) => leaves.get(s) !== undefined);
-  return source === undefined ? undefined : (leaves.get(source) as CsvCell);
+  return source === undefined ? undefined : toCell(leaves.get(source));
 };
 
 /** Writes a header of column names, then one row per item. */

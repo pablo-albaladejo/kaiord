@@ -1,6 +1,6 @@
 import type { LossItem, LossKind } from "@kaiord/core";
 
-import { formatCell } from "./csv-cell";
+import { formatCell, toCell } from "./csv-cell";
 import type { CsvColumn, CsvLossRule } from "./csv-table";
 import { cellOf } from "./write-csv-table";
 
@@ -39,7 +39,7 @@ export const carriedLeaves = (
     const cell = formatCell(cellOf(column, leaves));
     for (const source of column.sources) {
       const value = leaves.get(source);
-      if (value !== undefined && formatCell(value as never) === cell) {
+      if (value !== undefined && formatCell(toCell(value)) === cell) {
         carried.add(`${prefix}${source}`);
       }
     }
