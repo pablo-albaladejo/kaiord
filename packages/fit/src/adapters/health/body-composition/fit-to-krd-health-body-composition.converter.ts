@@ -1,5 +1,5 @@
 import type { KRD, Logger } from "@kaiord/core";
-import { fileTypeSchema } from "@kaiord/core";
+import { CURRENT_KRD_VERSION, fileTypeSchema } from "@kaiord/core";
 
 import { fitMessageKeySchema } from "../../schemas/fit-message-keys";
 import type { FitMessages } from "../../shared/types";
@@ -9,8 +9,6 @@ import {
   fitBodyCompositionSchema,
 } from "./fit-body-composition.schema";
 import { mapFitBodyCompositionToKrd } from "./health-body-composition.converter";
-
-const KRD_VERSION = "2.0" as const;
 
 const parseFirstBodyComposition = (
   raw: unknown[],
@@ -44,7 +42,7 @@ export const convertFitToKrdHealthBodyComposition = (
   const body = fitBody ? mapFitBodyCompositionToKrd(fitBody) : undefined;
 
   return {
-    version: KRD_VERSION,
+    version: CURRENT_KRD_VERSION,
     type: fileTypeSchema.enum.body_composition,
     metadata: buildHealthMetadata(fileId),
     extensions: body ? { health: { bodyComposition: body } } : undefined,

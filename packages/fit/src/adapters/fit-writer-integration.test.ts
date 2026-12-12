@@ -1,3 +1,4 @@
+import { CURRENT_KRD_VERSION } from "@kaiord/core";
 import { buildKRD } from "@kaiord/core/test-utils";
 import { buildKRDMetadata } from "@kaiord/core/test-utils";
 import { buildWorkoutStep } from "@kaiord/core/test-utils";
@@ -48,7 +49,7 @@ describe("FIT Writer Integration", () => {
     const decodedKrd = await reader(fitBuffer);
 
     // Assert
-    expect(decodedKrd.version).toBe("1.0");
+    expect(decodedKrd.version).toBe(CURRENT_KRD_VERSION);
     expect(decodedKrd.type).toBe("structured_workout");
     expect(decodedKrd.metadata.sport).toBe("cycling");
   });
