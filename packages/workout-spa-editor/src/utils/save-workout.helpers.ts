@@ -5,13 +5,15 @@
  * download trigger) used by `save-workout.ts`.
  */
 
-/** Trigger browser download of file. */
+const KRD_FILE: BlobPropertyBag = { type: "application/vnd.kaiord+json" };
+
+/** Trigger browser download of file (a KRD file unless told otherwise). */
 export const triggerDownload = (
   content: string,
   filename: string,
-  type = "application/vnd.kaiord+json"
+  file: BlobPropertyBag = KRD_FILE
 ): void => {
-  const blob = new Blob([content], { type });
+  const blob = new Blob([content], file);
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;

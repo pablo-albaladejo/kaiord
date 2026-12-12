@@ -14,7 +14,9 @@ import { triggerDownload } from "../../../utils/save-workout.helpers";
 export type PendingCsv = { notice: LossReport; format: "csv"; file: TakeFile };
 
 const deliver = (file: TakeFile) =>
-  triggerDownload(new TextDecoder().decode(file.bytes), file.name, "text/csv");
+  triggerDownload(new TextDecoder().decode(file.bytes), file.name, {
+    type: "text/csv",
+  });
 
 /**
  * Exports the active profile's Activities to CSV through the Take use

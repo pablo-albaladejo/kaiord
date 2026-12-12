@@ -5,18 +5,20 @@ import { Button } from "../../atoms/Button";
 import { ActivitiesCsvSection } from "./ActivitiesCsvSection";
 import { BackupImportSection } from "./BackupImportSection";
 import { ClearApiKeysSection } from "./ClearApiKeysSection";
+import { FullExportSection } from "./FullExportSection";
 import { useExportBackup } from "./use-export-backup";
 import { WipeAllDataSection } from "./WipeAllDataSection";
 
 const HEADING_CLASS = "mb-3 text-sm font-semibold text-ink-body";
 
-/** Backup in and out, Export to CSV, the Drive copy, and deleting this browser's data. */
+/** Full export, backup in and out, Export to CSV, the Drive copy, and deleting this browser's data. */
 export const DataTab: React.FC = () => {
   const t = useTranslate("settings");
   const exportData = useExportBackup();
 
   return (
     <div className="space-y-6" data-testid="settings-data">
+      <FullExportSection />
       <section>
         <h3 className={HEADING_CLASS}>{t("data.backup")}</h3>
         <Button variant="secondary" size="sm" onClick={exportData}>
