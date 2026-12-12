@@ -10,6 +10,8 @@ type IntervalsSendDeps = {
   /** The ZWO Take target: its writer and its loss reporter. */
   target: TakeTarget;
   post: PostIntervalsWorkout;
+  /** The name a workout with none is sent under, in the athlete's language. */
+  unnamed: string;
 };
 
 /** A failed send names the Connection's state, so the App shows one of the
@@ -29,9 +31,9 @@ export type PreparedIntervalsSend = {
   send: () => Promise<IntervalsSendOutcome>;
 };
 
-const nameOf = (krd: KRD): string =>
+const nameOf = (krd: KRD, unnamed: string): string =>
   (krd.extensions?.structured_workout as { name?: string } | undefined)?.name ||
-  "Workout";
+  unnamed;
 
 /**
  * Takes the workouts to ZWO, the file intervals.icu builds workouts from,
@@ -47,7 +49,7 @@ export const prepareIntervalsSend = async (
   const items = workouts.flatMap((w) => (w.krd ? [{ w, krd: w.krd }] : []));
   const selection = items.map(({ krd }) => ({
     krd,
-    fileName: `${nameOf(krd)}.zwo`,
+    fileName: `${nameOf(krd, deps.unnamed)}.zwo`,
   }));
   const { files, lossNotice } = await take(selection, deps.target);
   const send = async (): Promise<IntervalsSendOutcome> => {
@@ -59,7 +61,7 @@ export const prepareIntervalsSend = async (
       if (!file) break;
       const answer = await deps.post(key, {
         date: w.date,
-        name: nameOf(krd),
+        name: nameOf(krd, deps.unnamed),
         sport: w.sport,
         fileName: file.name,
         zwo: new TextDecoder().decode(file.bytes),
