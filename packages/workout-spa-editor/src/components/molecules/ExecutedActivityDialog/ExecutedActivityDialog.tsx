@@ -15,6 +15,7 @@ import {
   formatDuration,
 } from "../../organisms/WorkoutStats/format-helpers";
 import { ActivityGpxExport } from "./ActivityGpxExport";
+import { ActivitySamplesExport } from "./ActivitySamplesExport";
 
 export type ExecutedActivityDialogProps = {
   workout: WorkoutRecord | null;
@@ -73,6 +74,7 @@ export function ExecutedActivityDialog({
                 )}
               </div>
               <ActivityGpxExport workout={workout} />
+              <ActivitySamplesExport workout={workout} />
               <p className="text-xs text-gray-400 dark:text-gray-500">
                 {t("executed.readOnly")}
               </p>

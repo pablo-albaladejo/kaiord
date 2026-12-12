@@ -135,9 +135,9 @@
       "confirm": "Delete everything",
       "cancel": "Cancel"
     },
-    "activitiesCsv": "Export Activities to CSV",
-    "activitiesCsvHint": "One row per Activity with its totals (date, sport, duration, distance, load and the like), to open in a spreadsheet. The columns are documented and stay stable.",
-    "activitiesCsvFailed": "Could not export your Activities. Please retry."
+    "csv": "Export to CSV",
+    "csvHint": "One CSV file per kind, in one ZIP: what you planned, what you did, your notes and your health, one row per item with its totals, to open in a spreadsheet. The columns are documented and stay stable.",
+    "csvFailed": "Could not export to CSV. Please retry."
   },
   "about": {
     "helpDocs": "Help & docs",

@@ -465,6 +465,7 @@
       "step_ends": "how steps end",
       "step_targets": "step targets",
       "step_intensities": "step intensities",
+      "step_details": "other step details",
       "samples": "per-second samples",
       "laps": "laps",
       "events": "events",
@@ -473,7 +474,8 @@
       "format_extensions": "data kept for one format",
       "activity_totals": "the activity totals",
       "sample_values": "sample values",
-      "unplaced_samples": "samples without a position"
+      "unplaced_samples": "samples without a position",
+      "record_fields": "fields not in a column"
     },
     "send": {
       "title": "This send to {{format}} drops data",

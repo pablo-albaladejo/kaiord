@@ -2,9 +2,9 @@ import { Link } from "wouter";
 
 import { useTranslate } from "../../../i18n/use-translate";
 import { Button } from "../../atoms/Button";
-import { ActivitiesCsvSection } from "./ActivitiesCsvSection";
 import { BackupImportSection } from "./BackupImportSection";
 import { ClearApiKeysSection } from "./ClearApiKeysSection";
+import { CsvExportSection } from "./CsvExportSection";
 import { FullExportSection } from "./FullExportSection";
 import { useExportBackup } from "./use-export-backup";
 import { WipeAllDataSection } from "./WipeAllDataSection";
@@ -27,7 +27,7 @@ export const DataTab: React.FC = () => {
         <p className="mb-4 mt-2 text-xs text-ink-muted">
           {t("privacy.exportHint")}
         </p>
-        <ActivitiesCsvSection />
+        <CsvExportSection />
         <BackupImportSection />
         <Link
           href="/settings/sync"

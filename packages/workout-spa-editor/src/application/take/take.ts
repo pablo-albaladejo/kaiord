@@ -1,17 +1,10 @@
 import type { KRD, LossItem, LossReport, LossReporter } from "@kaiord/core";
 
-/**
- * A format a selection can be taken to: its loss reporter and either a
- * writer of one file per item, or a table writer of the whole selection
- * into one file (CSV).
- */
-export type TakeTarget =
-  | { write: (krd: KRD) => Promise<Uint8Array>; reportLosses: LossReporter }
-  | {
-      writeTable: (krds: ReadonlyArray<KRD>) => Promise<Uint8Array>;
-      fileName: string;
-      reportLosses: LossReporter;
-    };
+/** A format a selection can be taken to: its writer and loss reporter. */
+export type TakeTarget = {
+  write: (krd: KRD) => Promise<Uint8Array>;
+  reportLosses: LossReporter;
+};
 
 /** One item of a selection and the name of the file it becomes. */
 export type TakeItem = { krd: KRD; fileName: string };
@@ -24,7 +17,8 @@ export type TakeResult = {
   lossNotice: LossReport;
 };
 
-const addUp = (reports: ReadonlyArray<LossReport>): LossReport => {
+/** Adds loss reports up, one item per concept. */
+export const addUp = (reports: ReadonlyArray<LossReport>): LossReport => {
   const byKind = new Map<LossItem["what"], LossItem>();
   for (const item of reports.flatMap((r) => r.items)) {
     const seen = byKind.get(item.what);
@@ -47,10 +41,6 @@ const writeFiles = async (
   selection: ReadonlyArray<TakeItem>,
   target: TakeTarget
 ): Promise<Array<TakeFile>> => {
-  if ("writeTable" in target) {
-    const bytes = await target.writeTable(selection.map(({ krd }) => krd));
-    return [{ name: target.fileName, bytes }];
-  }
   const files: Array<TakeFile> = [];
   for (const { krd, fileName } of selection) {
     files.push({ name: fileName, bytes: await target.write(krd) });

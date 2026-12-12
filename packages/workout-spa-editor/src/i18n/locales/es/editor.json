@@ -465,6 +465,7 @@
       "step_ends": "cómo acaban los pasos",
       "step_targets": "objetivos de paso",
       "step_intensities": "intensidades de paso",
+      "step_details": "otros detalles de los pasos",
       "samples": "muestras por segundo",
       "laps": "vueltas",
       "events": "eventos",
@@ -473,7 +474,8 @@
       "format_extensions": "datos propios de un formato",
       "activity_totals": "los totales de la actividad",
       "sample_values": "valores de las muestras",
-      "unplaced_samples": "muestras sin posición"
+      "unplaced_samples": "muestras sin posición",
+      "record_fields": "campos sin columna"
     },
     "send": {
       "title": "Este envío a {{format}} pierde datos",
