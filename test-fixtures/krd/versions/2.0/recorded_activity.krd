@@ -1,0 +1,64 @@
+{
+  "version": "2.0",
+  "type": "recorded_activity",
+  "metadata": {
+    "created": "2026-01-06T18:00:00.000Z",
+    "manufacturer": "kaiord",
+    "sport": "running"
+  },
+  "sessions": [
+    {
+      "startTime": "2026-01-06T18:00:00.000Z",
+      "totalElapsedTime": 180,
+      "totalTimerTime": 180,
+      "totalDistance": 600,
+      "sport": "running",
+      "avgHeartRate": 142,
+      "maxHeartRate": 155
+    }
+  ],
+  "laps": [
+    {
+      "startTime": "2026-01-06T18:00:00.000Z",
+      "totalElapsedTime": 180,
+      "totalDistance": 600,
+      "trigger": "session_end"
+    }
+  ],
+  "records": [
+    {
+      "timestamp": "2026-01-06T18:00:00.000Z",
+      "heartRate": 130,
+      "distance": 0,
+      "cadence": 84
+    },
+    {
+      "timestamp": "2026-01-06T18:01:00.000Z",
+      "heartRate": 136,
+      "distance": 200,
+      "cadence": 84
+    },
+    {
+      "timestamp": "2026-01-06T18:02:00.000Z",
+      "heartRate": 142,
+      "distance": 400,
+      "cadence": 84
+    },
+    {
+      "timestamp": "2026-01-06T18:03:00.000Z",
+      "heartRate": 148,
+      "distance": 600,
+      "cadence": 84
+    }
+  ],
+  "events": [
+    {
+      "timestamp": "2026-01-06T18:00:00.000Z",
+      "eventType": "event_start"
+    },
+    {
+      "timestamp": "2026-01-06T18:03:00.000Z",
+      "eventType": "event_stop"
+    }
+  ]
+}

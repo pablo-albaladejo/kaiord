@@ -1,3 +1,4 @@
+import { CURRENT_KRD_VERSION } from "@kaiord/core";
 import { createMockLogger } from "@kaiord/core/test-utils";
 import { mkdtemp, rm, writeFile } from "fs/promises";
 import { tmpdir } from "os";
@@ -57,7 +58,7 @@ describe("convertToKrd", () => {
     const result = await convertToKrd(undefined, tcxContent, "tcx", logger);
 
     // Assert
-    expect(result.version).toBe("1.0");
+    expect(result.version).toBe(CURRENT_KRD_VERSION);
     expect(result.type).toBe("structured_workout");
   });
 
@@ -71,7 +72,7 @@ describe("convertToKrd", () => {
     const result = await convertToKrd(filePath, undefined, "fit", logger);
 
     // Assert
-    expect(result.version).toBe("1.0");
+    expect(result.version).toBe(CURRENT_KRD_VERSION);
     expect(result.type).toBe("structured_workout");
   });
 

@@ -1,4 +1,4 @@
-import { FitParsingError } from "@kaiord/core";
+import { CURRENT_KRD_VERSION, FitParsingError } from "@kaiord/core";
 import {
   buildKRD,
   buildKRDMetadata,
@@ -26,7 +26,7 @@ describe("createGarminFitSdkReader", () => {
 
       // Assert
       expect(result).toBeDefined();
-      expect(result.version).toBe("1.0");
+      expect(result.version).toBe(CURRENT_KRD_VERSION);
       expect(result.type).toBe("structured_workout");
       expect(result.metadata).toBeDefined();
       expect(result.metadata.sport).toBeDefined();

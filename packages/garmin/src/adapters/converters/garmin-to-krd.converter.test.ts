@@ -2,7 +2,11 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import type { KRD, RepetitionBlock, Workout, WorkoutStep } from "@kaiord/core";
-import { createGarminParsingError, isRepetitionBlock } from "@kaiord/core";
+import {
+  createGarminParsingError,
+  CURRENT_KRD_VERSION,
+  isRepetitionBlock,
+} from "@kaiord/core";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -38,7 +42,7 @@ describe("convertGarminToKRD", () => {
       const krd = convertGarminToKRD(gcn, mockLogger);
 
       // Assert
-      expect(krd.version).toBe("1.0");
+      expect(krd.version).toBe(CURRENT_KRD_VERSION);
       expect(krd.type).toBe("structured_workout");
       expect(krd.metadata.sport).toBe("running");
     });

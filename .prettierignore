@@ -14,6 +14,8 @@ coverage/
 .DS_Store
 packages/ai/src/providers/generated/
 packages/core/schema/*.json
+# Frozen schemas of published KRD format versions: their bytes never change.
+packages/core/schema/krd/
 openspec/changes/archive/README.md
 openspec/specs/README.md
 scripts/fixtures/bridge-privacy-surface.json
