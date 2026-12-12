@@ -134,7 +134,10 @@
       "syncing": "Wait for the sync in progress to finish.",
       "confirm": "Delete everything",
       "cancel": "Cancel"
-    }
+    },
+    "activitiesCsv": "Export Activities to CSV",
+    "activitiesCsvHint": "One row per Activity with its totals (date, sport, duration, distance, load and the like), to open in a spreadsheet. The columns are documented and stay stable.",
+    "activitiesCsvFailed": "Could not export your Activities. Please retry."
   },
   "about": {
     "helpDocs": "Help & docs",

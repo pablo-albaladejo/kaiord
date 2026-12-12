@@ -6,8 +6,12 @@
  */
 
 /** Trigger browser download of file. */
-export const triggerDownload = (content: string, filename: string): void => {
-  const blob = new Blob([content], { type: "application/vnd.kaiord+json" });
+export const triggerDownload = (
+  content: string,
+  filename: string,
+  type = "application/vnd.kaiord+json"
+): void => {
+  const blob = new Blob([content], { type });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;

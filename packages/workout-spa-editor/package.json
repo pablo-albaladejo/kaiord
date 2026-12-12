@@ -41,6 +41,7 @@
     "@dnd-kit/utilities": "^3.2.2",
     "@kaiord/ai": "workspace:^",
     "@kaiord/core": "workspace:^",
+    "@kaiord/csv": "workspace:^",
     "@kaiord/fit": "workspace:^",
     "@kaiord/garmin": "workspace:^",
     "@kaiord/i18n": "workspace:^",

@@ -808,6 +808,9 @@ importers:
       '@kaiord/core':
         specifier: workspace:^
         version: link:../core
+      '@kaiord/csv':
+        specifier: workspace:^
+        version: link:../csv
       '@kaiord/fit':
         specifier: workspace:^
         version: link:../fit
