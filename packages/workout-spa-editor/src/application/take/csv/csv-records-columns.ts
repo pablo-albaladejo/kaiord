@@ -18,7 +18,7 @@ const COACHING_ACTIVITY: ReadonlyArray<CsvColumn> = [
 /**
  * The columns of the App's kinds that have no KRD type yet, by store
  * table: one row per stored item. Names, units and order are a contract
- * (docs/csv-export.md); add columns at the end only.
+ * (packages/docs/formats/csv-app.md); add columns at the end only.
  */
 export const RECORDS_CSV_COLUMNS: Readonly<
   Record<string, ReadonlyArray<CsvColumn>>

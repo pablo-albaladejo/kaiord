@@ -9,7 +9,7 @@ const k = (name: string, unit: string, field: string) =>
 /**
  * The columns of every health table, by store table: one row per stored
  * measurement, read from its payload (`krd`). Names, units and order are a
- * contract (docs/csv-export.md); add columns at the end only.
+ * contract (packages/docs/formats/csv-app.md); add columns at the end only.
  */
 export const HEALTH_CSV_COLUMNS: Readonly<
   Record<string, ReadonlyArray<CsvColumn>>
