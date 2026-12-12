@@ -1,13 +1,18 @@
 ---
 title: "Guías de Kaiord para deportistas"
-description: "Guías en español para usar Kaiord: planificación con IA y tu propia clave, recuperación de WHOOP y comparación con otras plataformas."
+description: "Todos tus datos de entrenamiento y salud son tuyos: tráelos de donde sea, llévatelos a donde quieras. Guías en español para usar Kaiord App."
 ---
 
 # Guías de Kaiord para deportistas
 
-Kaiord es un editor de entrenamientos estructurados de código abierto que
-funciona en tu navegador, sin cuenta. Estas guías explican cómo usarlo en el
-día a día. El resto de la documentación (formatos, CLI, SDK y servidor MCP)
+Todos tus datos de entrenamiento y salud son tuyos: el plan, lo que hiciste,
+tus notas y tu salud. Tráelos de donde sea, llévatelos a donde quieras.
+Kaiord App funciona en tu navegador, sin cuenta: lee la exportación de una
+plataforma (un ZIP o una carpeta de archivos FIT, TCX o ZWO), y una
+exportación completa se lo lleva todo de una vez sin perder nada.
+
+Estas guías explican cómo usarlo en el día a día. El resto de la
+documentación, para desarrolladores (formatos, CLI, SDK y servidor MCP),
 está [en inglés](/).
 
 - [Instala la extensión de cada plataforma](/es/guide/install-extensions):

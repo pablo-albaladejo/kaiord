@@ -707,7 +707,7 @@
         },
         {
           "test": "packages/mcp/src/tools/kaiord-list-formats.test.ts",
-          "title": "should list four formats besides KRD, the SDK's internal model"
+          "title": "should list four formats besides KRD itself"
         }
       ]
     },

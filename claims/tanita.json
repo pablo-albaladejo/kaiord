@@ -1273,6 +1273,74 @@
           "title": "should hand the export over byte for byte"
         }
       ]
+    },
+    {
+      "id": "tanita.listing.shortcut",
+      "text": "This extension is a shortcut to bring your data into the Kaiord App. The App also reads a Platform export, a ZIP or a folder of FIT, TCX or ZWO files, without any extension, and hands everything back at once in a Full export that loses nothing.",
+      "proof": [
+        {
+          "file": "docs/adr/0006-the-athletes-data-is-theirs.md",
+          "contains": "the extensions are a shortcut, not the only way in"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/adapters/bring/in-thread-platform-export-reader.test.ts",
+          "title": "should count what a ZIP Platform export holds per kind, nested ZIPs included"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/adapters/bring/in-thread-platform-export-reader.test.ts",
+          "title": "should read a folder of files the same way as a ZIP"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/take/full-export.test.ts",
+          "title": "should lose nothing: re-reading the archive yields the athlete's store"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/take/full-export.test.ts",
+          "title": "should write each KRD file as valid KRD stamped with the format version"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/components/organisms/SettingsPanel/FullExportSection.test.tsx",
+          "title": "should take everything as KRD in one action, with no Loss notice"
+        },
+        {
+          "file": "packages/workout-spa-editor/docs/full-export.md",
+          "contains": "A Full export (Settings, Data) is one ZIP."
+        }
+      ]
+    },
+    {
+      "id": "tanita.es.listing.shortcut",
+      "text": "Esta extensión es un atajo para traer tus datos a Kaiord App. La aplicación también lee la exportación de una plataforma, un ZIP o una carpeta de archivos FIT, TCX o ZWO, sin ninguna extensión, y te lo devuelve todo de una vez en una exportación completa que no pierde nada.",
+      "proof": [
+        {
+          "file": "docs/adr/0006-the-athletes-data-is-theirs.md",
+          "contains": "the extensions are a shortcut, not the only way in"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/adapters/bring/in-thread-platform-export-reader.test.ts",
+          "title": "should count what a ZIP Platform export holds per kind, nested ZIPs included"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/adapters/bring/in-thread-platform-export-reader.test.ts",
+          "title": "should read a folder of files the same way as a ZIP"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/take/full-export.test.ts",
+          "title": "should lose nothing: re-reading the archive yields the athlete's store"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/take/full-export.test.ts",
+          "title": "should write each KRD file as valid KRD stamped with the format version"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/components/organisms/SettingsPanel/FullExportSection.test.tsx",
+          "title": "should take everything as KRD in one action, with no Loss notice"
+        },
+        {
+          "file": "packages/workout-spa-editor/docs/full-export.md",
+          "contains": "A Full export (Settings, Data) is one ZIP."
+        }
+      ]
     }
   ]
 }

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "type": "module",
   "private": true,
-  "description": "Open-source health & fitness data framework",
+  "description": "All your training and health data is yours: bring it from anywhere, take it anywhere",
   "repository": {
     "type": "git",
     "url": "https://github.com/pablo-albaladejo/kaiord.git"

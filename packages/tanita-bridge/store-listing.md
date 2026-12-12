@@ -18,6 +18,8 @@ Lets the Kaiord App import your weight and body composition from MyTANITA, using
 
 Kaiord for Tanita connects the Kaiord App (https://kaiord.com/app) to your MyTANITA account at mytanita.eu. You sign in to MyTANITA in Chrome as usual; the extension never sees your password and cannot read your sign-in cookie.
 
+This extension is a shortcut to bring your data into the Kaiord App. The App also reads a Platform export, a ZIP or a folder of FIT, TCX or ZWO files, without any extension, and hands everything back at once in a Full export that loses nothing.
+
 What it does:
 
 • Downloads your MyTANITA export, which holds every measurement in your history, and hands it to the Kaiord App exactly as MyTANITA sent it. The extension does not interpret the measurements; the Kaiord App does.
@@ -48,6 +50,8 @@ Permite que Kaiord App importe tu peso y tu composición corporal de MyTANITA, c
 ## Detailed Description, Spanish
 
 Kaiord for Tanita conecta Kaiord App (https://kaiord.com/app) con tu cuenta de MyTANITA en mytanita.eu. Inicias sesión en MyTANITA en Chrome como siempre; la extensión nunca ve tu contraseña y no puede leer tu cookie de inicio de sesión.
+
+Esta extensión es un atajo para traer tus datos a Kaiord App. La aplicación también lee la exportación de una plataforma, un ZIP o una carpeta de archivos FIT, TCX o ZWO, sin ninguna extensión, y te lo devuelve todo de una vez en una exportación completa que no pierde nada.
 
 Qué hace:
 

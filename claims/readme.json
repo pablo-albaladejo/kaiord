@@ -135,44 +135,6 @@
       ]
     },
     {
-      "id": "readme.root.kaiord-gathers-an-athlete",
-      "text": "**Kaiord** gathers an athlete's training and health data from the platforms where it is scattered, and lets them plan, convert and move it between those platforms. It keeps no accounts and stores no user data on its own infrastructure.",
-      "proof": [
-        {
-          "file": "GLOSSARY.md",
-          "contains": "It keeps no accounts and stores no user data on its own infrastructure."
-        },
-        {
-          "test": "packages/workout-spa-editor/src/adapters/dexie/default-profile-boot.test.ts",
-          "title": "should recreate the default profile when a reopen finds none"
-        },
-        {
-          "test": "packages/mcp-worker/src/wrangler-config.test.ts",
-          "title": "should bind no storage"
-        },
-        {
-          "file": "docs/adr/0002-platform-access-through-the-athletes-session.md",
-          "contains": "contradicts keeping no accounts and no stored user data"
-        },
-        {
-          "test": "packages/fit/src/adapters/garmin-fitsdk.test.ts",
-          "title": "should parse valid FIT file and return KRD"
-        },
-        {
-          "test": "packages/tcx/src/adapters/fast-xml-parser.test.ts",
-          "title": "should convert valid KRD to TCX XML string"
-        },
-        {
-          "test": "packages/zwo/src/browser.test.ts",
-          "title": "should read and write through the lazy default singletons"
-        },
-        {
-          "test": "packages/garmin/src/adapters/converters/garmin-to-krd.converter.test.ts",
-          "title": "should convert running workout to valid KRD"
-        }
-      ]
-    },
-    {
       "id": "readme.root.it-comes-as-two",
       "text": "It comes as two products:",
       "proof": [
@@ -183,61 +145,6 @@
         {
           "file": "GLOSSARY.md",
           "contains": "**Kaiord App**:\nThe browser application an athlete uses to see, plan and move their data"
-        }
-      ]
-    },
-    {
-      "id": "readme.root.kaiord-sdk-the-published",
-      "text": "**Kaiord SDK**: the published libraries and tools that read, validate and convert training data. That is `@kaiord/core`, the format adapters (`@kaiord/fit`, `@kaiord/tcx`, `@kaiord/zwo`, `@kaiord/garmin`), the command-line tool `@kaiord/cli`, and the MCP server `@kaiord/mcp`.",
-      "proof": [
-        {
-          "file": "GLOSSARY.md",
-          "contains": "**Kaiord SDK**:\nThe published libraries and tools that read, validate and convert training and health data"
-        },
-        {
-          "file": "packages/core/package.json",
-          "contains": "\"name\": \"@kaiord/core\","
-        },
-        {
-          "file": "packages/fit/package.json",
-          "contains": "\"name\": \"@kaiord/fit\","
-        },
-        {
-          "file": "packages/tcx/package.json",
-          "contains": "\"name\": \"@kaiord/tcx\","
-        },
-        {
-          "file": "packages/zwo/package.json",
-          "contains": "\"name\": \"@kaiord/zwo\","
-        },
-        {
-          "file": "packages/garmin/package.json",
-          "contains": "\"name\": \"@kaiord/garmin\","
-        },
-        {
-          "file": "packages/cli/package.json",
-          "contains": "\"name\": \"@kaiord/cli\","
-        },
-        {
-          "file": "packages/mcp/package.json",
-          "contains": "\"name\": \"@kaiord/mcp\","
-        }
-      ]
-    },
-    {
-      "id": "readme.root.kaiord-app-the-browser",
-      "text": "**[Kaiord App](https://kaiord.com/app/)**: the browser application an athlete uses to see, plan and move their data, together with the browser extensions it relies on.",
-      "proof": [
-        {
-          "file": "GLOSSARY.md",
-          "contains": "**Kaiord App**:\nThe browser application an athlete uses to see, plan and move their data"
-        },
-        {
-          "endpoint": "https://kaiord.com/app/",
-          "servedBy": "packages/workout-spa-editor/index.html"
-        },
-        {
-          "file": "packages/garmin-bridge/manifest.prod.json"
         }
       ]
     },
@@ -1493,6 +1400,349 @@
         {
           "file": "packages/core/src/application/round-trip/contract/formats/gcn.contract.ts",
           "contains": "field: \"extensions.structured_workout.steps.**.name\""
+        }
+      ]
+    },
+    {
+      "id": "readme.root.axis",
+      "text": "**Kaiord** makes one promise. All your training and health data is yours: the plan, what you did, your notes and your health. Bring it from anywhere, take it anywhere.",
+      "proof": [
+        {
+          "file": "docs/adr/0006-the-athletes-data-is-theirs.md",
+          "contains": "All your training and health data is yours: the plan, what you did, your notes and your health."
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/take/full-export.test.ts",
+          "title": "should lose nothing: re-reading the archive yields the athlete's store"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/take/full-export-kinds.test.ts",
+          "title": "should place every stored table in a kind or name it as no kind"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/adapters/bring/in-thread-platform-export-reader.test.ts",
+          "title": "should count what a ZIP Platform export holds per kind, nested ZIPs included"
+        }
+      ]
+    },
+    {
+      "id": "readme.root.athletes-no-accounts",
+      "text": "It is for athletes who plan and manage their own training, with or without a coach. It keeps no accounts and stores no user data on its own infrastructure.",
+      "proof": [
+        {
+          "file": "docs/adr/0006-the-athletes-data-is-theirs.md",
+          "contains": "It is for athletes who plan and manage their own training, with or without a coach"
+        },
+        {
+          "file": "GLOSSARY.md",
+          "contains": "It keeps no accounts and stores no user data on its own infrastructure."
+        },
+        {
+          "test": "packages/workout-spa-editor/src/adapters/dexie/default-profile-boot.test.ts",
+          "title": "should recreate the default profile when a reopen finds none"
+        },
+        {
+          "test": "packages/mcp-worker/src/wrangler-config.test.ts",
+          "title": "should bind no storage"
+        },
+        {
+          "file": "docs/adr/0002-platform-access-through-the-athletes-session.md",
+          "contains": "contradicts keeping no accounts and no stored user data"
+        },
+        {
+          "test": "packages/fit/src/adapters/garmin-fitsdk.test.ts",
+          "title": "should parse valid FIT file and return KRD"
+        },
+        {
+          "test": "packages/tcx/src/adapters/fast-xml-parser.test.ts",
+          "title": "should convert valid KRD to TCX XML string"
+        },
+        {
+          "test": "packages/zwo/src/browser.test.ts",
+          "title": "should read and write through the lazy default singletons"
+        },
+        {
+          "test": "packages/garmin/src/adapters/converters/garmin-to-krd.converter.test.ts",
+          "title": "should convert running workout to valid KRD"
+        }
+      ]
+    },
+    {
+      "id": "readme.root.kaiord-app-the-browser",
+      "text": "**[Kaiord App](https://kaiord.com/app/)**: the browser application an athlete uses to bring their data in, see and plan it, and take it out, together with the browser extensions that are a shortcut to each Platform.",
+      "proof": [
+        {
+          "test": "packages/workout-spa-editor/src/adapters/bring/in-thread-platform-export-reader.test.ts",
+          "title": "should count what a ZIP Platform export holds per kind, nested ZIPs included"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/adapters/bring/in-thread-platform-export-reader.test.ts",
+          "title": "should read a folder of files the same way as a ZIP"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/take/full-export.test.ts",
+          "title": "should lose nothing: re-reading the archive yields the athlete's store"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/take/full-export.test.ts",
+          "title": "should write each KRD file as valid KRD stamped with the format version"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/components/organisms/SettingsPanel/FullExportSection.test.tsx",
+          "title": "should take everything as KRD in one action, with no Loss notice"
+        },
+        {
+          "file": "packages/workout-spa-editor/docs/full-export.md",
+          "contains": "A Full export (Settings, Data) is one ZIP."
+        },
+        {
+          "file": "docs/adr/0006-the-athletes-data-is-theirs.md",
+          "contains": "the extensions are a shortcut, not the only way in"
+        },
+        {
+          "file": "GLOSSARY.md",
+          "contains": "**Kaiord App**:\nThe browser application an athlete uses to see, plan and move their data"
+        },
+        {
+          "endpoint": "https://kaiord.com/app/",
+          "servedBy": "packages/workout-spa-editor/index.html"
+        },
+        {
+          "file": "packages/garmin-bridge/manifest.prod.json"
+        }
+      ]
+    },
+    {
+      "id": "readme.root.kaiord-sdk-the-published",
+      "text": "**Kaiord SDK**, for developers: the published libraries and tools that read, validate and convert training data. That is `@kaiord/core`, the format adapters (`@kaiord/fit`, `@kaiord/tcx`, `@kaiord/zwo`, `@kaiord/garmin`), the CSV and GPX writers (`@kaiord/csv`, `@kaiord/gpx`), the command-line tool `@kaiord/cli`, and the MCP server `@kaiord/mcp`.",
+      "proof": [
+        {
+          "file": "packages/core/package.json",
+          "contains": "\"name\": \"@kaiord/core\","
+        },
+        {
+          "file": "packages/fit/package.json",
+          "contains": "\"name\": \"@kaiord/fit\","
+        },
+        {
+          "file": "packages/tcx/package.json",
+          "contains": "\"name\": \"@kaiord/tcx\","
+        },
+        {
+          "file": "packages/zwo/package.json",
+          "contains": "\"name\": \"@kaiord/zwo\","
+        },
+        {
+          "file": "packages/garmin/package.json",
+          "contains": "\"name\": \"@kaiord/garmin\","
+        },
+        {
+          "file": "packages/csv/package.json",
+          "contains": "\"name\": \"@kaiord/csv\","
+        },
+        {
+          "file": "packages/gpx/package.json",
+          "contains": "\"name\": \"@kaiord/gpx\","
+        },
+        {
+          "file": "packages/cli/package.json",
+          "contains": "\"name\": \"@kaiord/cli\","
+        },
+        {
+          "file": "packages/mcp/package.json",
+          "contains": "\"name\": \"@kaiord/mcp\","
+        },
+        {
+          "file": "GLOSSARY.md",
+          "contains": "**Kaiord SDK**:\nThe published libraries and tools that read, validate and convert training and health data"
+        }
+      ]
+    },
+    {
+      "id": "readme.root.bring",
+      "text": "**Bring**: drop a Platform export (a ZIP or a folder of FIT, TCX or ZWO files, health records included) into the [Kaiord App](https://kaiord.com/app/). It counts what it found per kind and lists every file it could not read, with the reason.",
+      "proof": [
+        {
+          "test": "packages/workout-spa-editor/src/adapters/bring/in-thread-platform-export-reader.test.ts",
+          "title": "should count what a ZIP Platform export holds per kind, nested ZIPs included"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/adapters/bring/in-thread-platform-export-reader.test.ts",
+          "title": "should read a folder of files the same way as a ZIP"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/adapters/bring/in-thread-platform-export-reader.health.test.ts",
+          "title": "should count the health records of a Platform export per health kind"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/adapters/bring/in-thread-platform-export-reader.test.ts",
+          "title": "should list every file it could not read with the reason"
+        }
+      ]
+    },
+    {
+      "id": "readme.root.convert-or-import",
+      "text": "**Convert only or Import**: with Convert only, the files come out in the format you choose and nothing stays in the browser; with Import, each item is kept on your device, on its Day, and importing the same export again adds nothing twice.",
+      "proof": [
+        {
+          "test": "packages/workout-spa-editor/src/components/pages/ConvertPage/ConvertPage.platform-export.test.tsx",
+          "title": "should yield the output files and keep nothing in the device store or browser storage"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/bring/convert-only.test.ts",
+          "title": "should turn every item into a file of the chosen format, one name per file"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/bring/import-platform-export.test.ts",
+          "title": "should keep each item on its Day, planned Workouts apart from done Activities"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/bring/import-platform-export.test.ts",
+          "title": "should write nothing new when the same export is imported twice"
+        }
+      ]
+    },
+    {
+      "id": "readme.root.take",
+      "text": "**Take**: a Full export takes everything out at once, in one ZIP with every item that has a KRD type as a KRD file, and loses nothing. You can also Export to CSV (one file per kind, one row per item with its totals), FIT, TCX, ZWO and Garmin Connect (GCN), an Activity's track to GPX, and send Workouts to Garmin Connect, TrainingPeaks and intervals.icu.",
+      "proof": [
+        {
+          "test": "packages/workout-spa-editor/src/application/take/full-export.test.ts",
+          "title": "should lose nothing: re-reading the archive yields the athlete's store"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/take/full-export.test.ts",
+          "title": "should write each KRD file as valid KRD stamped with the format version"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/components/organisms/SettingsPanel/FullExportSection.test.tsx",
+          "title": "should take everything as KRD in one action, with no Loss notice"
+        },
+        {
+          "file": "packages/workout-spa-editor/docs/full-export.md",
+          "contains": "A Full export (Settings, Data) is one ZIP."
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/take/csv/csv-export.test.ts",
+          "title": "should write one CSV file per kind, every kind with equal weight"
+        },
+        {
+          "test": "packages/csv/src/adapters/activities/activities-csv.test.ts",
+          "title": "should write a header and one row per Activity with its totals"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/components/molecules/ExportFormatSelector/ExportFormatSelector.test.tsx",
+          "title": "should render all format options when opened"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/take/take.test.ts",
+          "title": "should return the file and a Loss notice naming what TCX drops"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/components/molecules/ExecutedActivityDialog/ExecutedActivityDialog.gpx.test.tsx",
+          "title": "should show the Loss notice first and download only on confirmation"
+        },
+        {
+          "test": "packages/gpx/src/adapters/gpx-writer.test.ts",
+          "title": "should write each positioned sample as a track point with its time"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/components/molecules/GarminPushButton/GarminPushButton.test.tsx",
+          "title": "should send once the athlete confirms the Loss notice"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/components/molecules/TrainingPeaksPushButton/TrainingPeaksPushButton.test.tsx",
+          "title": "should send once the athlete confirms the Loss notice"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/intervals/send-to-intervals-icu.test.ts",
+          "title": "should send the workout to the intervals.icu calendar as a ZWO with the athlete's key"
+        }
+      ]
+    },
+    {
+      "id": "readme.root.loss",
+      "text": "**Loss notice**: before an Export or a send to a format that cannot carry everything, the App names what will be dropped, and sends or downloads only once you confirm. An Export to KRD never shows one.",
+      "proof": [
+        {
+          "test": "packages/workout-spa-editor/src/application/take/take.test.ts",
+          "title": "should return the file and a Loss notice naming what TCX drops"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/take/take.test.ts",
+          "title": "should never return a Loss notice for KRD"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/components/molecules/GarminPushButton/GarminPushButton.test.tsx",
+          "title": "should name what Garmin Connect drops before sending anything"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/components/molecules/TrainingPeaksPushButton/TrainingPeaksPushButton.test.tsx",
+          "title": "should name what TrainingPeaks drops before sending anything"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/components/molecules/IntervalsSendButton/IntervalsSendButton.test.tsx",
+          "title": "should show the Loss notice and send nothing until the athlete confirms"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/components/organisms/SettingsPanel/DataTab.csv-export.test.tsx",
+          "title": "should show the Loss notice first and download only once confirmed"
+        }
+      ]
+    },
+    {
+      "id": "readme.root.krd-readable",
+      "text": "An older KRD file stays readable: every published format version keeps a fixture of every KRD type, and each one is read as valid KRD of the current version.",
+      "proof": [
+        {
+          "test": "packages/core/src/domain/validation/krd-compatibility.test.ts",
+          "title": "should keep a frozen schema and a fixture per KRD type for every published version"
+        },
+        {
+          "test": "packages/core/src/domain/validation/krd-compatibility.test.ts",
+          "title": "should read a fixture of every published format version as valid current KRD"
+        },
+        {
+          "test": "packages/core/src/domain/validation/upcast-krd.test.ts",
+          "title": "should read a 1.0 document as a 2.0 document with the same content"
+        }
+      ]
+    },
+    {
+      "id": "readme.root.writers-report",
+      "text": "For developers, every writer of the Kaiord SDK reports what it cannot carry for a given KRD, so a tool can show its own Loss notice.",
+      "proof": [
+        {
+          "test": "packages/core/src/application/loss/report-losses.test.ts",
+          "title": "should report the step notes and sub-sport a format cannot carry"
+        },
+        {
+          "test": "packages/tcx/src/adapters/round-trip/loss-report.test.ts",
+          "title": "should report the step notes and sub-sport of a structured workout"
+        },
+        {
+          "test": "packages/fit/src/adapters/round-trip/loss-report.test.ts",
+          "title": "should report a recorded activity as lost whole"
+        },
+        {
+          "test": "packages/zwo/src/adapters/round-trip/loss-report.test.ts",
+          "title": "should report a recorded activity as lost whole"
+        },
+        {
+          "test": "packages/garmin/src/adapters/round-trip/loss-report.test.ts",
+          "title": "should report a recorded activity as lost whole"
+        },
+        {
+          "test": "packages/csv/src/adapters/activities/activities-csv.honesty.test.ts",
+          "title": "should report every field the row does not write, and only those"
+        },
+        {
+          "test": "packages/gpx/src/adapters/gpx-loss-reporter.test.ts",
+          "title": "should report every sample value beside position, altitude and time"
+        },
+        {
+          "test": "packages/trainingpeaks/src/adapters/trainingpeaks-loss-reporter.test.ts",
+          "title": "should count every step note, which a TrainingPeaks step has no field for"
         }
       ]
     }

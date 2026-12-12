@@ -1,12 +1,12 @@
 {
   "es": {
     "lang": "es",
-    "title": "Kaiord — Tus datos de entrenamiento y salud, en un solo lugar",
-    "description": "Kaiord App: planifica y envía entrenamientos en tu navegador, sin cuenta. Kaiord SDK: convierte entrenamientos FIT, TCX, ZWO y Garmin Connect en TypeScript.",
+    "title": "Kaiord — Todos tus datos de entrenamiento y salud son tuyos",
+    "description": "Todos tus datos de entrenamiento y salud son tuyos: tráelos de donde sea, llévatelos a donde quieras. Kaiord App en tu navegador, sin cuenta. Kaiord SDK.",
     "canonical": "https://kaiord.com/es/",
     "ogUrl": "https://kaiord.com/es/",
     "ogLocale": "es_ES",
-    "ogTitle": "Kaiord — Tus datos de entrenamiento y salud, en un solo lugar",
-    "ogDescription": "Kaiord App: planifica y envía entrenamientos en tu navegador, sin cuenta. Kaiord SDK: convierte entrenamientos FIT, TCX, ZWO y Garmin Connect en TypeScript."
+    "ogTitle": "Kaiord — Todos tus datos de entrenamiento y salud son tuyos",
+    "ogDescription": "Todos tus datos de entrenamiento y salud son tuyos: tráelos de donde sea, llévatelos a donde quieras. Kaiord App en tu navegador, sin cuenta. Kaiord SDK."
   }
 }
