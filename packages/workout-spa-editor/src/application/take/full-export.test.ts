@@ -131,7 +131,7 @@ const KIND_TABLES = [
 ];
 
 describe("fullExport", () => {
-  it("should lose nothing: re-reading the archive yields the athlete's store", async () => {
+  it("should lose nothing: re-reading the Full export yields the athlete's store", async () => {
     // Arrange
     const tables = store();
     const port = createInMemorySnapshotPort({
@@ -219,8 +219,8 @@ describe("fullExport", () => {
       .map((f) => JSON.parse(new TextDecoder().decode(f.bytes)));
     const manifest = json.find((j) => j.kinds);
     expect(manifest).toMatchObject({
-      archive: "kaiord-full-export",
-      archiveVersion: 1,
+      fullExport: "kaiord-full-export",
+      fullExportVersion: 1,
       krdVersion: CURRENT_KRD_VERSION,
       exportedAt: T0,
       kinds: ["planned", "done", "notes", "health"],

@@ -1,40 +1,36 @@
-import type { Intensity, LossKind, Logger, Workout } from "@kaiord/core";
+import {
+  type Intensity,
+  isRepetitionBlock,
+  type LossKind,
+  type Logger,
+  type LossFinding,
+  type Workout,
+  type WorkoutStep,
+} from "@kaiord/core";
 
 import { krdToTrainingPeaksStructure } from "./converters/krd-to-trainingpeaks-workout.converter";
 import type { TrainingPeaksThresholds } from "./converters/trainingpeaks-workout-targets";
 import { INTENSITY_CLASS } from "./converters/trainingpeaks-workout-steps";
 
-/** One value or step TrainingPeaks drops, before findings are grouped. */
-export type TrainingPeaksLossFinding = {
-  what: LossKind;
-  reason: string;
-  field: string;
-};
-
-type Node = Record<string, unknown>;
-
 const STEPS = "extensions.structured_workout.steps";
 const LOSSY = "Lossy conversion: ";
 const FOLDED = new Set<Intensity>(["recovery", "interval", "other"]);
 
-const isRepeat = (entry: unknown): entry is { steps: Array<Node> } =>
-  Array.isArray((entry as Node).steps);
-
 /** The dotted path of a step from the converter's block and step index. */
 const stepPath = (workout: Workout, block: number, index: number) =>
-  isRepeat(workout.steps[block])
+  workout.steps[block] && isRepetitionBlock(workout.steps[block])
     ? `${STEPS}.${block}.steps.${index}`
     : `${STEPS}.${block}`;
 
 /** Every step with its dotted path, repeat blocks flattened. */
-const stepsOf = (workout: Workout): Array<[string, Node]> =>
+const stepsOf = (workout: Workout): Array<[string, WorkoutStep]> =>
   workout.steps.flatMap((entry, block) =>
-    isRepeat(entry)
-      ? entry.steps.map((s, i): [string, Node] => [
+    isRepetitionBlock(entry)
+      ? entry.steps.map((s, i): [string, WorkoutStep] => [
           stepPath(workout, block, i),
           s,
         ])
-      : [[stepPath(workout, block, 0), entry as unknown as Node]]
+      : [[stepPath(workout, block, 0), entry]]
   );
 
 /**
@@ -45,8 +41,8 @@ const convertedLosses = (
   krd: Parameters<typeof krdToTrainingPeaksStructure>[0],
   workout: Workout,
   thresholds: TrainingPeaksThresholds
-): Array<TrainingPeaksLossFinding> => {
-  const findings: Array<TrainingPeaksLossFinding> = [];
+): Array<LossFinding> => {
+  const findings: Array<LossFinding> = [];
   const quiet = () => undefined;
   const warn: Logger["warn"] = (message, context = {}) => {
     const what = context.loss as LossKind | undefined;
@@ -60,7 +56,7 @@ const convertedLosses = (
     findings.push({
       what,
       reason: message.slice(LOSSY.length),
-      field: `${at}.${leaf}`,
+      fields: [`${at}.${leaf}`],
     });
   };
   krdToTrainingPeaksStructure(krd, thresholds, {
@@ -73,20 +69,20 @@ const convertedLosses = (
 };
 
 /** Step notes and folded intensities, which no TrainingPeaks step holds. */
-const stepFieldLosses = (workout: Workout): Array<TrainingPeaksLossFinding> =>
+const stepFieldLosses = (workout: Workout): Array<LossFinding> =>
   stepsOf(workout).flatMap(([at, step]) => {
-    const findings: Array<TrainingPeaksLossFinding> = [];
-    if (typeof step.notes === "string" && step.notes.length > 0) {
+    const findings: Array<LossFinding> = [];
+    if (step.notes) {
       const reason = "a TrainingPeaks step has a name but no notes";
-      findings.push({ what: "step_notes", reason, field: `${at}.notes` });
+      findings.push({ what: "step_notes", reason, fields: [`${at}.notes`] });
     }
-    const intensity = step.intensity as Intensity | undefined;
+    const { intensity } = step;
     if (intensity && FOLDED.has(intensity)) {
       const reason = `TrainingPeaks has four intensity classes; ${intensity} is sent as ${INTENSITY_CLASS[intensity]}`;
       findings.push({
         what: "step_intensities",
         reason,
-        field: `${at}.intensity`,
+        fields: [`${at}.intensity`],
       });
     }
     return findings;
@@ -97,7 +93,7 @@ export const trainingPeaksStepLosses = (
   krd: Parameters<typeof krdToTrainingPeaksStructure>[0],
   workout: Workout,
   thresholds: TrainingPeaksThresholds
-): Array<TrainingPeaksLossFinding> => [
+): Array<LossFinding> => [
   ...stepFieldLosses(workout),
   ...convertedLosses(krd, workout, thresholds),
 ];

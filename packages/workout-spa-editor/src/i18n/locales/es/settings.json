@@ -137,7 +137,9 @@
     },
     "csv": "Exportar a CSV",
     "csvHint": "Un archivo CSV por tipo, en un ZIP: lo que planificaste, lo que hiciste, tus notas y tu salud, una fila por elemento con sus totales, para abrirlo en una hoja de cálculo. Las columnas están documentadas y no cambian.",
-    "csvFailed": "No se pudo exportar a CSV; vuelve a intentarlo."
+    "csvFailed": "No se pudo exportar a CSV; vuelve a intentarlo.",
+    "csvChoose": "Elegir tipos y días para CSV",
+    "csvExportSelection": "Exportar selección a CSV"
   },
   "about": {
     "helpDocs": "Ayuda y documentación",

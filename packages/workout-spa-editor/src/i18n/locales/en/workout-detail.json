@@ -56,7 +56,8 @@
     },
     "sendToIntervals": "Send to intervals.icu",
     "sentToIntervals": "On intervals.icu",
-    "intervalsNotWritten": "Kaiord could not write this workout for intervals.icu."
+    "intervalsNotWritten": "Kaiord could not write this workout for intervals.icu.",
+    "intervalsUnnamed": "Workout"
   },
   "summary": {
     "duration": "Duration",

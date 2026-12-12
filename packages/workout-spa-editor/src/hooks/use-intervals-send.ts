@@ -13,6 +13,8 @@ import {
   type PreparedIntervalsSend,
   prepareIntervalsSend,
 } from "../application/intervals/send-to-intervals-icu";
+import { useActiveLocale } from "../i18n/LocaleProvider";
+import { getTranslate } from "../i18n/use-translate";
 import { getDeviceId } from "../lib/cloud-sync/device-id";
 import { createConnectionCredentials } from "../lib/connections/connection-credentials";
 import type { WorkoutRecord } from "../types/calendar-record";
@@ -30,8 +32,9 @@ const readKey = async (profileId: string): Promise<string | null> => {
   return credentials.decrypt(record.credentialRef).catch(() => null);
 };
 
-export const useIntervalsSend = () =>
-  useCallback(
+export const useIntervalsSend = () => {
+  const locale = useActiveLocale();
+  return useCallback(
     async (workout: WorkoutRecord): Promise<PreparedIntervalsSend> => {
       const profile = await resolveExportProfile(workout.profileId);
       return prepareIntervalsSend(
@@ -39,10 +42,15 @@ export const useIntervalsSend = () =>
           readKey,
           target: await takeTargetFor("zwo", profile),
           post: postIntervalsIcuWorkout,
+          unnamed: getTranslate(
+            "workout-detail",
+            locale
+          )("footer.intervalsUnnamed"),
         },
         workout.profileId,
         [workout]
       );
     },
-    []
+    [locale]
   );
+};

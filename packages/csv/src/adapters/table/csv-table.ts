@@ -22,14 +22,26 @@ export type CsvColumn = {
 export type CsvLossRule = { what: LossKind; pattern: RegExp; reason: string };
 
 /**
- * A CSV table for one kind of KRD: one row per item, its columns in
- * order, the rules naming what the row cannot carry, and the fields its
- * column units already state (a pool length unit, say). Adding a kind is
- * adding a table, never changing the writer or the reporter.
+ * Where the rows of a table come from when one KRD makes many of them:
+ * the rows, and the KRD path each one stands for (with `from: "records"`,
+ * the i-th row carries the fields under `records.i`).
+ */
+export type CsvRowSource = {
+  of: (krd: KRD) => ReadonlyArray<object>;
+  from: string;
+};
+
+/**
+ * A CSV table for one kind of KRD: its columns in order, the rules naming
+ * what a row cannot carry, and the fields its column units already state
+ * (a pool length unit, say). One KRD is one row, unless `rows` says how a
+ * KRD expands into many (an Activity's samples). Adding a kind is adding
+ * a table, never changing the writer or the reporter.
  */
 export type CsvTable = {
   kind: KRD["type"];
   columns: ReadonlyArray<CsvColumn>;
   losses: ReadonlyArray<CsvLossRule>;
   implied?: ReadonlyArray<string>;
+  rows?: CsvRowSource;
 };

@@ -1,9 +1,7 @@
-import type { LossReport } from "@kaiord/core";
+import { type LossReport, noLosses } from "@kaiord/core";
 
 import type { WorkoutRecord } from "../../../types/calendar-record";
 import { reportLossesFor } from "../../../utils/take-targets";
-
-const NOTHING_TO_TELL: LossReport = { items: [] };
 
 /**
  * What a Send of `workout` to Garmin Connect drops: the GCN writer's own
@@ -13,10 +11,10 @@ const NOTHING_TO_TELL: LossReport = { items: [] };
 export const reportGarminLosses = async (
   workout: WorkoutRecord | undefined
 ): Promise<LossReport> => {
-  if (!workout?.krd) return NOTHING_TO_TELL;
+  if (!workout?.krd) return noLosses();
   try {
     return await reportLossesFor("gcn", workout.krd);
   } catch {
-    return NOTHING_TO_TELL;
+    return noLosses();
   }
 };

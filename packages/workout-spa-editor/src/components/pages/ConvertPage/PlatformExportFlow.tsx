@@ -4,6 +4,7 @@ import { useTranslate } from "../../../i18n/use-translate";
 import type { WorkoutFileFormat } from "../../../utils/file-format-detector";
 import { PlatformExportChoice } from "./PlatformExportChoice";
 import { PlatformExportPicker } from "./PlatformExportPicker";
+import { PlatformExportReadingStatus } from "./PlatformExportReadingStatus";
 import { PlatformExportSummary } from "./PlatformExportSummary";
 
 const HEADING = "m-0 text-sm font-semibold text-ink-strong";
@@ -35,9 +36,7 @@ export function PlatformExportFlow({ initialTarget }: PlatformExportFlowProps) {
         <h2 className={HEADING}>{t("bring.choose")}</h2>
         <PlatformExportPicker disabled={busy} onFiles={readFiles} />
         {state.phase === "reading" && (
-          <p role="status" className="m-0 text-sm text-ink-muted">
-            {t("bring.reading")}
-          </p>
+          <PlatformExportReadingStatus progress={state.progress} />
         )}
         {state.phase === "failed" && (
           <p role="alert" className="m-0 text-sm text-danger-text">

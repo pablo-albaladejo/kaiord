@@ -20,13 +20,13 @@ never invents a KRD type.
 
 ## Records files and the manifest
 
-These are Kaiord's archive layout, not KRD. Each carries the same stamp:
+These are the Full export's own layout, not KRD. Each carries the same stamp:
 
-| Field            | Value                                                |
-| ---------------- | ---------------------------------------------------- |
-| `archive`        | `"kaiord-full-export"`                               |
-| `archiveVersion` | `1`; bumped only when this layout changes            |
-| `krdVersion`     | the KRD format version of the `.krd` files beside it |
+| Field               | Value                                                |
+| ------------------- | ---------------------------------------------------- |
+| `fullExport`        | `"kaiord-full-export"`                               |
+| `fullExportVersion` | `1`; bumped only when this layout changes            |
+| `krdVersion`        | the KRD format version of the `.krd` files beside it |
 
 A records file adds `table`, `kind` (`planned`, `done`, `notes`, `health`),
 `krdHealthKey` for health tables with a KRD type, and `rows`. A row is the

@@ -1,6 +1,6 @@
 import type { CsvColumn } from "@kaiord/csv";
 
-import { col, DAY } from "./csv-column";
+import { DAY, fieldColumn } from "./csv-column";
 
 const heartRates = (item: unknown): Array<number> =>
   (
@@ -23,8 +23,8 @@ const fromSamples = (
 /** The heart-rate series columns: one row per series, with its totals. */
 export const HEART_RATE_SERIES_CSV_COLUMNS: ReadonlyArray<CsvColumn> = [
   DAY,
-  col("start_time", "ISO 8601", "krd.startTime"),
-  col("interval_s", "s", "krd.intervalSeconds"),
+  fieldColumn("start_time", "ISO 8601", "krd.startTime"),
+  fieldColumn("interval_s", "s", "krd.intervalSeconds"),
   fromSamples("samples", (bpm) => bpm.length),
   fromSamples("avg_heart_rate_bpm", (bpm) =>
     Math.round(bpm.reduce((a, b) => a + b, 0) / bpm.length)

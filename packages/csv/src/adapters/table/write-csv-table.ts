@@ -1,6 +1,6 @@
 import type { KRD } from "@kaiord/core";
 
-import { type CsvCell, formatRows } from "./csv-cell";
+import { type CsvCell, formatRows, toCell } from "./csv-cell";
 import type { CsvColumn, CsvTable } from "./csv-table";
 import { leavesOf } from "./krd-leaves";
 
@@ -12,7 +12,7 @@ export const cellOf = (
 ): CsvCell => {
   if (column.derive) return column.derive(leaves, item);
   const source = column.sources.find((s) => leaves.get(s) !== undefined);
-  return source === undefined ? undefined : (leaves.get(source) as CsvCell);
+  return source === undefined ? undefined : toCell(leaves.get(source));
 };
 
 /** Writes a header of column names, then one row per item. */
@@ -30,8 +30,8 @@ export const writeCsvRows = (
 
 /**
  * Writes the items of a table's kind as CSV: a header of column names,
- * then one row per item. Items of any other kind are left out; the
- * table's loss report says so.
+ * then the rows of each item (one, unless the table expands it). Items of
+ * any other kind are left out; the table's loss report says so.
  */
 export const writeCsvTable = (
   table: CsvTable,
@@ -39,5 +39,7 @@ export const writeCsvTable = (
 ): string =>
   writeCsvRows(
     table.columns,
-    krds.filter((krd) => krd.type === table.kind)
+    krds
+      .filter((krd) => krd.type === table.kind)
+      .flatMap((krd) => (table.rows ? table.rows.of(krd) : [krd]))
   );

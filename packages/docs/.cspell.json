@@ -88,7 +88,10 @@
     "agente",
     "valueonly",
     "coderabbit",
-    "umami"
+    "umami",
+    "rmssd",
+    "brpm",
+    "carb"
   ],
   "ignorePaths": ["api/**", "node_modules/**", ".vitepress/**", "CHANGELOG.md"],
   "import": ["@cspell/dict-es-es/cspell-ext.json"],

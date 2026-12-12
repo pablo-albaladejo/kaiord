@@ -52,6 +52,7 @@ const depsFor = async (
   target: await takeTargetFor("zwo"),
   post: (k: string, event: IntervalsWorkoutEvent) =>
     postIntervalsIcuWorkout(k, event, api.fetch),
+  unnamed: "Workout",
 });
 
 describe("prepareIntervalsSend", () => {
@@ -84,6 +85,22 @@ describe("prepareIntervalsSend", () => {
       filename: "Sweet spot.zwo",
     });
     expect(String(request.body.file_contents)).toContain("<workout_file");
+  });
+
+  it("should name a workout with no name with the name the App gives it", async () => {
+    // Arrange
+    const api = createFakeIntervalsIcu();
+    const deps = { ...(await depsFor(api)), unnamed: "Entrenamiento" };
+    const prepared = await prepareIntervalsSend(deps, "p1", [workout("")]);
+
+    // Act
+    await prepared.send();
+
+    // Assert
+    expect(api.requests[0]?.body).toMatchObject({
+      name: "Entrenamiento",
+      filename: "Entrenamiento.zwo",
+    });
   });
 
   it("should return the Loss notice of the ZWO Take before sending anything", async () => {

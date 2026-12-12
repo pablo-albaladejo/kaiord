@@ -1,30 +1,7 @@
+import type { LossKind } from "../domain/loss-kinds";
 import type { KRD } from "../domain/schemas/krd";
 
-/**
- * A concept a format can drop, named once for every format so a Loss notice
- * is worded per concept, never per format.
- */
-export type LossKind =
-  | "whole_item"
-  | "sport"
-  | "sub_sport"
-  | "created_time"
-  | "step_names"
-  | "step_notes"
-  | "step_ends"
-  | "step_targets"
-  | "step_intensities"
-  | "step_details"
-  | "samples"
-  | "laps"
-  | "events"
-  | "extra_sessions"
-  | "device"
-  | "format_extensions"
-  | "activity_totals"
-  | "sample_values"
-  | "unplaced_samples"
-  | "record_fields";
+export type { LossKind };
 
 /**
  * One concept a writer drops from a KRD: how many values or steps, why, and

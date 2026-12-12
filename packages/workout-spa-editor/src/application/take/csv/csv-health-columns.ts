@@ -1,15 +1,15 @@
 import type { CsvColumn } from "@kaiord/csv";
 
-import { col, DAY } from "./csv-column";
+import { DAY, fieldColumn } from "./csv-column";
 import { HEART_RATE_SERIES_CSV_COLUMNS } from "./csv-heart-rate-columns";
 
 const k = (name: string, unit: string, field: string) =>
-  col(name, unit, `krd.${field}`);
+  fieldColumn(name, unit, `krd.${field}`);
 
 /**
  * The columns of every health table, by store table: one row per stored
  * measurement, read from its payload (`krd`). Names, units and order are a
- * contract (docs/csv-export.md); add columns at the end only.
+ * contract (packages/docs/formats/csv-app.md); add columns at the end only.
  */
 export const HEALTH_CSV_COLUMNS: Readonly<
   Record<string, ReadonlyArray<CsvColumn>>

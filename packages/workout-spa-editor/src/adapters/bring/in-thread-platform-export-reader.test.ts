@@ -54,6 +54,27 @@ describe("createInThreadPlatformExportReader", () => {
     ]);
   });
 
+  it("should report how many files it has read of the total as it reads", async () => {
+    // Arrange
+    const reader = createInThreadPlatformExportReader();
+    const archive = asFile("export.zip", syntheticExport());
+    const progress: Array<{ read: number; total: number }> = [];
+
+    // Act
+    await reader.read([archive], (p) => progress.push(p));
+
+    // Assert
+    expect(progress).toEqual([
+      { read: 0, total: 6 },
+      { read: 1, total: 6 },
+      { read: 2, total: 6 },
+      { read: 3, total: 6 },
+      { read: 4, total: 6 },
+      { read: 5, total: 6 },
+      { read: 6, total: 6 },
+    ]);
+  });
+
   it("should list every file it could not read with the reason", async () => {
     // Arrange
     const reader = createInThreadPlatformExportReader();

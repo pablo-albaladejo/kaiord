@@ -352,6 +352,7 @@
     "chooseZip": "Choose a ZIP",
     "chooseFolder": "Choose a folder",
     "reading": "Reading the export…",
+    "readingProgress": "Read {{read}} of {{total}} files…",
     "failed": "The export could not be read. Try again, or choose another ZIP or folder.",
     "found": "2. What it holds",
     "kinds": {

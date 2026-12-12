@@ -10,8 +10,10 @@ const scope = self as unknown as WorkerScope;
 const reader = createInThreadPlatformExportReader();
 
 scope.onmessage = (event) => {
-  reader.read(event.data.files).then(
-    (reading) => scope.postMessage({ reading }),
-    () => scope.postMessage({ failed: true })
-  );
+  reader
+    .read(event.data.files, (progress) => scope.postMessage({ progress }))
+    .then(
+      (reading) => scope.postMessage({ reading }),
+      () => scope.postMessage({ failed: true })
+    );
 };

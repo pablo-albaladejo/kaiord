@@ -59,6 +59,36 @@ describe("createWorkerPlatformExportReader", () => {
     expect(fallback.read).not.toHaveBeenCalled();
   });
 
+  it("should pass on the worker's reading progress before its reading", async () => {
+    // Arrange
+    const worker = fakeWorker((w) => {
+      w.onmessage?.({
+        data: { progress: { read: 1, total: 2 } },
+      } as MessageEvent);
+      w.onmessage?.({
+        data: { progress: { read: 2, total: 2 } },
+      } as MessageEvent);
+      w.onmessage?.({ data: { reading: READING } } as MessageEvent);
+    });
+    const reader = createWorkerPlatformExportReader(
+      () => worker,
+      fallbackReader()
+    );
+    const progress: Array<{ read: number; total: number }> = [];
+
+    // Act
+    const reading = await reader.read([new File(["x"], "export.zip")], (p) =>
+      progress.push(p)
+    );
+
+    // Assert
+    expect(progress).toEqual([
+      { read: 1, total: 2 },
+      { read: 2, total: 2 },
+    ]);
+    expect(reading).toEqual(READING);
+  });
+
   it("should read on this thread when the worker cannot run", async () => {
     // Arrange
     const worker = fakeWorker((w) => w.onerror?.(new Event("error")));

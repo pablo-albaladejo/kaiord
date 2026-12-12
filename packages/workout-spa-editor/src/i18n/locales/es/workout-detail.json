@@ -56,7 +56,8 @@
     },
     "sendToIntervals": "Enviar a intervals.icu",
     "sentToIntervals": "En intervals.icu",
-    "intervalsNotWritten": "Kaiord no pudo escribir este entrenamiento para intervals.icu."
+    "intervalsNotWritten": "Kaiord no pudo escribir este entrenamiento para intervals.icu.",
+    "intervalsUnnamed": "Entrenamiento"
   },
   "summary": {
     "duration": "Duración",

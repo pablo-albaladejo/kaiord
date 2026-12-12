@@ -1,20 +1,31 @@
 import { useState } from "react";
 
 import {
+  type DayRange,
   FULL_EXPORT_KINDS,
   type FullExportKind,
 } from "../../../application/take/full-export-kinds";
 import { useTranslate } from "../../../i18n/use-translate";
 import { Button } from "../../atoms/Button";
-import type { FullExportSelection } from "./use-full-export";
+/** The kinds and the range of Days a partial Export keeps. */
+export type KindsAndDays = {
+  kinds?: ReadonlyArray<FullExportKind>;
+  range?: DayRange;
+};
 
-type Props = { onExport: (selection: FullExportSelection) => void };
+type Props = {
+  onExport: (selection: KindsAndDays) => void;
+  actionLabel: string;
+};
 
 const toggle = (kinds: FullExportKind[], kind: FullExportKind) =>
   kinds.includes(kind) ? kinds.filter((k) => k !== kind) : [...kinds, kind];
 
-/** Picks the kinds and the range of Days of a partial KRD export. */
-export const FullExportChoice: React.FC<Props> = ({ onExport }) => {
+/** Picks the kinds and the range of Days of a partial Export. */
+export const KindsAndDaysChoice: React.FC<Props> = ({
+  onExport,
+  actionLabel,
+}) => {
   const t = useTranslate("settings");
   const [kinds, setKinds] = useState<FullExportKind[]>([...FULL_EXPORT_KINDS]);
   const [from, setFrom] = useState("");
@@ -60,7 +71,7 @@ export const FullExportChoice: React.FC<Props> = ({ onExport }) => {
         disabled={kinds.length === 0}
         onClick={() => onExport({ kinds, range })}
       >
-        {t("fullExport.exportSelection")}
+        {actionLabel}
       </Button>
     </div>
   );

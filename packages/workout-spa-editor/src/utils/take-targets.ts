@@ -1,4 +1,9 @@
-import type { KRD, LossReport, LossReporter } from "@kaiord/core";
+import {
+  type KRD,
+  type LossReport,
+  type LossReporter,
+  noLosses,
+} from "@kaiord/core";
 
 import type { TakeTarget } from "../application/take/take";
 import { stripIds } from "../store/strip-ids";
@@ -7,16 +12,14 @@ import type { ExportProgressCallback } from "./export-workout";
 import { exportWorkout } from "./export-workout";
 import type { WorkoutFileFormat } from "./file-format-detector";
 
-/** KRD carries everything Kaiord holds: an Export to it loses nothing. */
-const KRD_LOSES_NOTHING: LossReporter = () => ({ items: [] });
-
 /** The format's own loss reporter, loaded on demand with its writer. */
 const lossReporterFor = async (
   format: WorkoutFileFormat
 ): Promise<LossReporter> => {
   switch (format) {
     case "krd":
-      return KRD_LOSES_NOTHING;
+      // KRD carries everything Kaiord holds: an Export to it loses nothing.
+      return noLosses;
     case "fit":
       return (await import("@kaiord/fit")).fitLossReporter;
     case "tcx":
