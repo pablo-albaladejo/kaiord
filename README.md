@@ -27,7 +27,7 @@ Kaiord is a personal project, not affiliated with any employer.
 ## ✨ Features
 
 - **[Kaiord App](https://kaiord.com/app/)**: create and edit workouts in your browser, with no account.
-- **KRD**, the SDK's internal canonical model: every format adapter converts to and from it. It is JSON, validated by Zod schemas, and not offered to third parties as a standard.
+- **KRD**, a public, versioned standard: every format adapter converts to and from it. It is JSON, with a published specification and a JSON Schema for each format version.
 - Conversions between FIT, TCX, ZWO and Garmin Connect (GCN) workouts, each going through KRD.
 - `@kaiord/mcp` is published in the [official MCP registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.pablo-albaladejo/kaiord) as `io.github.pablo-albaladejo/kaiord`.
 - Hexagonal architecture, checked by a script on every pull request, and a TypeScript API in strict mode.

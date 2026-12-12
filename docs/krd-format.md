@@ -1,15 +1,31 @@
 # KRD Format Specification
 
-**KRD** (Kaiord Representation Definition) is a JSON-based canonical format for workout data, inspired by the Garmin FIT protocol but designed for human readability and ease of manipulation.
+**KRD** (Kaiord Representation Definition) is a public, versioned standard for training and health data: a JSON format with a published specification and a JSON Schema for each format version ([ADR 0005](adr/0005-krd-is-a-public-versioned-standard.md)). Kaiord is its reference implementation: every format adapter converts to and from KRD.
+
+This file is the repository copy of the specification. The published one, with a page per format version, lives at <https://kaiord.com/docs/formats/krd>.
 
 ## MIME Type
 
 `application/vnd.kaiord+json`
 
+## Format Versions
+
+The `version` field is the KRD format version, independent of any package's semver.
+
+| Version | Status  | Specification                              | JSON Schema                                       |
+| ------- | ------- | ------------------------------------------ | ------------------------------------------------- |
+| 2.0     | Current | <https://kaiord.com/docs/formats/krd/2.0/> | <https://kaiord.com/docs/schema/krd/2.0/krd.json> |
+| 1.0     | Read    | <https://kaiord.com/docs/formats/krd/1.0/> | <https://kaiord.com/docs/schema/krd/1.0/krd.json> |
+
+- Every KRD the SDK writes declares `CURRENT_KRD_VERSION` (`packages/core/src/domain/schemas/krd/format-version.ts`).
+- Every published version keeps a frozen JSON Schema in `packages/core/schema/krd/<version>/` and one synthetic fixture per type in `test-fixtures/krd/versions/<version>/`. The docs build publishes each frozen schema at `https://kaiord.com/docs/schema/krd/<version>/krd.json`, with that address as its `$id`.
+- Read compatibility is forever: a file of any published version is upcast to the current version on read (`upcastKrd`), and the file itself is never rewritten. `packages/core/src/domain/validation/krd-compatibility.test.ts` reads every fixture of every published version.
+- A change to what KRD accepts is a new format version, published beside the older ones: a new minor when every older file stays valid, a new major otherwise. How to publish one: `packages/core/schema/AGENTS.md`.
+
 ## Design Principles
 
-- **Round-trip safe**: Convert FIT/TCX/ZWO → KRD → FIT/TCX/ZWO without data loss
-- **Schema-validated**: All KRD files must validate against `packages/core/schema/workout.json`
+- **Round-trip tested**: CI converts workouts from FIT, TCX, ZWO and GCN to KRD and back and compares every value within the declared tolerances
+- **Schema-validated**: every KRD file validates against the JSON Schema of the format version it declares
 - **Normalized**: Consistent units and naming across all source formats
 - **Extensible**: Support for custom fields via `extensions` object
 
@@ -17,8 +33,8 @@
 
 ```json
 {
-  "version": "1.0",
-  "type": "workout",
+  "version": "2.0",
+  "type": "recorded_activity",
   "metadata": { ... },
   "sessions": [ ... ],
   "laps": [ ... ],
@@ -30,8 +46,8 @@
 
 ### Required Fields
 
-- **version** (string): KRD schema version (e.g., `"1.0"`)
-- **type** (string): File type - `"workout"`, `"activity"`, `"course"`
+- **version** (string): KRD format version (e.g., `"2.0"`)
+- **type** (string): `"structured_workout"`, `"recorded_activity"`, `"course"`, or one of the six health types added in 2.0 (see below)
 - **metadata** (object): File-level metadata
 
 ### Optional Fields
@@ -40,7 +56,7 @@
 - **laps** (array): Lap/interval data
 - **records** (array): Time-series data points
 - **events** (array): Workout events (start, stop, pause, etc.)
-- **extensions** (object): Format-specific extensions
+- **extensions** (object): The structured workout, health records and format-specific data
 
 ## Metadata Object
 
@@ -544,7 +560,7 @@ Format-specific data that doesn't fit the core schema:
 
 ## Validation Rules
 
-1. All KRD files MUST validate against the JSON schema
+1. All KRD files MUST validate against the JSON Schema of the format version they declare
 2. Timestamps MUST be in ISO 8601 format with UTC timezone
 3. Numeric values MUST be finite (no NaN or Infinity)
 4. Arrays MUST be sorted by timestamp where applicable
@@ -554,8 +570,8 @@ Format-specific data that doesn't fit the core schema:
 
 ```json
 {
-  "version": "1.0",
-  "type": "workout",
+  "version": "2.0",
+  "type": "recorded_activity",
   "metadata": {
     "created": "2025-01-15T10:30:00Z",
     "sport": "running"
@@ -575,8 +591,8 @@ Format-specific data that doesn't fit the core schema:
 
 ```json
 {
-  "version": "1.0",
-  "type": "workout",
+  "version": "2.0",
+  "type": "structured_workout",
   "metadata": {
     "created": "2025-01-15T10:30:00Z",
     "manufacturer": "garmin",
@@ -585,7 +601,7 @@ Format-specific data that doesn't fit the core schema:
     "subSport": "indoor_cycling"
   },
   "extensions": {
-    "workout": {
+    "structured_workout": {
       "name": "FTP Intervals",
       "sport": "cycling",
       "steps": [
@@ -688,7 +704,7 @@ When performing round-trip conversions (FIT → KRD → FIT), the following tole
 - **Cadence**: ±1 rpm
 - **Distance**: ±1 meter
 
-## KRD v2.0 — Health Domain Extension
+## KRD 2.0 — Health Domain Extension
 
 KRD v2.0 extends the canonical format to carry health-domain payloads
 (sleep, weight, HRV, daily wellness, body composition, stress) alongside
