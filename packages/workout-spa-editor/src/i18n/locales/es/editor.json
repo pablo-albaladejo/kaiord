@@ -457,7 +457,14 @@
       "step_notes": "notas de paso",
       "step_ends": "cómo acaban los pasos",
       "step_targets": "objetivos de paso",
-      "step_intensities": "intensidades de paso"
+      "step_intensities": "intensidades de paso",
+      "activity_totals": "los totales de la actividad",
+      "laps": "vueltas",
+      "events": "eventos",
+      "sample_values": "valores de las muestras",
+      "unplaced_samples": "muestras sin posición",
+      "device": "los datos del dispositivo",
+      "extensions": "datos adicionales"
     }
   }
 }

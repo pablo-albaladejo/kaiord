@@ -11,9 +11,15 @@ import type { WorkoutFileFormat } from "../../../utils/file-format-detector";
 import { getFormatName } from "../../../utils/file-format-metadata";
 import { ConfirmationModal } from "../ConfirmationModal";
 
+/** A workout format, or GPX for an Activity's track. */
+type NoticeFormat = WorkoutFileFormat | "gpx";
+
+const formatNameOf = (format: NoticeFormat): string =>
+  format === "gpx" ? "GPX" : getFormatName(format);
+
 export type LossNoticeProps = {
   /** The Export held for confirmation, or null when none is. */
-  pending: { notice: LossReport; format: WorkoutFileFormat } | null;
+  pending: { notice: LossReport; format: NoticeFormat } | null;
   onConfirm: () => void;
   onCancel: () => void;
 };
@@ -21,7 +27,7 @@ export type LossNoticeProps = {
 export function LossNotice({ pending, onConfirm, onCancel }: LossNoticeProps) {
   const t = useTranslate("editor");
   if (!pending) return null;
-  const format = getFormatName(pending.format);
+  const format = formatNameOf(pending.format);
   const items = pending.notice.items
     .map((i) => `${t(`lossNotice.items.${i.what}`)} (${i.count})`)
     .join(", ");

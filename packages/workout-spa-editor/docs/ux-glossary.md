@@ -10,20 +10,20 @@ The trace and reflection that motivate this glossary live in
 
 ## Verbs (one per goal)
 
-| Verb                 | Use when…                                                                 | Avoid                 |
-| -------------------- | ------------------------------------------------------------------------- | --------------------- |
-| **Create**           | The user starts a brand-new workout from scratch (manual / AI / template) | "Add", "New"          |
-| **Schedule**         | The user places an existing workout/template on a specific calendar day   | "Plan", "Set"         |
-| **Send**             | The user pushes a workout to a connected device (Garmin)                  | "Push", "Upload"      |
-| **Export**           | The user takes a workout out of Kaiord as a file; Spanish "Exportar"      | "Download", "Back up" |
-| **Save**             | The user persists changes to a workout in storage                         | "Store", "Commit"     |
-| **Save as template** | The user persists a workout as a reusable template in the library         | "Save to Library"     |
-| **Load**             | The user opens an existing workout/template into the editor               | "Open"                |
-| **Polish with AI**   | The user transforms a manually-edited workout via AI                      | "Improve", "Refine"   |
-| **Match**            | The user pairs a coaching prescription with an existing workout           | "Link", "Connect"     |
-| **Connect**          | The user pairs an external account/device (Garmin, Train2Go)              | "Link", "Pair"        |
-| **Switch**           | The user changes the active profile                                       | "Change"              |
-| **Convert only**     | The user turns files into another format without importing them           | "Quick convert"       |
+| Verb                 | Use when…                                                                                           | Avoid                 |
+| -------------------- | --------------------------------------------------------------------------------------------------- | --------------------- |
+| **Create**           | The user starts a brand-new workout from scratch (manual / AI / template)                           | "Add", "New"          |
+| **Schedule**         | The user places an existing workout/template on a specific calendar day                             | "Plan", "Set"         |
+| **Send**             | The user pushes a workout to a connected device (Garmin)                                            | "Push", "Upload"      |
+| **Export**           | The user takes a workout, or an Activity's track (GPX), out of Kaiord as a file; Spanish "Exportar" | "Download", "Back up" |
+| **Save**             | The user persists changes to a workout in storage                                                   | "Store", "Commit"     |
+| **Save as template** | The user persists a workout as a reusable template in the library                                   | "Save to Library"     |
+| **Load**             | The user opens an existing workout/template into the editor                                         | "Open"                |
+| **Polish with AI**   | The user transforms a manually-edited workout via AI                                                | "Improve", "Refine"   |
+| **Match**            | The user pairs a coaching prescription with an existing workout                                     | "Link", "Connect"     |
+| **Connect**          | The user pairs an external account/device (Garmin, Train2Go)                                        | "Link", "Pair"        |
+| **Switch**           | The user changes the active profile                                                                 | "Change"              |
+| **Convert only**     | The user turns files into another format without importing them                                     | "Quick convert"       |
 
 ## Nouns
 

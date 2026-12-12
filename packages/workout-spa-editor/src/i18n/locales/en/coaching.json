@@ -225,7 +225,9 @@
     "readOnly": "This is an activity you did — its data is read-only.",
     "executedChip": "Executed",
     "planPrefix": "Plan ·",
-    "actualPrefix": "Actual ·"
+    "actualPrefix": "Actual ·",
+    "exportGpx": "Export to GPX",
+    "exportGpxFailed": "The GPX file could not be written. Try again."
   },
   "steps": {
     "title": "Coach's steps",

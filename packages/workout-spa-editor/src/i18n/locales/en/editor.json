@@ -457,7 +457,14 @@
       "step_notes": "step notes",
       "step_ends": "how steps end",
       "step_targets": "step targets",
-      "step_intensities": "step intensities"
+      "step_intensities": "step intensities",
+      "activity_totals": "the activity totals",
+      "laps": "laps",
+      "events": "events",
+      "sample_values": "sample values",
+      "unplaced_samples": "samples without a position",
+      "device": "the device details",
+      "extensions": "extra data"
     }
   }
 }

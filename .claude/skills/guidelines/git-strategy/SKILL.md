@@ -43,6 +43,7 @@ core
 fit
 tcx
 zwo
+gpx
 tanita
 garmin
 garmin-connect
