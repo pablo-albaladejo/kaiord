@@ -19,6 +19,7 @@ export type { CsvCell } from "./adapters/table/csv-cell";
 export type {
   CsvColumn,
   CsvLossRule,
+  CsvRowSource,
   CsvTable,
 } from "./adapters/table/csv-table";
 export { nestCsvColumns } from "./adapters/table/nest-csv-columns";

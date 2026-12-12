@@ -1,10 +1,8 @@
 import type { KRD, KRDRecord, LossReporter, TextWriter } from "@kaiord/core";
 
-import type { CsvLossRule } from "../table/csv-table";
-import { carriedLeaves, droppedItems } from "../table/dropped-leaves";
-import { leavesOf } from "../table/krd-leaves";
-import { otherKind } from "../table/report-csv-table-losses";
-import { writeCsvRows } from "../table/write-csv-table";
+import type { CsvLossRule, CsvTable } from "../table/csv-table";
+import { reportCsvTableLosses } from "../table/report-csv-table-losses";
+import { writeCsvTable } from "../table/write-csv-table";
 import { ACTIVITY_SAMPLES_CSV_COLUMNS } from "./activity-samples-columns";
 
 export { ACTIVITY_SAMPLES_CSV_COLUMNS } from "./activity-samples-columns";
@@ -55,8 +53,6 @@ const LOSSES: ReadonlyArray<CsvLossRule> = [
   },
 ];
 
-const STRUCTURAL = ["version", "type"];
-
 /** Each sample with the seconds since the Activity's first sample. */
 const samplesOf = (krd: KRD) => {
   const records: ReadonlyArray<KRDRecord> = krd.records ?? [];
@@ -67,24 +63,20 @@ const samplesOf = (krd: KRD) => {
   }));
 };
 
+const ACTIVITY_SAMPLES_CSV_TABLE: CsvTable = {
+  kind: "recorded_activity",
+  columns: ACTIVITY_SAMPLES_CSV_COLUMNS,
+  losses: LOSSES,
+  rows: { of: samplesOf, from: "records" },
+};
+
 /** Writes the per-second samples of one recorded activity as CSV. */
 export const createActivitySamplesCsvWriter = (): TextWriter => async (krd) =>
-  writeCsvRows(ACTIVITY_SAMPLES_CSV_COLUMNS, samplesOf(krd));
+  writeCsvTable(ACTIVITY_SAMPLES_CSV_TABLE, [krd]);
 
 export const activitySamplesCsvWriter: TextWriter =
   createActivitySamplesCsvWriter();
 
 /** What the samples CSV drops of an Activity: all but its samples. */
-export const activitySamplesCsvLossReporter: LossReporter = (krd) => {
-  if (krd.type !== "recorded_activity")
-    return otherKind("recorded_activity", krd);
-  const carried = new Set(STRUCTURAL);
-  samplesOf(krd).forEach((sample, i) => {
-    const leaves = leavesOf(sample);
-    const prefix = `records.${i}.`;
-    carriedLeaves(ACTIVITY_SAMPLES_CSV_COLUMNS, leaves, prefix).forEach((p) =>
-      carried.add(p)
-    );
-  });
-  return { items: droppedItems(leavesOf(krd).keys(), carried, LOSSES) };
-};
+export const activitySamplesCsvLossReporter: LossReporter = (krd) =>
+  reportCsvTableLosses(ACTIVITY_SAMPLES_CSV_TABLE, krd);
