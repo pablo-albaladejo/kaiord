@@ -14,6 +14,7 @@ export type LossKind =
   | "step_ends"
   | "step_targets"
   | "step_intensities"
+  | "step_details"
   | "samples"
   | "laps"
   | "events"
@@ -22,7 +23,8 @@ export type LossKind =
   | "format_extensions"
   | "activity_totals"
   | "sample_values"
-  | "unplaced_samples";
+  | "unplaced_samples"
+  | "record_fields";
 
 /**
  * One concept a writer drops from a KRD: how many values or steps, why, and
