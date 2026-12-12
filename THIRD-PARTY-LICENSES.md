@@ -190,6 +190,7 @@ Garmin's own license, not an open-source license: https://github.com/garmin/fit-
 | fast-xml-builder                       | 1.3.1               | https://github.com/NaturalIntelligence/fast-xml-builder#readme                   |
 | fast-xml-parser                        | 5.11.2              | https://github.com/NaturalIntelligence/fast-xml-parser#readme                    |
 | fecha                                  | 4.2.3               | https://github.com/taylorhakes/fecha                                             |
+| fflate                                 | 0.8.3               | https://101arrowz.github.io/fflate                                               |
 | finalhandler                           | 2.1.1               | https://github.com/pillarjs/finalhandler#readme                                  |
 | fn.name                                | 1.1.0               | https://github.com/3rd-Eden/fn.name                                              |
 | forwarded                              | 0.2.0               | https://github.com/jshttp/forwarded#readme                                       |

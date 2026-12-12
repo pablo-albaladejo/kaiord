@@ -22,6 +22,7 @@ The trace and reflection that motivate this glossary live in
 | **Match**            | The user pairs a coaching prescription with an existing workout           | "Link", "Connect"   |
 | **Connect**          | The user pairs an external account/device (Garmin, Train2Go)              | "Link", "Pair"      |
 | **Switch**           | The user changes the active profile                                       | "Change"            |
+| **Convert only**     | The user turns files into another format without importing them           | "Quick convert"     |
 
 ## Nouns
 
@@ -39,6 +40,7 @@ The trace and reflection that motivate this glossary live in
 | **Calendar week**    | The Monday-anchored week shown on `/calendar`                  |
 | **Trace**            | What one run of the assistant did; Spanish "Traza"             |
 | **Feature**          | A part turned on in Settings, Features; Spanish "Función"      |
+| **Platform export**  | A Platform's ZIP or folder of an athlete's FIT, TCX, ZWO files |
 
 The code and internal docs call a Feature a Capability; the athlete never
 reads "Capability" or "Capacidad" (`pnpm lint:retired-terms`).

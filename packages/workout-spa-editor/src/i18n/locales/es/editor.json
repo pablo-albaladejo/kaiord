@@ -344,6 +344,36 @@
     "sameFormat": "Elige dos formatos distintos.",
     "wrongFormat": "Ese archivo no es {{from}}. Elige un archivo {{from}} o cambia de formato."
   },
+  "bring": {
+    "heading": "Convertir una exportación de una plataforma",
+    "scope": "Lee entera la exportación de una plataforma, un ZIP o una carpeta de archivos FIT, TCX o ZWO como el \"Exportar tus datos\" de Garmin, y la convierte: sale el resultado y no se guarda nada en el navegador.",
+    "pickerLink": "¿Tienes la exportación entera de una plataforma? Conviértela de una vez",
+    "choose": "1. Elige la exportación de tu plataforma",
+    "chooseZip": "Elegir un ZIP",
+    "chooseFolder": "Elegir una carpeta",
+    "reading": "Leyendo la exportación…",
+    "failed": "No se pudo leer la exportación. Inténtalo de nuevo o elige otro ZIP u otra carpeta.",
+    "found": "2. Qué contiene",
+    "kinds": {
+      "workout": "Entrenamientos: {{count}}",
+      "activity": "Actividades: {{count}}",
+      "health": "Registros de salud: {{count}}"
+    },
+    "allRead": "Se han leído todos los archivos.",
+    "unreadableHeading": "Archivos que no se pudieron leer: {{count}}",
+    "reasons": {
+      "unsupportedFile": "no es un archivo FIT, TCX, ZWO, Garmin Connect ni KRD",
+      "brokenArchive": "el ZIP está dañado",
+      "parseFailed": "el archivo está dañado o no es lo que dice su nombre",
+      "validationFailed": "el archivo no contiene datos válidos",
+      "conversionFailed": "no se pudo convertir el archivo",
+      "importFailed": "no se pudo leer el archivo"
+    },
+    "convertHeading": "3. Solo convertir",
+    "convertOnly": "Solo convertir",
+    "converted": "Archivos convertidos a {{to}} y descargados en un solo ZIP: {{count}}. No se ha guardado nada en el navegador.",
+    "notConvertedHeading": "Elementos que {{to}} no admite: {{count}}"
+  },
   "edits": {
     "save": "Guardar cambios",
     "unsaved": "Cambios sin guardar",

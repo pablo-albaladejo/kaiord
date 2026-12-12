@@ -1,4 +1,4 @@
-import { useSearch } from "wouter";
+import { Link, useSearch } from "wouter";
 
 import { useTranslate } from "../../../i18n/use-translate";
 import { ROUTE_HEADING_ATTR } from "../../../routing/constants";
@@ -6,9 +6,14 @@ import {
   parseConvertParams,
   partialConvertParams,
 } from "../../../routing/convert-params";
+import {
+  parsePlatformExportParams,
+  platformExportHref,
+} from "../../../routing/platform-export-params";
 import { ConvertFlow } from "./ConvertFlow";
 import { ConvertFormatPicker } from "./ConvertFormatPicker";
 import { formatLabel } from "./format-labels";
+import { PlatformExportFlow } from "./PlatformExportFlow";
 
 /**
  * Standalone converter reached from the docs converter pages through
@@ -20,13 +25,16 @@ import { formatLabel } from "./format-labels";
 export default function ConvertPage() {
   const t = useTranslate("editor");
   const search = useSearch();
-  const pair = parseConvertParams(search);
-  const heading = pair
-    ? t("convert.heading", {
-        from: formatLabel(pair.from),
-        to: formatLabel(pair.to),
-      })
-    : t("convert.pickerHeading");
+  const platformExport = parsePlatformExportParams(search);
+  const pair = platformExport ? null : parseConvertParams(search);
+  const heading = platformExport
+    ? t("bring.heading")
+    : pair
+      ? t("convert.heading", {
+          from: formatLabel(pair.from),
+          to: formatLabel(pair.to),
+        })
+      : t("convert.pickerHeading");
 
   return (
     <div
@@ -41,15 +49,26 @@ export default function ConvertPage() {
         {heading}
       </h1>
       <p className="m-0 text-sm text-ink-muted" data-testid="convert-scope">
-        {t("convert.scope")}
+        {t(platformExport ? "bring.scope" : "convert.scope")}
       </p>
-      {pair ? (
-        <ConvertFlow key={`${pair.from}-${pair.to}`} pair={pair} />
-      ) : (
-        <ConvertFormatPicker
-          key={search}
-          initial={partialConvertParams(search)}
-        />
+      {platformExport && (
+        <PlatformExportFlow initialTarget={platformExport.to} />
+      )}
+      {pair && <ConvertFlow key={`${pair.from}-${pair.to}`} pair={pair} />}
+      {!platformExport && !pair && (
+        <>
+          <ConvertFormatPicker
+            key={search}
+            initial={partialConvertParams(search)}
+          />
+          <Link
+            href={platformExportHref()}
+            className="text-sm text-accent underline"
+            data-testid="convert-platform-export-link"
+          >
+            {t("bring.pickerLink")}
+          </Link>
+        </>
       )}
     </div>
   );

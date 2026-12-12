@@ -75,6 +75,8 @@ const HOLDS_NOTHING_TO_LOSE: Record<string, string> = {
     "autosaved: its pending save is in pending-flushes, which the update awaits",
   "components/pages/ConvertPage/ConvertFlow.tsx":
     "a converted copy of a file still on the athlete's disk, never edited; its import in flight is FileUpload's",
+  "components/pages/ConvertPage/PlatformExportPicker.tsx":
+    "a Platform export still on the athlete's disk, read for Convert only and never kept or edited; after a reload it is picked again",
   "components/pages/AthletesPage/AthleteFileActions.tsx":
     "an athlete file is read and written in one call, within milliseconds of the pick or drop that already closed the silent path",
   "components/molecules/WellnessEntryDialog/use-wellness-fields.ts":

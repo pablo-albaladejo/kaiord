@@ -14,7 +14,9 @@ const meta = (policy) =>
   `<meta http-equiv="Content-Security-Policy" content="${policy}">`;
 
 const SAFE = `default-src 'none'; script-src 'self' ${HASH}; object-src 'none'; base-uri 'none'; worker-src 'none'`;
-const WORKER = "https://kaiord.com/app/sw.js";
+const workersAt = (origin) =>
+  `${origin}/app/sw.js ${origin}/app/assets/platform-export.worker.js`;
+const WORKER = workersAt("https://kaiord.com");
 const APP_SAFE = SAFE.replace("worker-src 'none'", `worker-src ${WORKER}`);
 
 const page = (head) =>
@@ -175,7 +177,7 @@ describe("check-site-csp", () => {
     );
     put(
       "app/editor.html",
-      page(meta(APP_SAFE.replace(WORKER, `${local}/app/sw.js`)))
+      page(meta(APP_SAFE.replace(WORKER, workersAt(local))))
     );
 
     // Act
@@ -188,7 +190,7 @@ describe("check-site-csp", () => {
       `app/index.html: worker-src is not exactly ${WORKER}`,
     ]);
     assert.deepEqual(atLocal, [
-      `app/index.html: worker-src is not exactly ${local}/app/sw.js`,
+      `app/index.html: worker-src is not exactly ${workersAt(local)}`,
     ]);
   });
 
