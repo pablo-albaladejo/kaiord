@@ -1,3 +1,5 @@
+import { CURRENT_KRD_VERSION } from "@kaiord/core";
+
 import type { KRD } from "../types/krd";
 import type { Sport } from "../types/krd-core";
 import type { UIWorkout } from "../types/krd-ui";
@@ -47,7 +49,7 @@ export const createEmptyWorkoutAction = (
   sport: Sport
 ): Partial<WorkoutState> => {
   const emptyWorkout: UIWorkout = {
-    version: "1.0",
+    version: CURRENT_KRD_VERSION,
     type: "structured_workout",
     metadata: { created: new Date().toISOString(), sport },
     extensions: { structured_workout: { name, sport, steps: [] } },
