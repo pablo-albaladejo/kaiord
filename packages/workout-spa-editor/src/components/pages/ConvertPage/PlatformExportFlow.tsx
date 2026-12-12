@@ -1,9 +1,9 @@
 import { usePlatformExport } from "../../../hooks/bring/use-platform-export";
+import { usePlatformExportImport } from "../../../hooks/bring/use-platform-export-import";
 import { useTranslate } from "../../../i18n/use-translate";
 import type { WorkoutFileFormat } from "../../../utils/file-format-detector";
-import { PlatformExportConvert } from "./PlatformExportConvert";
+import { PlatformExportChoice } from "./PlatformExportChoice";
 import { PlatformExportPicker } from "./PlatformExportPicker";
-import { PlatformExportResult } from "./PlatformExportResult";
 import { PlatformExportSummary } from "./PlatformExportSummary";
 
 const HEADING = "m-0 text-sm font-semibold text-ink-strong";
@@ -11,20 +11,29 @@ const HEADING = "m-0 text-sm font-semibold text-ink-strong";
 type PlatformExportFlowProps = { initialTarget: WorkoutFileFormat };
 
 /**
- * Bring a Platform export, Convert only: choose it, see what it holds and
- * what could not be read, then convert. Nothing is kept in the browser.
+ * Bring a Platform export: choose it, see what it holds and what could not
+ * be read, then Convert only (nothing is kept in the browser) or Import
+ * (every item kept on this device, on its Day).
  */
 export function PlatformExportFlow({ initialTarget }: PlatformExportFlowProps) {
   const t = useTranslate("editor");
   const { state, read, convert } = usePlatformExport();
+  const imports = usePlatformExportImport();
   const reading = "reading" in state ? state.reading : null;
-  const busy = state.phase === "reading" || state.phase === "converting";
+  const busy =
+    state.phase === "reading" ||
+    state.phase === "converting" ||
+    imports.state.phase === "importing";
+  const readFiles = (files: ReadonlyArray<File>) => {
+    imports.reset();
+    void read(files);
+  };
 
   return (
     <div className="flex flex-col gap-4" data-testid="platform-export-flow">
       <section className="flex flex-col gap-2">
         <h2 className={HEADING}>{t("bring.choose")}</h2>
-        <PlatformExportPicker disabled={busy} onFiles={read} />
+        <PlatformExportPicker disabled={busy} onFiles={readFiles} />
         {state.phase === "reading" && (
           <p role="status" className="m-0 text-sm text-ink-muted">
             {t("bring.reading")}
@@ -43,18 +52,14 @@ export function PlatformExportFlow({ initialTarget }: PlatformExportFlowProps) {
         </section>
       )}
       {reading && (
-        <section className="flex flex-col gap-2">
-          <h2 className={HEADING}>{t("bring.convertHeading")}</h2>
-          <PlatformExportConvert
-            initialTarget={initialTarget}
-            busy={state.phase === "converting"}
-            disabled={reading.items.length === 0}
-            onConvert={convert}
-          />
-          {state.phase === "converted" && (
-            <PlatformExportResult result={state.result} format={state.format} />
-          )}
-        </section>
+        <PlatformExportChoice
+          reading={reading}
+          convertState={state}
+          importState={imports.state}
+          initialTarget={initialTarget}
+          onConvert={convert}
+          onImport={() => void imports.importAll(reading)}
+        />
       )}
     </div>
   );

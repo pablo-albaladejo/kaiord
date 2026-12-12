@@ -23,6 +23,7 @@ The trace and reflection that motivate this glossary live in
 | **Connect**          | The user pairs an external account/device (Garmin, Train2Go)              | "Link", "Pair"      |
 | **Switch**           | The user changes the active profile                                       | "Change"            |
 | **Convert only**     | The user turns files into another format without importing them           | "Quick convert"     |
+| **Import**           | The user keeps files on their device, each item on its Day                | "Upload", "Save"    |
 
 ## Nouns
 
