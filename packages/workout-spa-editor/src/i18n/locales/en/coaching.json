@@ -227,7 +227,9 @@
     "planPrefix": "Plan ·",
     "actualPrefix": "Actual ·",
     "exportGpx": "Export to GPX",
-    "exportGpxFailed": "The GPX file could not be written. Try again."
+    "exportGpxFailed": "The GPX file could not be written. Try again.",
+    "exportSamplesCsv": "Export samples to CSV",
+    "exportSamplesCsvFailed": "The samples CSV file could not be written. Try again."
   },
   "steps": {
     "title": "Coach's steps",

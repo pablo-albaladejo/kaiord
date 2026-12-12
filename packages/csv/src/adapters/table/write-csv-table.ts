@@ -7,11 +7,25 @@ import { leavesOf } from "./krd-leaves";
 /** The cell a column writes for an item, from the item's leaves. */
 export const cellOf = (
   column: CsvColumn,
-  leaves: ReadonlyMap<string, unknown>
+  leaves: ReadonlyMap<string, unknown>,
+  item?: unknown
 ): CsvCell => {
-  if (column.derive) return column.derive(leaves);
+  if (column.derive) return column.derive(leaves, item);
   const source = column.sources.find((s) => leaves.get(s) !== undefined);
   return source === undefined ? undefined : (leaves.get(source) as CsvCell);
+};
+
+/** Writes a header of column names, then one row per item. */
+export const writeCsvRows = (
+  columns: ReadonlyArray<CsvColumn>,
+  items: ReadonlyArray<unknown>
+): string => {
+  const header = columns.map((c) => c.name);
+  const rows = items.map((item) => {
+    const leaves = leavesOf(item);
+    return columns.map((column) => cellOf(column, leaves, item));
+  });
+  return formatRows([header, ...rows]);
 };
 
 /**
@@ -22,13 +36,8 @@ export const cellOf = (
 export const writeCsvTable = (
   table: CsvTable,
   krds: ReadonlyArray<KRD>
-): string => {
-  const header = table.columns.map((c) => c.name);
-  const rows = krds
-    .filter((krd) => krd.type === table.kind)
-    .map((krd) => {
-      const leaves = leavesOf(krd);
-      return table.columns.map((column) => cellOf(column, leaves));
-    });
-  return formatRows([header, ...rows]);
-};
+): string =>
+  writeCsvRows(
+    table.columns,
+    krds.filter((krd) => krd.type === table.kind)
+  );

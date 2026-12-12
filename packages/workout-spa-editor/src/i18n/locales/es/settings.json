@@ -135,9 +135,9 @@
       "confirm": "Borrar todo",
       "cancel": "Cancelar"
     },
-    "activitiesCsv": "Exportar actividades a CSV",
-    "activitiesCsvHint": "Una fila por actividad con sus totales (fecha, deporte, duración, distancia, carga y similares), para abrirla en una hoja de cálculo. Las columnas están documentadas y no cambian.",
-    "activitiesCsvFailed": "No se pudieron exportar tus actividades; vuelve a intentarlo."
+    "csv": "Exportar a CSV",
+    "csvHint": "Un archivo CSV por tipo, en un ZIP: lo que planificaste, lo que hiciste, tus notas y tu salud, una fila por elemento con sus totales, para abrirlo en una hoja de cálculo. Las columnas están documentadas y no cambian.",
+    "csvFailed": "No se pudo exportar a CSV; vuelve a intentarlo."
   },
   "about": {
     "helpDocs": "Ayuda y documentación",
