@@ -5,8 +5,8 @@ import { csvExport } from "../../../application/take/csv/csv-export";
 import type { TakeFile } from "../../../application/take/take";
 import { useSnapshotSource } from "../../../contexts/sync-context";
 import { useToastContext } from "../../../contexts/ToastContext";
-import { downloadArchive } from "../../../hooks/bring/download-archive";
 import { useTranslate } from "../../../i18n/use-translate";
+import { downloadZip } from "../../../utils/download-zip";
 import { loadCsv } from "../../../utils/load-csv";
 
 /** An Export written but held until the athlete confirms its Loss notice. */
@@ -17,10 +17,7 @@ export type PendingCsv = {
 };
 
 const deliver = (files: ReadonlyArray<TakeFile>) =>
-  downloadArchive(
-    files,
-    `kaiord-csv-${new Date().toISOString().slice(0, 10)}.zip`
-  );
+  downloadZip(files, `kaiord-csv-${new Date().toISOString().slice(0, 10)}.zip`);
 
 /**
  * Exports every kind to CSV, one file per kind in one ZIP, through the

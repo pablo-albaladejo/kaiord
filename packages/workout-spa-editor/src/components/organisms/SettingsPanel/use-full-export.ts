@@ -4,8 +4,8 @@ import type { FullExportInput } from "../../../application/take/full-export";
 import { fullExport } from "../../../application/take/full-export";
 import { useSnapshotSource } from "../../../contexts/sync-context";
 import { useToastContext } from "../../../contexts/ToastContext";
-import { downloadArchive } from "../../../hooks/bring/download-archive";
 import { useTranslate } from "../../../i18n/use-translate";
+import { downloadZip } from "../../../utils/download-zip";
 
 export type FullExportSelection = Pick<FullExportInput, "kinds" | "range">;
 
@@ -30,7 +30,7 @@ export function useFullExport(): (
           port: snapshotPort,
           ...selection,
         });
-        await downloadArchive(files, zipName(new Date()));
+        await downloadZip(files, zipName(new Date()));
       } catch {
         toast.error(t("fullExport.failed"));
       }

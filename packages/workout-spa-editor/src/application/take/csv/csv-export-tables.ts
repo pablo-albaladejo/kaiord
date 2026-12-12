@@ -20,7 +20,6 @@ import {
 /** `@kaiord/csv`, handed in so the App loads it only when exporting. */
 export type CsvModule = typeof CsvSdk;
 
-export type { Row };
 
 /**
  * How one store table becomes one CSV file: its columns, the items a

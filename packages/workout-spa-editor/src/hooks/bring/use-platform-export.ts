@@ -6,9 +6,9 @@ import {
   type ConvertOnlyResult,
 } from "../../application/bring/convert-only";
 import type { PlatformExportReading } from "../../application/bring/platform-export-types";
+import { downloadZip } from "../../utils/download-zip";
 import { exportWorkout } from "../../utils/export-workout";
 import type { WorkoutFileFormat } from "../../utils/file-format-detector";
-import { downloadArchive } from "./download-archive";
 
 export type PlatformExportState =
   | { phase: "idle" }
@@ -54,7 +54,7 @@ export function usePlatformExport() {
     try {
       const result = await convertOnly(reading, format, { write });
       if (result.files.length > 0) {
-        await downloadArchive(result.files, `kaiord-convert-${format}.zip`);
+        await downloadZip(result.files, `kaiord-convert-${format}.zip`);
       }
       setState({ phase: "converted", reading, result, format });
     } catch {

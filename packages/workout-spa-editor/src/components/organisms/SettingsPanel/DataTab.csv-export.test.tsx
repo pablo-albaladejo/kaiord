@@ -11,8 +11,8 @@ import { DataTab } from "./DataTab";
 
 const download = vi.hoisted(() => vi.fn());
 
-vi.mock("../../../hooks/bring/download-archive", () => ({
-  downloadArchive: download,
+vi.mock("../../../utils/download-zip", () => ({
+  downloadZip: download,
 }));
 
 const P = "p-1";
