@@ -31,6 +31,7 @@ export const zwiftWriter: TextWriter = createZwiftWriter();
 
 export { createFastXmlZwiftReader, createFastXmlZwiftWriter };
 export { createXsdZwiftValidator, createZwiftValidator };
+export { zwiftLossReporter } from "./adapters/zwift-loss-reporter";
 export type {
   ZwiftValidationError,
   ZwiftValidationResult,
