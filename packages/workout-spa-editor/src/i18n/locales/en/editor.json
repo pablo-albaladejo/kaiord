@@ -373,7 +373,6 @@
     "converted": "Files converted to {{to}} and downloaded as one ZIP: {{count}}. Nothing was kept in the browser.",
     "notConvertedHeading": "Items {{to}} cannot hold: {{count}}",
     "chooseWhere": "3. Convert only or Import",
-    "chooseWhereHint": "Convert only downloads the converted files and keeps nothing in the browser. Import keeps every item on this device, each on its Day; importing the same export again adds nothing twice.",
     "import": "Import",
     "importing": "Importing {{done}} of {{total}}…",
     "imported": "Kept on your device, each on its Day: {{count}}",

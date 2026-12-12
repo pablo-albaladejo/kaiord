@@ -38,7 +38,6 @@ export function PlatformExportChoice({
       <h2 className="m-0 text-sm font-semibold text-ink-strong">
         {t("bring.chooseWhere")}
       </h2>
-      <p className="m-0 text-sm text-ink-muted">{t("bring.chooseWhereHint")}</p>
       <PlatformExportConvert
         initialTarget={initialTarget}
         busy={converting}

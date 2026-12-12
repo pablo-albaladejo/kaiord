@@ -373,7 +373,6 @@
     "converted": "Archivos convertidos a {{to}} y descargados en un solo ZIP: {{count}}. No se ha guardado nada en el navegador.",
     "notConvertedHeading": "Elementos que {{to}} no admite: {{count}}",
     "chooseWhere": "3. Solo convertir o Importar",
-    "chooseWhereHint": "Solo convertir descarga los archivos convertidos y no guarda nada en el navegador. Importar guarda cada elemento en este dispositivo, cada uno en su día; importar otra vez la misma exportación no duplica nada.",
     "import": "Importar",
     "importing": "Importando {{done}} de {{total}}…",
     "imported": "Guardados en tu dispositivo, cada uno en su día: {{count}}",
