@@ -18,9 +18,9 @@ export type FullExportInput = {
   now?: () => Date;
 };
 
-/** Identifies the archive layout; bumped only when that layout changes. */
-const FULL_EXPORT_ARCHIVE = "kaiord-full-export";
-const FULL_EXPORT_ARCHIVE_VERSION = 1;
+/** Identifies the Full export layout; bumped only when that layout changes. */
+const FULL_EXPORT_LAYOUT = "kaiord-full-export";
+const FULL_EXPORT_LAYOUT_VERSION = 1;
 
 const encode = (value: unknown) =>
   new TextEncoder().encode(JSON.stringify(value, null, 2));
@@ -36,7 +36,7 @@ const KRD_TARGET: TakeTarget = {
  * the whole range (or the chosen Days), targeting KRD. Rows with a KRD type
  * go out as KRD files stamped with the current format version; each table
  * also gets a records file holding its rows, with a pointer to the KRD file
- * in place of the `krd` field, so re-reading the archive yields the store.
+ * in place of the `krd` field, so re-reading the Full export yields the store.
  * Layout: `docs/full-export.md`.
  */
 export const fullExport = async ({
@@ -47,8 +47,8 @@ export const fullExport = async ({
 }: FullExportInput): Promise<TakeResult> => {
   const exportedAt = now().toISOString();
   const stamp = {
-    archive: FULL_EXPORT_ARCHIVE,
-    archiveVersion: FULL_EXPORT_ARCHIVE_VERSION,
+    fullExport: FULL_EXPORT_LAYOUT,
+    fullExportVersion: FULL_EXPORT_LAYOUT_VERSION,
     krdVersion: CURRENT_KRD_VERSION,
   };
   const tables = await port.transaction("r", () =>

@@ -1413,7 +1413,7 @@
         },
         {
           "test": "packages/workout-spa-editor/src/application/take/full-export.test.ts",
-          "title": "should lose nothing: re-reading the archive yields the athlete's store"
+          "title": "should lose nothing: re-reading the Full export yields the athlete's store"
         },
         {
           "test": "packages/workout-spa-editor/src/application/take/full-export-kinds.test.ts",
@@ -1481,7 +1481,7 @@
         },
         {
           "test": "packages/workout-spa-editor/src/application/take/full-export.test.ts",
-          "title": "should lose nothing: re-reading the archive yields the athlete's store"
+          "title": "should lose nothing: re-reading the Full export yields the athlete's store"
         },
         {
           "test": "packages/workout-spa-editor/src/application/take/full-export.test.ts",
@@ -1608,7 +1608,7 @@
       "proof": [
         {
           "test": "packages/workout-spa-editor/src/application/take/full-export.test.ts",
-          "title": "should lose nothing: re-reading the archive yields the athlete's store"
+          "title": "should lose nothing: re-reading the Full export yields the athlete's store"
         },
         {
           "test": "packages/workout-spa-editor/src/application/take/full-export.test.ts",
