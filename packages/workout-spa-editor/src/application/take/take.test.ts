@@ -2,7 +2,7 @@ import type { KRD } from "@kaiord/core";
 import { describe, expect, it } from "vitest";
 
 import { takeTargetFor } from "../../utils/take-targets";
-import { take } from "./take";
+import { take, takeMany } from "./take";
 
 const workout = (name: string, notes?: string): KRD => ({
   version: "1.0",
@@ -90,5 +90,55 @@ describe("take", () => {
     // Assert
     expect(result.files).toHaveLength(2);
     expect(summary(result.lossNotice.items)).toEqual([["step_notes", 2]]);
+  });
+});
+
+describe("takeMany", () => {
+  it("should write the whole selection into the files a multi-file target makes, with one Loss notice for every item", async () => {
+    // Arrange
+    const rows = [
+      { table: "notes", text: "Felt strong", mood: 4 },
+      { table: "notes", text: "Tired", mood: 2 },
+      { table: "labs", text: "Ferritin" },
+    ];
+    const target = {
+      writeAll: async (selection: ReadonlyArray<(typeof rows)[number]>) =>
+        ["notes", "labs", "empty"].map((table) => ({
+          name: `${table}.csv`,
+          bytes: new TextEncoder().encode(
+            selection
+              .filter((row) => row.table === table)
+              .map((row) => row.text)
+              .join("\n")
+          ),
+        })),
+      reportLosses: (row: (typeof rows)[number]) => ({
+        items:
+          row.mood === undefined
+            ? []
+            : [
+                {
+                  what: "record_fields" as const,
+                  count: 1,
+                  reasons: ["no mood column"],
+                  fields: ["mood"],
+                },
+              ],
+      }),
+    };
+
+    // Act
+    const result = await takeMany(rows, target);
+
+    // Assert
+    expect(result.files.map((f) => f.name)).toEqual([
+      "notes.csv",
+      "labs.csv",
+      "empty.csv",
+    ]);
+    expect(new TextDecoder().decode(result.files[0]?.bytes)).toBe(
+      "Felt strong\nTired"
+    );
+    expect(summary(result.lossNotice.items)).toEqual([["record_fields", 2]]);
   });
 });

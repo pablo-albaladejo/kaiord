@@ -6,6 +6,17 @@ export type TakeTarget = {
   reportLosses: LossReporter;
 };
 
+/**
+ * A format that writes a whole selection at once, into files of its own
+ * making (one CSV per store table), and states what it drops of each item.
+ */
+export type MultiFileTakeTarget<Item> = {
+  writeAll: (
+    selection: ReadonlyArray<Item>
+  ) => Promise<ReadonlyArray<TakeFile>>;
+  reportLosses: (item: Item) => LossReport;
+};
+
 /** One item of a selection and the name of the file it becomes. */
 export type TakeItem = { krd: KRD; fileName: string };
 
@@ -37,10 +48,24 @@ export const addUp = (reports: ReadonlyArray<LossReport>): LossReport => {
   return { items: [...byKind.values()] };
 };
 
+/**
+ * Takes a selection to a format: its files, and the Loss notice that says,
+ * per concept, what the format drops of them all. The caller shows the
+ * notice when it has items and hands the files over only once the athlete
+ * confirms; KRD always yields an empty notice.
+ */
+export const takeMany = async <Item>(
+  selection: ReadonlyArray<Item>,
+  target: MultiFileTakeTarget<Item>
+): Promise<TakeResult> => ({
+  files: await target.writeAll(selection),
+  lossNotice: addUp(selection.map(target.reportLosses)),
+});
+
 const writeFiles = async (
   selection: ReadonlyArray<TakeItem>,
   target: TakeTarget
-): Promise<Array<TakeFile>> => {
+): Promise<ReadonlyArray<TakeFile>> => {
   const files: Array<TakeFile> = [];
   for (const { krd, fileName } of selection) {
     files.push({ name: fileName, bytes: await target.write(krd) });
@@ -48,19 +73,12 @@ const writeFiles = async (
   return files;
 };
 
-/**
- * Takes a selection to a format: every item written to its file, and the
- * Loss notice that says, per concept, what the format drops of them all.
- * The caller shows the notice when it has items and hands the files over
- * only once the athlete confirms; KRD always yields an empty notice.
- */
-export const take = async (
+/** Takes a selection to a format that writes one file per item. */
+export const take = (
   selection: ReadonlyArray<TakeItem>,
   target: TakeTarget
-): Promise<TakeResult> => {
-  const files = await writeFiles(selection, target);
-  const lossNotice = addUp(
-    selection.map(({ krd }) => target.reportLosses(krd))
-  );
-  return { files, lossNotice };
-};
+): Promise<TakeResult> =>
+  takeMany(selection, {
+    writeAll: (items) => writeFiles(items, target),
+    reportLosses: ({ krd }) => target.reportLosses(krd),
+  });
