@@ -34,6 +34,12 @@ describe("check-retired-terms", () => {
       "The Kaiord platform for athletes.",
       "Kaiord is an open fitness platform.",
       "La plataforma de Kaiord.",
+      "KRD, the SDK's internal canonical model.",
+      "KRD is an internal model.",
+      "KRD, el modelo interno del SDK.",
+      "Kaiord, a fitness data aggregator.",
+      "Kaiord, un agregador de datos.",
+      "A developer-first SDK.",
     ];
 
     // Act
