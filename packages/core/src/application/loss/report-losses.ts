@@ -24,8 +24,7 @@ const sportLoss = (
   contract: RoundTripContract
 ): Array<LossFinding> => {
   const { carried, reason } = contract.sports;
-  const sport = workout.sport as string;
-  if (carried === "all" || carried.includes(sport as never)) return [];
+  if (carried === "all" || carried.some((s) => s === workout.sport)) return [];
   const fields = ["metadata.sport", "extensions.structured_workout.sport"];
   return [{ what: "sport", reason, fields }];
 };
