@@ -92,7 +92,10 @@ describe("createInThreadPlatformExportReader", () => {
   it("should report a damaged ZIP as one unreadable file", async () => {
     // Arrange
     const reader = createInThreadPlatformExportReader();
-    const damaged = asFile("export.zip", new TextEncoder().encode("PK\u0003\u0004 cut short"));
+    const damaged = asFile(
+      "export.zip",
+      new TextEncoder().encode("PK\u0003\u0004 cut short")
+    );
 
     // Act
     const reading = await reader.read([damaged]);
