@@ -1,6 +1,21 @@
 import { CURRENT_KRD_VERSION, type KRD } from "@kaiord/core";
+import type { z } from "zod";
 
-import type { ActivityRecord } from "../../types/activity-record";
+import { activityRecordSchema } from "../../types/activity-record";
+
+/** What an Activity's KRD is built from: its summary, and its KRD if any. */
+const activitySummarySchema = activityRecordSchema.pick({
+  date: true,
+  sport: true,
+  durationSeconds: true,
+  distanceMeters: true,
+  avgHeartRate: true,
+  totalCalories: true,
+});
+
+type ActivitySummary = z.infer<typeof activitySummarySchema> & {
+  krd: KRD | null;
+};
 
 /**
  * The KRD an Activity is taken as: its recorded KRD when it has one,
@@ -8,7 +23,7 @@ import type { ActivityRecord } from "../../types/activity-record";
  * pull with no recorded detail). Such a summary has a Day but no time, so
  * its session starts at that Day's midnight UTC.
  */
-export const activityKrd = (record: ActivityRecord): KRD => {
+const activityKrd = (record: ActivitySummary): KRD => {
   if (record.krd) return record.krd;
   const startTime = `${record.date}T00:00:00.000Z`;
   const session =
@@ -28,4 +43,17 @@ export const activityKrd = (record: ActivityRecord): KRD => {
     metadata: { created: startTime, sport: record.sport },
     ...(session ? { sessions: [session] } : {}),
   };
+};
+
+/**
+ * The KRD a stored Activity row is taken as: the `krd` it keeps, as it is,
+ * else one built from its summary, else nothing.
+ */
+export const storedActivityKrd = (row: object): unknown => {
+  const stored = "krd" in row ? row.krd : undefined;
+  if (stored) return stored;
+  const summary = activitySummarySchema.safeParse(row);
+  return summary.success
+    ? activityKrd({ ...summary.data, krd: null })
+    : undefined;
 };

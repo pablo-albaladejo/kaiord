@@ -1,8 +1,7 @@
 import type { KRD, LossReport, LossReporter } from "@kaiord/core";
 import type * as CsvSdk from "@kaiord/csv";
 
-import type { ActivityRecord } from "../../../types/activity-record";
-import { activityKrd } from "../activity-krd";
+import { storedActivityKrd } from "../activity-krd";
 import { toKrdDocument } from "../full-export-krd";
 import { col } from "./csv-column";
 import { HEALTH_CSV_COLUMNS } from "./csv-health-columns";
@@ -39,7 +38,7 @@ const comments = (row: Row): Array<Row> =>
   }));
 
 const activity = (row: Row): Array<Row> => [
-  { ...row, krd: activityKrd(row as unknown as ActivityRecord) as KRD },
+  { ...row, krd: storedActivityKrd(row) },
 ];
 
 /** Every store table's CSV file, by table name. */
