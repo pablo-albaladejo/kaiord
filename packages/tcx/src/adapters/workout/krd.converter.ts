@@ -1,5 +1,5 @@
 import type { KRD, Logger } from "@kaiord/core";
-import { createTcxParsingError } from "@kaiord/core";
+import { createTcxParsingError, CURRENT_KRD_VERSION } from "@kaiord/core";
 
 import { extractKaiordMetadata } from "./metadata-extractor";
 import { convertTcxWorkout } from "./workout.converter";
@@ -58,7 +58,7 @@ export const convertTcxToKRD = (
   const metadata = extractKaiordMetadata(trainingCenterDatabase, workout);
 
   const krd: KRD = {
-    version: "1.0",
+    version: CURRENT_KRD_VERSION,
     type: "structured_workout",
     metadata,
     extensions: {

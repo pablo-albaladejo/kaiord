@@ -1,5 +1,5 @@
 import type { KRD } from "@kaiord/core";
-import { TcxParsingError } from "@kaiord/core";
+import { CURRENT_KRD_VERSION, TcxParsingError } from "@kaiord/core";
 import { createMockLogger } from "@kaiord/core/test-utils";
 import { describe, expect, it, vi } from "vitest";
 
@@ -45,7 +45,7 @@ describe("createFastXmlTcxReader", () => {
 
       // Assert
       expect(result).toBeDefined();
-      expect(result.version).toBe("1.0");
+      expect(result.version).toBe(CURRENT_KRD_VERSION);
       expect(result.type).toBe("structured_workout");
       expect(result.metadata.sport).toBe("running");
       expect(result.extensions?.structured_workout).toBeDefined();

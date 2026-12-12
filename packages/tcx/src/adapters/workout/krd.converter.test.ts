@@ -1,4 +1,5 @@
 import type { Logger } from "@kaiord/core";
+import { CURRENT_KRD_VERSION } from "@kaiord/core";
 import { describe, expect, it, vi } from "vitest";
 
 import { convertTcxToKRD } from "./krd.converter";
@@ -35,7 +36,7 @@ describe("convertTcxToKRD", () => {
     const result = convertTcxToKRD(tcxData, logger);
 
     // Assert
-    expect(result.version).toBe("1.0");
+    expect(result.version).toBe(CURRENT_KRD_VERSION);
     expect(result.type).toBe("structured_workout");
     expect(result.metadata.sport).toBe("running");
     expect(result.extensions?.structured_workout).toBeDefined();
