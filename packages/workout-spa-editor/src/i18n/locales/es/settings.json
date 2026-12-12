@@ -322,5 +322,22 @@
     "picked": "{{name}} decide {{type}}; las demás se usan los días en que no tenga nada.",
     "keepsAll": "Kaiord guarda {{type}} de todas las fuentes a la vez.",
     "stalled": "No se está leyendo nada de {{type}}: la fuente que elegiste está apagada. Elige otra, o Automático."
+  },
+  "fullExport": {
+    "title": "Exportación completa",
+    "action": "Exportación completa",
+    "hint": "Saca todo lo que Kaiord guarda de ti como KRD en un único archivo ZIP: lo que planificaste, lo que hiciste, tus notas y tu salud. No pierde nada.",
+    "choose": "Elegir tipos y días",
+    "kindsLabel": "Tipos que sacar",
+    "kinds": {
+      "planned": "Planificado",
+      "done": "Hecho",
+      "notes": "Notas",
+      "health": "Salud"
+    },
+    "from": "Desde",
+    "to": "Hasta",
+    "exportSelection": "Exportar selección",
+    "failed": "No se pudo hacer la exportación completa. Inténtalo de nuevo."
   }
 }

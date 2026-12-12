@@ -5,6 +5,11 @@
       "intro": true
     },
     {
+      "file": "packages/docs/formats/krd.md",
+      "intro": true,
+      "sections": ["Format versions"]
+    },
+    {
       "file": "packages/docs/guide/getting-started.md",
       "intro": true
     },
@@ -28,8 +33,8 @@
       "text": "One model. Four formats.",
       "proof": [
         {
-          "file": "docs/adr/0001-krd-as-internal-canonical-model.md",
-          "contains": "KRD is an internal model."
+          "file": "docs/adr/0005-krd-is-a-public-versioned-standard.md",
+          "contains": "it becomes a public standard with a published specification, a JSON Schema and a format version of its own"
         },
         {
           "test": "packages/core/src/application/from-format.test.ts",
@@ -59,7 +64,7 @@
     },
     {
       "id": "docs.home.lead",
-      "text": "The Kaiord SDK reads, validates and converts FIT, TCX, ZWO and Garmin Connect workouts in TypeScript, through KRD, its internal canonical model.",
+      "text": "The Kaiord SDK reads, validates and converts FIT, TCX, ZWO and Garmin Connect workouts in TypeScript, through KRD, a public, versioned standard.",
       "proof": [
         {
           "file": "packages/fit/package.json",
@@ -94,12 +99,16 @@
           "title": "should convert a FIT workout to TCX with the published entry points"
         },
         {
-          "file": "docs/adr/0001-krd-as-internal-canonical-model.md",
-          "contains": "KRD is an internal model."
+          "file": "docs/adr/0005-krd-is-a-public-versioned-standard.md",
+          "contains": "it becomes a public standard with a published specification, a JSON Schema and a format version of its own"
         },
         {
           "test": "packages/core/src/application/from-format.test.ts",
           "title": "should propagate reader errors"
+        },
+        {
+          "test": "packages/docs/scripts/publish-krd-schemas.test.mjs",
+          "title": "should publish the JSON Schema of every frozen KRD format version"
         }
       ]
     },
@@ -195,8 +204,8 @@
           "title": "should convert a FIT workout to TCX with the published entry points"
         },
         {
-          "file": "docs/adr/0001-krd-as-internal-canonical-model.md",
-          "contains": "KRD is an internal model."
+          "file": "docs/adr/0005-krd-is-a-public-versioned-standard.md",
+          "contains": "it becomes a public standard with a published specification, a JSON Schema and a format version of its own"
         },
         {
           "test": "packages/core/src/application/from-format.test.ts",
@@ -483,7 +492,7 @@
     },
     {
       "id": "llms.sdk",
-      "text": "The Kaiord SDK converts workout files between FIT, TCX, ZWO and GCN (Garmin Connect) through KRD, the SDK's internal canonical model.",
+      "text": "The Kaiord SDK converts workout files between FIT, TCX, ZWO and GCN (Garmin Connect) through KRD, a public, versioned standard.",
       "proof": [
         {
           "file": "packages/fit/package.json",
@@ -506,12 +515,16 @@
           "title": "should list four formats besides KRD, the SDK's internal model"
         },
         {
-          "file": "docs/adr/0001-krd-as-internal-canonical-model.md",
-          "contains": "KRD is an internal model."
+          "file": "docs/adr/0005-krd-is-a-public-versioned-standard.md",
+          "contains": "it becomes a public standard with a published specification, a JSON Schema and a format version of its own"
         },
         {
           "test": "packages/core/src/application/from-format.test.ts",
           "title": "should propagate reader errors"
+        },
+        {
+          "test": "packages/docs/scripts/publish-krd-schemas.test.mjs",
+          "title": "should publish the JSON Schema of every frozen KRD format version"
         }
       ]
     },
@@ -759,11 +772,11 @@
     },
     {
       "id": "llms.krd",
-      "text": "[KRD format](https://kaiord.com/docs/formats/krd.md): the SDK's internal canonical model, which every conversion goes through",
+      "text": "[KRD format](https://kaiord.com/docs/formats/krd.md): the public, versioned standard every conversion goes through, with a JSON Schema for each format version",
       "proof": [
         {
-          "file": "docs/adr/0001-krd-as-internal-canonical-model.md",
-          "contains": "KRD is an internal model."
+          "file": "docs/adr/0005-krd-is-a-public-versioned-standard.md",
+          "contains": "it becomes a public standard with a published specification, a JSON Schema and a format version of its own"
         },
         {
           "test": "packages/core/src/application/from-format.test.ts",
@@ -776,6 +789,10 @@
         {
           "test": "packages/core/src/application/to-format.test.ts",
           "title": "should convert validated KRD to text output"
+        },
+        {
+          "test": "packages/docs/scripts/publish-krd-schemas.test.mjs",
+          "title": "should publish the JSON Schema of every frozen KRD format version"
         }
       ]
     },
@@ -1276,6 +1293,180 @@
         {
           "test": "packages/garmin/src/adapters/round-trip/round-trip-contract.test.ts",
           "title": "should refuse to write a recorded activity, which no GCN Round-trip covers"
+        }
+      ]
+    },
+    {
+      "id": "docs.krd.h1",
+      "text": "The KRD standard",
+      "kind": "label"
+    },
+    {
+      "id": "docs.krd.public-standard",
+      "text": "**KRD** (Kaiord Representation Definition) is a public, versioned standard for training and health data: a JSON format with a published specification and a JSON Schema for each format version.",
+      "proof": [
+        {
+          "file": "docs/adr/0005-krd-is-a-public-versioned-standard.md",
+          "contains": "it becomes a public standard with a published specification, a JSON Schema and a format version of its own"
+        },
+        {
+          "test": "packages/docs/scripts/publish-krd-schemas.test.mjs",
+          "title": "should publish the JSON Schema of every frozen KRD format version"
+        },
+        {
+          "test": "packages/docs/scripts/publish-krd-schemas.test.mjs",
+          "title": "should give each published KRD schema the address it is served from"
+        },
+        {
+          "test": "packages/docs/scripts/publish-krd-schemas.test.mjs",
+          "title": "should keep a specification page for every published KRD format version"
+        }
+      ]
+    },
+    {
+      "id": "docs.krd.reference-implementation",
+      "text": "Kaiord is its reference implementation: every format adapter converts to and from KRD, and every KRD file Kaiord writes declares the current format version.",
+      "proof": [
+        {
+          "file": "docs/adr/0005-krd-is-a-public-versioned-standard.md",
+          "contains": "Kaiord is the reference implementation"
+        },
+        {
+          "test": "packages/core/src/application/from-format.test.ts",
+          "title": "should propagate reader errors"
+        },
+        {
+          "test": "packages/core/src/application/to-format.test.ts",
+          "title": "should convert validated KRD to text output"
+        },
+        {
+          "file": "packages/core/src/domain/schemas/krd/format-version.ts",
+          "contains": "The format version every KRD the SDK writes is stamped with."
+        },
+        {
+          "test": "packages/core/src/domain/converters/workout-to-krd.converter.test.ts",
+          "title": "should create valid KRD from raw workout JSON"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/store/workout-actions.test.ts",
+          "title": "should stamp the new workout with the current KRD format version"
+        }
+      ]
+    },
+    {
+      "id": "docs.krd.mime",
+      "text": "**MIME type**: `application/vnd.kaiord+json`",
+      "proof": [
+        {
+          "file": "packages/workout-spa-editor/src/utils/save-workout.helpers.ts",
+          "contains": "type: \"application/vnd.kaiord+json\""
+        }
+      ]
+    },
+    {
+      "id": "docs.krd.versions.header",
+      "text": "| Version | Status | Specification | JSON Schema |",
+      "kind": "label"
+    },
+    {
+      "id": "docs.krd.versions.2-0",
+      "text": "| 2.0 | Current | [KRD 2.0](/formats/krd/2.0/) | [krd.json](https://kaiord.com/docs/schema/krd/2.0/krd.json) |",
+      "proof": [
+        {
+          "file": "packages/core/src/domain/schemas/krd/format-version.ts",
+          "contains": "export const CURRENT_KRD_VERSION = \"2.0\";"
+        },
+        {
+          "test": "packages/docs/scripts/publish-krd-schemas.test.mjs",
+          "title": "should publish the JSON Schema of every frozen KRD format version"
+        },
+        {
+          "test": "packages/docs/scripts/publish-krd-schemas.test.mjs",
+          "title": "should give each published KRD schema the address it is served from"
+        },
+        {
+          "test": "packages/docs/scripts/publish-krd-schemas.test.mjs",
+          "title": "should keep a specification page for every published KRD format version"
+        }
+      ]
+    },
+    {
+      "id": "docs.krd.versions.1-0",
+      "text": "| 1.0 | Read | [KRD 1.0](/formats/krd/1.0/) | [krd.json](https://kaiord.com/docs/schema/krd/1.0/krd.json) |",
+      "proof": [
+        {
+          "file": "packages/core/src/domain/schemas/krd/format-version.ts",
+          "contains": "PUBLISHED_KRD_VERSIONS = [\"1.0\", CURRENT_KRD_VERSION]"
+        },
+        {
+          "test": "packages/docs/scripts/publish-krd-schemas.test.mjs",
+          "title": "should publish the JSON Schema of every frozen KRD format version"
+        },
+        {
+          "test": "packages/docs/scripts/publish-krd-schemas.test.mjs",
+          "title": "should give each published KRD schema the address it is served from"
+        },
+        {
+          "test": "packages/docs/scripts/publish-krd-schemas.test.mjs",
+          "title": "should keep a specification page for every published KRD format version"
+        },
+        {
+          "test": "packages/core/src/domain/validation/upcast-krd.test.ts",
+          "title": "should read a 1.0 document as a 2.0 document with the same content"
+        }
+      ]
+    },
+    {
+      "id": "docs.krd.version-field",
+      "text": "The `version` field of a KRD document is its format version, independent of the version of any Kaiord package.",
+      "proof": [
+        {
+          "file": "packages/core/src/domain/schemas/krd/format-version.ts",
+          "contains": "independent of any package's semver"
+        },
+        {
+          "test": "packages/core/src/domain/validation/krd-compatibility.test.ts",
+          "title": "should keep fixtures only for published versions"
+        }
+      ]
+    },
+    {
+      "id": "docs.krd.older-stays-readable",
+      "text": "An older KRD file stays readable: every published format version keeps its frozen JSON Schema and a fixture of every type, and Kaiord upcasts a file of any published version to the current one when it reads it, without rewriting the file.",
+      "proof": [
+        {
+          "test": "packages/core/src/domain/validation/krd-compatibility.test.ts",
+          "title": "should keep a frozen schema and a fixture per KRD type for every published version"
+        },
+        {
+          "test": "packages/core/src/domain/validation/krd-compatibility.test.ts",
+          "title": "should read a fixture of every published format version as valid current KRD"
+        },
+        {
+          "test": "packages/core/src/domain/validation/upcast-krd.test.ts",
+          "title": "should read a 1.0 document as a 2.0 document with the same content"
+        },
+        {
+          "test": "packages/core/src/domain/validation/upcast-krd.test.ts",
+          "title": "should never mutate the document it reads"
+        }
+      ]
+    },
+    {
+      "id": "docs.krd.new-version-policy",
+      "text": "A change to what KRD accepts is published as a new format version beside the older ones: a new minor version when every older file stays valid, a new major version otherwise. The schema of a published version is never edited.",
+      "proof": [
+        {
+          "file": "packages/core/schema/AGENTS.md",
+          "contains": "a new minor (`2.1`) when every older document stays valid, a new major (`3.0`) otherwise"
+        },
+        {
+          "test": "packages/core/src/domain/validation/krd-compatibility.test.ts",
+          "title": "should keep a frozen schema and a fixture per KRD type for every published version"
+        },
+        {
+          "test": "packages/docs/scripts/publish-krd-schemas.test.mjs",
+          "title": "should publish each frozen KRD schema unchanged apart from its address"
         }
       ]
     }

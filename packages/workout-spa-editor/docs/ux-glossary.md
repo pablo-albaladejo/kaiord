@@ -44,6 +44,7 @@ The trace and reflection that motivate this glossary live in
 | **Trace**            | What one run of the assistant did; Spanish "Traza"                                                                                                   |
 | **Feature**          | A part turned on in Settings, Features; Spanish "Función"                                                                                            |
 | **Platform export**  | A Platform's ZIP or folder of an athlete's FIT, TCX, ZWO files                                                                                       |
+| **Full export**      | Everything Kaiord holds for the athlete taken out at once as KRD in one ZIP; never a Loss notice. Spanish "Exportación completa"                     |
 
 The code and internal docs call a Feature a Capability; the athlete never
 reads "Capability" or "Capacidad" (`pnpm lint:retired-terms`).
