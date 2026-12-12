@@ -1,7 +1,4 @@
-import type { KRD, KRDRecord, LossKind } from "@kaiord/core";
-
-/** One value, sample or item GPX drops, before findings are grouped. */
-export type GpxLossFinding = { what: LossKind; reason: string; field: string };
+import type { KRD, KRDRecord, LossFinding, LossKind } from "@kaiord/core";
 
 /** What a GPX track point holds of a sample; the rest of it is dropped. */
 const CARRIED_IN_POINT = new Set(["timestamp", "position", "altitude"]);
@@ -19,11 +16,11 @@ const REASON = {
   extensions: "GPX holds the track, not KRD extensions",
 } as const;
 
-const finding = (what: LossKind, reason: string, field: string) => ({
-  what,
-  reason,
-  field,
-});
+const finding = (
+  what: LossKind,
+  reason: string,
+  field: string
+): LossFinding => ({ what, reason, fields: [field] });
 
 const recordFindings = (record: KRDRecord, index: number) =>
   record.position === undefined
@@ -41,7 +38,7 @@ const eachOf = (
   items: ReadonlyArray<unknown> = []
 ) => items.map((_, index) => finding(what, reason, `${path}.${index}`));
 
-const metadataFindings = ({ metadata }: KRD): Array<GpxLossFinding> => [
+const metadataFindings = ({ metadata }: KRD): Array<LossFinding> => [
   ...(metadata.subSport
     ? [finding("sub_sport", REASON.subSport, "metadata.subSport")]
     : []),
@@ -56,7 +53,7 @@ const metadataFindings = ({ metadata }: KRD): Array<GpxLossFinding> => [
  * sport (as the track's `type`); all else is a finding, in the order a Loss
  * notice lists it.
  */
-export const gpxLossFindings = (krd: KRD): Array<GpxLossFinding> => [
+export const gpxLossFindings = (krd: KRD): Array<LossFinding> => [
   ...metadataFindings(krd),
   ...eachOf("activity_totals", REASON.totals, "sessions", krd.sessions),
   ...eachOf("laps", REASON.laps, "laps", krd.laps),

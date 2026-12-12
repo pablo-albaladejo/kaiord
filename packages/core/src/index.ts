@@ -278,6 +278,10 @@ export type { ComputePeriodizedTargetInput } from "./application/energy/periodiz
 export { computePeriodizedTarget } from "./application/energy/periodized-target";
 
 // Round-Trip Validation
+export {
+  groupFindings,
+  type LossFinding,
+} from "./application/loss/loss-finding";
 export { reportLosses } from "./application/loss/report-losses";
 export { compareKRDs } from "./application/round-trip/compare-krds";
 export { DECLARED_TOLERANCES } from "./application/round-trip/contract/declared-tolerances";
