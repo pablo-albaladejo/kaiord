@@ -46,3 +46,4 @@ export const createGarminWriter = (
 
 export const garminReader: TextReader = createGarminReader();
 export const garminWriter: TextWriter = createGarminWriter();
+export { garminLossReporter } from "./adapters/garmin-loss-reporter";
