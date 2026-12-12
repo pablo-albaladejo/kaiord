@@ -1,6 +1,6 @@
 import type { Logger } from "@kaiord/core";
 import type { KRD } from "@kaiord/core";
-import { fileTypeSchema } from "@kaiord/core";
+import { CURRENT_KRD_VERSION, fileTypeSchema } from "@kaiord/core";
 
 import { extractFitExtensions } from "../extensions/extensions.extractor";
 import { mapMetadata } from "../metadata/metadata.mapper";
@@ -8,8 +8,6 @@ import { fitMessageKeySchema } from "../schemas/fit-message-keys";
 import type { FitMessages } from "../shared/types";
 import { mapWorkout } from "../workout/workout.mapper";
 import { validateMessages } from "./messages.validator";
-
-const KRD_VERSION = "1.0" as const;
 
 /**
  * Maps workout file to KRD format.
@@ -30,7 +28,7 @@ export const mapWorkoutFileToKRD = (
   const fitExtensions = extractFitExtensions(messages, logger);
 
   return {
-    version: KRD_VERSION,
+    version: CURRENT_KRD_VERSION,
     type: fileTypeSchema.enum.structured_workout,
     metadata,
     extensions: { structured_workout: workout, fit: fitExtensions },

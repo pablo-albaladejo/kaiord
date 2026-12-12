@@ -1,0 +1,20 @@
+{
+  "version": "2.0",
+  "type": "hrv_summary",
+  "metadata": {
+    "created": "2026-01-08T06:00:00.000Z",
+    "manufacturer": "kaiord"
+  },
+  "extensions": {
+    "health": {
+      "hrv": {
+        "kind": "hrv",
+        "version": "2.0",
+        "measuredAt": "2026-01-08T06:00:00.000Z",
+        "rMSSD": 48.0,
+        "measurementWindow": "overnight",
+        "score": 70
+      }
+    }
+  }
+}

@@ -1,5 +1,5 @@
 import type { KRD, Logger } from "@kaiord/core";
-import { fileTypeSchema } from "@kaiord/core";
+import { CURRENT_KRD_VERSION, fileTypeSchema } from "@kaiord/core";
 
 import { fitMessageKeySchema } from "../../schemas/fit-message-keys";
 import type { FitMessages } from "../../shared/types";
@@ -11,8 +11,6 @@ import {
   fitHrvValueSchema,
 } from "./fit-hrv.schema";
 import { mapFitHrvToKrd } from "./health-hrv.converter";
-
-const KRD_VERSION = "2.0" as const;
 
 const parseFirstSummary = (
   raw: unknown[],
@@ -65,7 +63,7 @@ export const convertFitToKrdHealthHrv = (
   const hrv = mapFitHrvToKrd(summary, firstValue);
 
   return {
-    version: KRD_VERSION,
+    version: CURRENT_KRD_VERSION,
     type: fileTypeSchema.enum.hrv_summary,
     metadata: buildHealthMetadata(fileId),
     extensions: hrv ? { health: { hrv } } : undefined,

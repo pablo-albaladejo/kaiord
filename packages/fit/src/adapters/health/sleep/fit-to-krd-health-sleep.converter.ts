@@ -1,5 +1,5 @@
 import type { KRD, Logger } from "@kaiord/core";
-import { fileTypeSchema } from "@kaiord/core";
+import { CURRENT_KRD_VERSION, fileTypeSchema } from "@kaiord/core";
 
 import { fitMessageKeySchema } from "../../schemas/fit-message-keys";
 import type { FitMessages } from "../../shared/types";
@@ -9,8 +9,6 @@ import {
   fitSleepLevelSchema,
 } from "./fit-sleep-level.schema";
 import { mapFitSleepLevelsToKrdSleep } from "./health-sleep.converter";
-
-const KRD_VERSION = "2.0" as const;
 
 const parseSleepLevels = (raw: unknown[], logger: Logger): FitSleepLevel[] => {
   const parsed: FitSleepLevel[] = [];
@@ -43,7 +41,7 @@ export const convertFitToKrdHealthSleep = (
   const sleep = mapFitSleepLevelsToKrdSleep(fitLevels);
 
   return {
-    version: KRD_VERSION,
+    version: CURRENT_KRD_VERSION,
     type: fileTypeSchema.enum.sleep_record,
     metadata: buildHealthMetadata(fileId),
     extensions: sleep ? { health: { sleep } } : undefined,

@@ -1,0 +1,41 @@
+{
+  "version": "2.0",
+  "type": "sleep_record",
+  "metadata": {
+    "created": "2026-01-08T07:00:00.000Z",
+    "manufacturer": "kaiord"
+  },
+  "extensions": {
+    "health": {
+      "sleep": {
+        "kind": "sleep",
+        "version": "2.0",
+        "startTime": "2026-01-07T23:00:00.000Z",
+        "endTime": "2026-01-08T07:00:00.000Z",
+        "totalDurationSeconds": 28800,
+        "stages": [
+          {
+            "stage": "light",
+            "startTime": "2026-01-07T23:00:00.000Z",
+            "durationSeconds": 10800
+          },
+          {
+            "stage": "deep",
+            "startTime": "2026-01-08T02:00:00.000Z",
+            "durationSeconds": 7200
+          },
+          {
+            "stage": "rem",
+            "startTime": "2026-01-08T04:00:00.000Z",
+            "durationSeconds": 7200
+          },
+          {
+            "stage": "awake",
+            "startTime": "2026-01-08T06:00:00.000Z",
+            "durationSeconds": 3600
+          }
+        ]
+      }
+    }
+  }
+}

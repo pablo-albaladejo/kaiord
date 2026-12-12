@@ -7,6 +7,7 @@
 import { readFileSync } from "fs";
 import { join } from "path";
 import type { KRD } from "../domain/schemas/krd";
+import { upcastKrd } from "../domain/validation/upcast-krd";
 
 /**
  * Base path to fixtures directory
@@ -34,21 +35,22 @@ export const loadFitFixture = (filename: string): Uint8Array => {
 };
 
 /**
- * Load a KRD file fixture as a parsed object
+ * Load a KRD file fixture as the SDK reads a KRD file: parsed, upcast to the
+ * current format version and validated. The file itself is never rewritten.
  *
  * @param filename - Name of the KRD file (e.g., "WorkoutIndividualSteps.krd")
- * @returns Parsed KRD object
+ * @returns KRD at the current format version
  *
  * @example
  * ```typescript
  * const krd = loadKrdFixture("WorkoutIndividualSteps.krd");
- * expect(krd.version).toBe("1.0");
+ * expect(krd.version).toBe(CURRENT_KRD_VERSION);
  * ```
  */
 export const loadKrdFixture = (filename: string): KRD => {
   const path = join(FIXTURES_DIR, "krd", filename);
   const json = readFileSync(path, "utf-8");
-  return JSON.parse(json) as KRD;
+  return upcastKrd(JSON.parse(json));
 };
 
 /**

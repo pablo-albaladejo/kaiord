@@ -1,5 +1,5 @@
 import type { KRD, Logger, Workout } from "@kaiord/core";
-import { createGarminParsingError } from "@kaiord/core";
+import { createGarminParsingError, CURRENT_KRD_VERSION } from "@kaiord/core";
 
 import { GARMIN_NAME_MAX } from "../constants";
 import { mapGarminSportToKrd } from "../mappers/sport.mapper";
@@ -48,7 +48,7 @@ export const convertGarminToKRD = (gcnString: string, logger: Logger): KRD => {
   }
 
   return {
-    version: "1.0",
+    version: CURRENT_KRD_VERSION,
     type: "structured_workout",
     metadata: { created, sport, manufacturer: "garmin-connect" },
     extensions,

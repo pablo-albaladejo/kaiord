@@ -269,6 +269,26 @@ export type Sport = z.infer<typeof sportSchema>;
 const result = sportSchema.safeParse(input);
 ```
 
+### KRD format versions
+
+The `version` field of a KRD document is the KRD format version. It is not a
+package version. Every format version that has shipped stays readable for
+good:
+
+- The current format version is declared once, as `CURRENT_KRD_VERSION` in
+  `packages/core/src/domain/schemas/krd/format-version.ts`. Writers stamp that
+  constant and never a string of their own.
+- Every published version has a frozen JSON Schema under
+  `packages/core/schema/krd/<version>/` and one synthetic fixture per KRD type
+  under `test-fixtures/krd/versions/<version>/`.
+- Reading an older file upcasts it in memory with `upcastKrd`. The file
+  itself is never rewritten.
+- `krd-compatibility.test.ts` reads every fixture of every published version.
+  If a change makes an older file unreadable, the build fails.
+
+Changing what `krdSchema` accepts means publishing a new format version. The
+steps are in [`packages/core/schema/AGENTS.md`](packages/core/schema/AGENTS.md#publishing-a-krd-format-version).
+
 ## Testing Requirements
 
 ### Test Coverage

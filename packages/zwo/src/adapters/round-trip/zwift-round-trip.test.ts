@@ -1,4 +1,4 @@
-import { createToleranceChecker } from "@kaiord/core";
+import { createToleranceChecker, CURRENT_KRD_VERSION } from "@kaiord/core";
 import { createMockLogger, loadZwoFixture } from "@kaiord/core/test-utils";
 import { describe, expect, it } from "vitest";
 
@@ -20,7 +20,7 @@ describe("Zwift Round-trip: WorkoutIndividualSteps.zwo", () => {
       const writer = createFastXmlZwiftWriter(logger, validator);
       const originalXml = loadZwoFixture("WorkoutIndividualSteps.zwo");
       const krd = await reader(originalXml);
-      expect(krd.version).toBe("1.0");
+      expect(krd.version).toBe(CURRENT_KRD_VERSION);
       expect(krd.type).toBe("structured_workout");
       expect(krd.metadata.sport).toBe("cycling");
       expect(krd.extensions?.structured_workout).toBeDefined();

@@ -6,6 +6,8 @@
 
 import { existsSync } from "fs";
 import { describe, expect, it } from "vitest";
+
+import { CURRENT_KRD_VERSION } from "../domain/schemas/krd/format-version";
 import {
   FIXTURE_NAMES,
   getFixturePath,
@@ -70,14 +72,14 @@ describe("loadFitFixture", () => {
 });
 
 describe("loadKrdFixture", () => {
-  it("should load a KRD fixture as a parsed structured-workout object", () => {
+  it("should load a 1.0 KRD fixture upcast to the current format version", () => {
     // Arrange
 
     // Act
     const krd = loadKrdFixture("WorkoutIndividualSteps.krd");
 
     // Assert
-    expect(krd.version).toBe("1.0");
+    expect(krd.version).toBe(CURRENT_KRD_VERSION);
     expect(krd.type).toBe("structured_workout");
     expect(krd.metadata).toBeDefined();
     expect(krd.extensions).toBeDefined();
@@ -92,7 +94,7 @@ describe("loadKrdFixture", () => {
 });
 
 describe("loadKrdFixtureRaw", () => {
-  it("should load a KRD fixture as a raw JSON string matching the parsed object", () => {
+  it("should load a KRD fixture as the raw file, before any upcast", () => {
     // Arrange
 
     // Act
@@ -101,7 +103,10 @@ describe("loadKrdFixtureRaw", () => {
 
     // Assert
     expect(typeof raw).toBe("string");
-    expect(JSON.parse(raw)).toStrictEqual(parsed);
+    expect(JSON.parse(raw).version).toBe("1.0");
+    expect({ ...JSON.parse(raw), version: CURRENT_KRD_VERSION }).toStrictEqual(
+      parsed
+    );
   });
 
   it("should throw error for non-existent KRD file", () => {
@@ -122,7 +127,7 @@ describe("loadFixturePair", () => {
       const { fit, krd } = loadFixturePair(name);
       expect(fit).toBeInstanceOf(Uint8Array);
       expect(fit.length).toBeGreaterThan(0);
-      expect(krd.version).toBe("1.0");
+      expect(krd.version).toBe(CURRENT_KRD_VERSION);
       expect(krd.type).toBe("structured_workout");
     }
   });

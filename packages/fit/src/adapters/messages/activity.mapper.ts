@@ -1,6 +1,6 @@
 import type { Logger } from "@kaiord/core";
 import type { KRD } from "@kaiord/core";
-import { fileTypeSchema } from "@kaiord/core";
+import { CURRENT_KRD_VERSION, fileTypeSchema } from "@kaiord/core";
 
 import { convertFitToKrdEvents } from "../event/fit-to-krd-event.converter";
 import { extractFitExtensions } from "../extensions/extensions.extractor";
@@ -10,8 +10,6 @@ import { convertFitToKrdRecords } from "../record/fit-to-krd-record.converter";
 import { fitMessageKeySchema } from "../schemas/fit-message-keys";
 import { convertFitToKrdSession } from "../session";
 import type { FitMessages } from "../shared/types";
-
-const KRD_VERSION = "1.0" as const;
 
 const buildKrdMetadata = (
   fileId: Record<string, unknown> | undefined,
@@ -76,7 +74,7 @@ export const mapActivityFileToKRD = (
   const fitExtensions = extractFitExtensions(messages, logger);
 
   return {
-    version: KRD_VERSION,
+    version: CURRENT_KRD_VERSION,
     type: fileTypeSchema.enum.recorded_activity,
     metadata: buildKrdMetadata(
       fileId as Record<string, unknown> | undefined,

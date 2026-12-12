@@ -1,0 +1,47 @@
+{
+  "version": "2.0",
+  "type": "course",
+  "metadata": {
+    "created": "2026-01-07T09:00:00.000Z",
+    "manufacturer": "kaiord",
+    "sport": "cycling"
+  },
+  "records": [
+    {
+      "timestamp": "2026-01-07T09:00:00.000Z",
+      "position": {
+        "lat": 40.0,
+        "lon": -3.0
+      },
+      "altitude": 650,
+      "distance": 0
+    },
+    {
+      "timestamp": "2026-01-07T09:01:00.000Z",
+      "position": {
+        "lat": 40.001,
+        "lon": -2.999
+      },
+      "altitude": 652,
+      "distance": 150
+    },
+    {
+      "timestamp": "2026-01-07T09:02:00.000Z",
+      "position": {
+        "lat": 40.002,
+        "lon": -2.998
+      },
+      "altitude": 654,
+      "distance": 300
+    },
+    {
+      "timestamp": "2026-01-07T09:03:00.000Z",
+      "position": {
+        "lat": 40.003,
+        "lon": -2.997
+      },
+      "altitude": 656,
+      "distance": 450
+    }
+  ]
+}

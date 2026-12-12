@@ -1,4 +1,5 @@
 import type { KRD, Logger } from "@kaiord/core";
+import { CURRENT_KRD_VERSION } from "@kaiord/core";
 
 import {
   extractIntervals,
@@ -85,7 +86,7 @@ export const convertZwiftToKRD = (
   }
 
   return {
-    version: "1.0",
+    version: CURRENT_KRD_VERSION,
     type: "structured_workout",
     metadata,
     extensions,
