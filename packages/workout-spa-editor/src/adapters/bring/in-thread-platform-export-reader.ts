@@ -1,3 +1,4 @@
+import { isJsonNotKrd } from "../../application/bring/json-not-krd";
 import type {
   PlatformExportEntry,
   PlatformExportReader,
@@ -7,6 +8,7 @@ import { readPlatformExport } from "../../application/bring/read-platform-export
 import { ImportError, importWorkout } from "../../utils/import-workout";
 
 const readFile = async (entry: PlatformExportEntry) => {
+  if (isJsonNotKrd(entry)) throw new UnreadableFileError("jsonNotKrd");
   try {
     return await importWorkout(new File([entry.bytes as BlobPart], entry.name));
   } catch (error) {
