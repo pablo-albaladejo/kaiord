@@ -19,3 +19,8 @@ export type BinaryWriter = (krd: KRD) => Promise<Uint8Array>;
  * Converts KRD to text output (e.g. TCX, ZWO, GPX).
  */
 export type TextWriter = (krd: KRD) => Promise<string>;
+
+/**
+ * Converts many KRDs to one text table (e.g. CSV), one row per item.
+ */
+export type TableWriter = (krds: ReadonlyArray<KRD>) => Promise<string>;
