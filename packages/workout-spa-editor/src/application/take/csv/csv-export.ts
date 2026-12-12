@@ -6,6 +6,7 @@ import {
   type DayRange,
   FULL_EXPORT_KINDS,
   FULL_EXPORT_TABLES,
+  type FullExportKind,
 } from "../full-export-kinds";
 import {
   addUp,
@@ -24,6 +25,8 @@ import type { Row } from "./csv-row-items";
 export type CsvExportInput = {
   port: SnapshotPort;
   csv: CsvModule;
+  /** Defaults to every kind. */
+  kinds?: ReadonlyArray<FullExportKind>;
   /** Inclusive local dates (YYYY-MM-DD); defaults to every Day. */
   range?: DayRange;
 };
@@ -58,7 +61,7 @@ const csvTarget = (
 };
 
 /**
- * Export to CSV for every kind with equal weight: what the athlete
+ * Export to CSV for every kind (or the chosen ones) with equal weight: what the athlete
  * planned, what they did, their notes and their health, one file per
  * store table, one row per item, through the Take use case. A table with
  * no items still gets its header. The Loss notice names what the files
@@ -67,15 +70,17 @@ const csvTarget = (
 export const csvExport = async ({
   port,
   csv,
+  kinds = FULL_EXPORT_KINDS,
   range,
 }: CsvExportInput): Promise<TakeResult> => {
+  const chosen = FULL_EXPORT_KINDS.filter((kind) => kinds.includes(kind));
   const stored = await port.transaction("r", () =>
-    readAthleteTables(port, FULL_EXPORT_KINDS, range)
+    readAthleteTables(port, chosen, range)
   );
   const tables = csvKindTables(csv);
-  const order = FULL_EXPORT_KINDS.flatMap((kind) =>
-    Object.keys(FULL_EXPORT_TABLES[kind])
-  ).filter((name) => name in tables);
+  const order = chosen
+    .flatMap((kind) => Object.keys(FULL_EXPORT_TABLES[kind]))
+    .filter((name) => name in tables);
   const rowsByTable = new Map(stored.map((t) => [t.table, t.rows]));
   const selection = order.flatMap((table) =>
     (rowsByTable.get(table) ?? [])

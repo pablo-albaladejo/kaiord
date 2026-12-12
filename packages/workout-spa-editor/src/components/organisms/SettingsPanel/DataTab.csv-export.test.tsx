@@ -52,6 +52,15 @@ const withSamples = () =>
     ],
   });
 
+const notesOverTwoMonths = () =>
+  port({
+    athleteNotes: [
+      { id: "n-1", profileId: P, date: "2026-01-09", text: "January" },
+      { id: "n-2", profileId: P, date: "2026-02-09", text: "February" },
+    ],
+    labReports: [{ date: "2026-01-10", labName: "Synthetic lab" }],
+  });
+
 const exportButton = () =>
   screen.findByRole("button", { name: "Export to CSV" });
 
@@ -100,5 +109,42 @@ describe("DataTab, Export to CSV", () => {
     expect(notice).toBe("CSV cannot carry: per-second samples (2).");
     expect(before).toBe(0);
     await waitFor(() => expect(download).toHaveBeenCalledTimes(1));
+  });
+
+  it("should export only the chosen kinds and Days to CSV", async () => {
+    // Arrange
+    download.mockClear();
+    renderWithProviders(<DataTab />, { snapshotPort: notesOverTwoMonths() });
+    await userEvent.click(
+      await screen.findByText("Choose kinds and Days for CSV")
+    );
+
+    // Act
+    await userEvent.click(screen.getByLabelText("Planned"));
+    await userEvent.click(screen.getByLabelText("Done"));
+    await userEvent.click(screen.getByLabelText("Health"));
+    await userEvent.type(screen.getByLabelText("From"), "2026-01-01");
+    await userEvent.type(screen.getByLabelText("To"), "2026-01-31");
+    await userEvent.click(
+      screen.getByRole("button", { name: "Export selection to CSV" })
+    );
+    const notice = await screen.findByText(/cannot carry/);
+    await userEvent.click(
+      screen.getByRole("button", { name: "Export anyway" })
+    );
+
+    // Assert
+    expect(notice).toBeTruthy();
+    await waitFor(() => expect(download).toHaveBeenCalledTimes(1));
+    const [files] = download.mock.calls[0] as [
+      Array<{ name: string; bytes: Uint8Array }>,
+    ];
+    expect(files.map((f) => f.name)).toEqual([
+      "athleteNotes.csv",
+      "coachingDayNotes.csv",
+    ]);
+    const notes = new TextDecoder().decode(files[0]?.bytes);
+    expect(notes).toContain("January");
+    expect(notes).not.toContain("February");
   });
 });

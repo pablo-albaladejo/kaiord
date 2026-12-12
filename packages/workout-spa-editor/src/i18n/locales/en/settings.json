@@ -137,7 +137,9 @@
     },
     "csv": "Export to CSV",
     "csvHint": "One CSV file per kind, in one ZIP: what you planned, what you did, your notes and your health, one row per item with its totals, to open in a spreadsheet. The columns are documented and stay stable.",
-    "csvFailed": "Could not export to CSV. Please retry."
+    "csvFailed": "Could not export to CSV. Please retry.",
+    "csvChoose": "Choose kinds and Days for CSV",
+    "csvExportSelection": "Export selection to CSV"
   },
   "about": {
     "helpDocs": "Help & docs",
