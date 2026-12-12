@@ -90,7 +90,7 @@ export const lossesOf = (
   }
   const { krd, ...rest } = item;
   const own = table.columns.filter(
-    (c) => c.sources.length > 0 && !c.sources[0].startsWith("krd.")
+    (c) => c.sources.length > 0 && !c.sources.some((s) => s.startsWith("krd."))
   );
   const krdReport = krd ? table.krdLosses(krd as KRD) : NONE;
   return own.length === 0

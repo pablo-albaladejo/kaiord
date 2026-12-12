@@ -40,6 +40,7 @@ export const csvExport = async ({
   const files = [];
   for (const name of order) {
     const table = tables[name];
+    if (!table) continue;
     const items = (rowsByTable.get(name) ?? []).flatMap(table.itemsOf);
     files.push({
       name: `${name}.csv`,
