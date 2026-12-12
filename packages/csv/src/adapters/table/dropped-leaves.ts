@@ -1,31 +1,8 @@
-import type { LossItem, LossKind } from "@kaiord/core";
+import { LOSS_KINDS, type LossItem, type LossKind } from "@kaiord/core";
 
 import { formatCell, toCell } from "./csv-cell";
 import type { CsvColumn, CsvLossRule } from "./csv-table";
 import { cellOf } from "./write-csv-table";
-
-const LOSS_ORDER: ReadonlyArray<LossKind> = [
-  "whole_item",
-  "created_time",
-  "sport",
-  "sub_sport",
-  "device",
-  "activity_totals",
-  "extra_sessions",
-  "laps",
-  "samples",
-  "events",
-  "sample_values",
-  "unplaced_samples",
-  "step_names",
-  "step_notes",
-  "step_ends",
-  "step_targets",
-  "step_intensities",
-  "step_details",
-  "record_fields",
-  "format_extensions",
-];
 
 /** The leaves some column writes back unchanged, plus the given ones. */
 export const carriedLeaves = (
@@ -74,11 +51,8 @@ export const droppedItems = (
     entry.units.add(rule.pattern.exec(path)?.[1] ?? path);
     entry.fields.push(path);
   }
-  const order = [...LOSS_ORDER, ...found.keys()];
-  return [...new Set(order)]
-    .filter((what) => found.has(what))
-    .map((what) => {
-      const { reason, units, fields } = found.get(what)!;
-      return { what, count: units.size, reasons: [reason], fields };
-    });
+  return LOSS_KINDS.filter((what) => found.has(what)).map((what) => {
+    const { reason, units, fields } = found.get(what)!;
+    return { what, count: units.size, reasons: [reason], fields };
+  });
 };

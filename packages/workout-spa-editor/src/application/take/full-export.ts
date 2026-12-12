@@ -1,4 +1,4 @@
-import { CURRENT_KRD_VERSION, type KRD } from "@kaiord/core";
+import { CURRENT_KRD_VERSION, type KRD, noLosses } from "@kaiord/core";
 
 import type { SnapshotPort } from "../../ports/snapshot-port";
 import {
@@ -28,7 +28,7 @@ const encode = (value: unknown) =>
 /** KRD carries everything Kaiord holds: its Loss notice is always empty. */
 const KRD_TARGET: TakeTarget = {
   write: async (krd: KRD) => encode(krd),
-  reportLosses: () => ({ items: [] }),
+  reportLosses: noLosses,
 };
 
 /**

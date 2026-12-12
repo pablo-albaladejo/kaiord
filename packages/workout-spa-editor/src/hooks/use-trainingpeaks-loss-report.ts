@@ -1,4 +1,4 @@
-import type { LossReport } from "@kaiord/core";
+import { type LossReport, noLosses } from "@kaiord/core";
 import { useCallback } from "react";
 
 import type { WorkoutRecord } from "../types/calendar-record";
@@ -6,8 +6,6 @@ import { reportTrainingPeaksLosses } from "./trainingpeaks-payload";
 import type { useActiveProfileLive } from "./use-active-profile-live";
 
 type Profile = NonNullable<ReturnType<typeof useActiveProfileLive>>["profile"];
-
-const NOTHING_TO_TELL: LossReport = { items: [] };
 
 /**
  * What a send of `workout` to TrainingPeaks drops, for the Loss notice
@@ -19,11 +17,11 @@ export const useTrainingPeaksLossReport = (
   profile: Profile | null
 ) =>
   useCallback((): LossReport => {
-    if (!workout?.krd) return NOTHING_TO_TELL;
+    if (!workout?.krd) return noLosses();
     try {
       const record = { ...workout, krd: workout.krd };
       return reportTrainingPeaksLosses(record, profile);
     } catch {
-      return NOTHING_TO_TELL;
+      return noLosses();
     }
   }, [workout, profile]);
