@@ -91,6 +91,37 @@ describe("KRD format version compatibility", () => {
     expect(frozen).toStrictEqual(accepted);
   });
 
+  it("should read a fixture of every published format version as valid current KRD", () => {
+    // Arrange
+    const validators = new Map(
+      PUBLISHED_KRD_VERSIONS.map((version) => [
+        version,
+        frozenValidator(version),
+      ])
+    );
+
+    // Act
+    const unreadable = [...validators].flatMap(([version, validate]) =>
+      typesOf(version)
+        .map((type) => ({
+          type,
+          fixture: loadJson(fixturePath(version, type)),
+        }))
+        .filter(({ fixture }) => {
+          const upcast = krdSchema.safeParse(upcastKrd(fixture));
+          return !(
+            validate(fixture) &&
+            upcast.success &&
+            upcast.data.version === CURRENT_KRD_VERSION
+          );
+        })
+        .map(({ type }) => `${version}/${type}.krd`)
+    );
+
+    // Assert
+    expect(unreadable).toStrictEqual([]);
+  });
+
   it.each(fixtureCases)(
     "should read $version/$file with its frozen schema and upcast it to valid current KRD",
     ({ version, file }) => {

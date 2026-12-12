@@ -348,7 +348,7 @@
     },
     {
       "id": "landing.en.hero.sdk",
-      "text": "Read, validate and convert FIT, TCX, ZWO and Garmin Connect workouts in TypeScript, through KRD, the SDK's internal model.",
+      "text": "Read, validate and convert FIT, TCX, ZWO and Garmin Connect workouts in TypeScript, through KRD, a public, versioned standard.",
       "proof": [
         {
           "file": "packages/fit/package.json",
@@ -383,12 +383,16 @@
           "title": "should convert a FIT workout to TCX with the published entry points"
         },
         {
-          "file": "docs/adr/0001-krd-as-internal-canonical-model.md",
-          "contains": "KRD is an internal model."
+          "file": "docs/adr/0005-krd-is-a-public-versioned-standard.md",
+          "contains": "it becomes a public standard with a published specification, a JSON Schema and a format version of its own"
         },
         {
           "test": "packages/core/src/application/from-format.test.ts",
           "title": "should propagate reader errors"
+        },
+        {
+          "test": "packages/docs/scripts/publish-krd-schemas.test.mjs",
+          "title": "should publish the JSON Schema of every frozen KRD format version"
         }
       ]
     },
@@ -1363,8 +1367,8 @@
       "text": "Inside the SDK",
       "proof": [
         {
-          "file": "docs/adr/0001-krd-as-internal-canonical-model.md",
-          "contains": "KRD is an internal model."
+          "file": "docs/adr/0005-krd-is-a-public-versioned-standard.md",
+          "contains": "it becomes a public standard with a published specification, a JSON Schema and a format version of its own"
         },
         {
           "test": "packages/core/src/application/from-format.test.ts",
@@ -1377,8 +1381,8 @@
       "text": "One model. Four formats.",
       "proof": [
         {
-          "file": "docs/adr/0001-krd-as-internal-canonical-model.md",
-          "contains": "KRD is an internal model."
+          "file": "docs/adr/0005-krd-is-a-public-versioned-standard.md",
+          "contains": "it becomes a public standard with a published specification, a JSON Schema and a format version of its own"
         },
         {
           "test": "packages/core/src/application/from-format.test.ts",
@@ -1408,11 +1412,11 @@
     },
     {
       "id": "landing.en.formats.lead",
-      "text": "Every format adapter converts to and from KRD, the SDK's internal canonical model.",
+      "text": "Every format adapter converts to and from KRD, a public, versioned standard.",
       "proof": [
         {
-          "file": "docs/adr/0001-krd-as-internal-canonical-model.md",
-          "contains": "KRD is an internal model."
+          "file": "docs/adr/0005-krd-is-a-public-versioned-standard.md",
+          "contains": "it becomes a public standard with a published specification, a JSON Schema and a format version of its own"
         },
         {
           "test": "packages/core/src/application/from-format.test.ts",
@@ -1425,16 +1429,20 @@
         {
           "test": "packages/core/src/application/to-format.test.ts",
           "title": "should convert validated KRD to text output"
+        },
+        {
+          "test": "packages/docs/scripts/publish-krd-schemas.test.mjs",
+          "title": "should publish the JSON Schema of every frozen KRD format version"
         }
       ]
     },
     {
       "id": "landing.en.mock.formats",
-      "text": "Format conversion diagram: FIT, TCX, ZWO and Garmin Connect (GCN) convert to and from KRD, the SDK's internal model",
+      "text": "Format conversion diagram: FIT, TCX, ZWO and Garmin Connect (GCN) convert to and from KRD, a public, versioned standard",
       "proof": [
         {
-          "file": "docs/adr/0001-krd-as-internal-canonical-model.md",
-          "contains": "KRD is an internal model."
+          "file": "docs/adr/0005-krd-is-a-public-versioned-standard.md",
+          "contains": "it becomes a public standard with a published specification, a JSON Schema and a format version of its own"
         },
         {
           "test": "packages/core/src/application/from-format.test.ts",
@@ -1459,6 +1467,10 @@
         {
           "test": "packages/mcp/src/tools/kaiord-list-formats.test.ts",
           "title": "should list four formats besides KRD, the SDK's internal model"
+        },
+        {
+          "test": "packages/docs/scripts/publish-krd-schemas.test.mjs",
+          "title": "should publish the JSON Schema of every frozen KRD format version"
         }
       ]
     },
@@ -1467,8 +1479,8 @@
       "text": "KRD",
       "proof": [
         {
-          "file": "docs/adr/0001-krd-as-internal-canonical-model.md",
-          "contains": "KRD is an internal model."
+          "file": "docs/adr/0005-krd-is-a-public-versioned-standard.md",
+          "contains": "it becomes a public standard with a published specification, a JSON Schema and a format version of its own"
         },
         {
           "test": "packages/core/src/application/from-format.test.ts",
@@ -1849,8 +1861,8 @@
           "title": "should list four formats besides KRD, the SDK's internal model"
         },
         {
-          "file": "docs/adr/0001-krd-as-internal-canonical-model.md",
-          "contains": "KRD is an internal model."
+          "file": "docs/adr/0005-krd-is-a-public-versioned-standard.md",
+          "contains": "it becomes a public standard with a published specification, a JSON Schema and a format version of its own"
         },
         {
           "test": "packages/core/src/application/from-format.test.ts",
@@ -2490,7 +2502,7 @@
     },
     {
       "id": "landing.en.faq.formats-answer",
-      "text": "FIT, TCX, ZWO and Garmin Connect (GCN). Every conversion goes through KRD, the SDK's internal canonical model.",
+      "text": "FIT, TCX, ZWO and Garmin Connect (GCN). Every conversion goes through KRD, a public, versioned standard.",
       "proof": [
         {
           "file": "packages/fit/package.json",
@@ -2513,12 +2525,16 @@
           "title": "should list four formats besides KRD, the SDK's internal model"
         },
         {
-          "file": "docs/adr/0001-krd-as-internal-canonical-model.md",
-          "contains": "KRD is an internal model."
+          "file": "docs/adr/0005-krd-is-a-public-versioned-standard.md",
+          "contains": "it becomes a public standard with a published specification, a JSON Schema and a format version of its own"
         },
         {
           "test": "packages/core/src/application/from-format.test.ts",
           "title": "should propagate reader errors"
+        },
+        {
+          "test": "packages/docs/scripts/publish-krd-schemas.test.mjs",
+          "title": "should publish the JSON Schema of every frozen KRD format version"
         }
       ],
       "count": 2
@@ -3379,11 +3395,11 @@
     },
     {
       "id": "landing.es.formats.lead",
-      "text": "Cada adaptador de formato convierte desde y hacia KRD, el modelo canónico interno del SDK.",
+      "text": "Cada adaptador de formato convierte desde y hacia KRD, un estándar público y versionado.",
       "proof": [
         {
-          "file": "docs/adr/0001-krd-as-internal-canonical-model.md",
-          "contains": "KRD is an internal model."
+          "file": "docs/adr/0005-krd-is-a-public-versioned-standard.md",
+          "contains": "it becomes a public standard with a published specification, a JSON Schema and a format version of its own"
         },
         {
           "test": "packages/core/src/application/from-format.test.ts",
@@ -3396,6 +3412,10 @@
         {
           "test": "packages/core/src/application/to-format.test.ts",
           "title": "should convert validated KRD to text output"
+        },
+        {
+          "test": "packages/docs/scripts/publish-krd-schemas.test.mjs",
+          "title": "should publish the JSON Schema of every frozen KRD format version"
         }
       ]
     },
@@ -3429,7 +3449,7 @@
     },
     {
       "id": "landing.es.faq.formats-answer",
-      "text": "FIT, TCX, ZWO y Garmin Connect (GCN). Toda conversión pasa por KRD, el modelo canónico interno del SDK.",
+      "text": "FIT, TCX, ZWO y Garmin Connect (GCN). Toda conversión pasa por KRD, un estándar público y versionado.",
       "proof": [
         {
           "file": "packages/fit/package.json",
@@ -3452,12 +3472,16 @@
           "title": "should list four formats besides KRD, the SDK's internal model"
         },
         {
-          "file": "docs/adr/0001-krd-as-internal-canonical-model.md",
-          "contains": "KRD is an internal model."
+          "file": "docs/adr/0005-krd-is-a-public-versioned-standard.md",
+          "contains": "it becomes a public standard with a published specification, a JSON Schema and a format version of its own"
         },
         {
           "test": "packages/core/src/application/from-format.test.ts",
           "title": "should propagate reader errors"
+        },
+        {
+          "test": "packages/docs/scripts/publish-krd-schemas.test.mjs",
+          "title": "should publish the JSON Schema of every frozen KRD format version"
         }
       ]
     },
@@ -3486,8 +3510,8 @@
           "title": "should list four formats besides KRD, the SDK's internal model"
         },
         {
-          "file": "docs/adr/0001-krd-as-internal-canonical-model.md",
-          "contains": "KRD is an internal model."
+          "file": "docs/adr/0005-krd-is-a-public-versioned-standard.md",
+          "contains": "it becomes a public standard with a published specification, a JSON Schema and a format version of its own"
         },
         {
           "test": "packages/core/src/application/from-format.test.ts",
@@ -3507,11 +3531,11 @@
     },
     {
       "id": "landing.es.mock.formats",
-      "text": "Diagrama de conversión de formatos: FIT, TCX, ZWO y Garmin Connect (GCN) se convierten desde y hacia KRD, el modelo interno del SDK",
+      "text": "Diagrama de conversión de formatos: FIT, TCX, ZWO y Garmin Connect (GCN) se convierten desde y hacia KRD, un estándar público y versionado",
       "proof": [
         {
-          "file": "docs/adr/0001-krd-as-internal-canonical-model.md",
-          "contains": "KRD is an internal model."
+          "file": "docs/adr/0005-krd-is-a-public-versioned-standard.md",
+          "contains": "it becomes a public standard with a published specification, a JSON Schema and a format version of its own"
         },
         {
           "test": "packages/core/src/application/from-format.test.ts",
@@ -3536,6 +3560,10 @@
         {
           "test": "packages/mcp/src/tools/kaiord-list-formats.test.ts",
           "title": "should list four formats besides KRD, the SDK's internal model"
+        },
+        {
+          "test": "packages/docs/scripts/publish-krd-schemas.test.mjs",
+          "title": "should publish the JSON Schema of every frozen KRD format version"
         }
       ]
     },
@@ -3844,8 +3872,8 @@
       "text": "Dentro del SDK",
       "proof": [
         {
-          "file": "docs/adr/0001-krd-as-internal-canonical-model.md",
-          "contains": "KRD is an internal model."
+          "file": "docs/adr/0005-krd-is-a-public-versioned-standard.md",
+          "contains": "it becomes a public standard with a published specification, a JSON Schema and a format version of its own"
         },
         {
           "test": "packages/core/src/application/from-format.test.ts",
@@ -4149,8 +4177,8 @@
       "text": "Un modelo. Cuatro formatos.",
       "proof": [
         {
-          "file": "docs/adr/0001-krd-as-internal-canonical-model.md",
-          "contains": "KRD is an internal model."
+          "file": "docs/adr/0005-krd-is-a-public-versioned-standard.md",
+          "contains": "it becomes a public standard with a published specification, a JSON Schema and a format version of its own"
         },
         {
           "test": "packages/core/src/application/from-format.test.ts",
@@ -4308,7 +4336,7 @@
     },
     {
       "id": "landing.es.hero.sdk",
-      "text": "Lee, valida y convierte entrenamientos FIT, TCX, ZWO y Garmin Connect en TypeScript, a través de KRD, el modelo interno del SDK.",
+      "text": "Lee, valida y convierte entrenamientos FIT, TCX, ZWO y Garmin Connect en TypeScript, a través de KRD, un estándar público y versionado.",
       "proof": [
         {
           "file": "packages/fit/package.json",
@@ -4343,12 +4371,16 @@
           "title": "should convert a FIT workout to TCX with the published entry points"
         },
         {
-          "file": "docs/adr/0001-krd-as-internal-canonical-model.md",
-          "contains": "KRD is an internal model."
+          "file": "docs/adr/0005-krd-is-a-public-versioned-standard.md",
+          "contains": "it becomes a public standard with a published specification, a JSON Schema and a format version of its own"
         },
         {
           "test": "packages/core/src/application/from-format.test.ts",
           "title": "should propagate reader errors"
+        },
+        {
+          "test": "packages/docs/scripts/publish-krd-schemas.test.mjs",
+          "title": "should publish the JSON Schema of every frozen KRD format version"
         }
       ]
     },
@@ -5502,8 +5534,8 @@
           "title": "should convert a FIT workout to TCX with the published entry points"
         },
         {
-          "file": "docs/adr/0001-krd-as-internal-canonical-model.md",
-          "contains": "KRD is an internal model."
+          "file": "docs/adr/0005-krd-is-a-public-versioned-standard.md",
+          "contains": "it becomes a public standard with a published specification, a JSON Schema and a format version of its own"
         },
         {
           "test": "packages/core/src/application/from-format.test.ts",

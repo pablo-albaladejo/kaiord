@@ -1,27 +1,42 @@
 ---
 title: "KRD Format"
-description: "KRD (Kaiord Representation Definition) is a JSON-based canonical format for workout data. Schema-validated and extensible."
+description: "KRD (Kaiord Representation Definition) is a public, versioned standard for training and health data: a JSON format with a published specification and a JSON Schema per format version."
 ---
 
-# KRD Format Specification
+# The KRD standard
 
-**KRD** (Kaiord Representation Definition) is a JSON-based canonical format for workout data, inspired by the Garmin FIT protocol but designed for human readability.
+**KRD** (Kaiord Representation Definition) is a public, versioned standard for training and health data: a JSON format with a published specification and a JSON Schema for each format version.
+
+Kaiord is its reference implementation: every format adapter converts to and from KRD, and every KRD file Kaiord writes declares the current format version.
 
 **MIME type**: `application/vnd.kaiord+json`
+
+## Format versions
+
+| Version | Status  | Specification                | JSON Schema                                                 |
+| ------- | ------- | ---------------------------- | ----------------------------------------------------------- |
+| 2.0     | Current | [KRD 2.0](/formats/krd/2.0/) | [krd.json](https://kaiord.com/docs/schema/krd/2.0/krd.json) |
+| 1.0     | Read    | [KRD 1.0](/formats/krd/1.0/) | [krd.json](https://kaiord.com/docs/schema/krd/1.0/krd.json) |
+
+The `version` field of a KRD document is its format version, independent of the version of any Kaiord package.
+
+An older KRD file stays readable: every published format version keeps its frozen JSON Schema and a fixture of every type, and Kaiord upcasts a file of any published version to the current one when it reads it, without rewriting the file.
+
+A change to what KRD accepts is published as a new format version beside the older ones: a new minor version when every older file stays valid, a new major version otherwise. The schema of a published version is never edited.
 
 ## Design principles
 
 - **Round-trip tested** -- CI converts workouts from FIT, TCX, ZWO and GCN to KRD and back and compares every value within the declared tolerances; the fields each format cannot carry are listed in [What survives a conversion?](/convert/#what-survives-a-conversion)
-- **Schema-validated** -- all KRD files validate against Zod schemas
+- **Schema-validated** -- every KRD file validates against the JSON Schema of the format version it declares
 - **Normalized** -- consistent units and naming across all source formats
-- **Extensible** -- custom fields via `extensions` object
+- **Extensible** -- custom fields via the `extensions` object
 
 ## Core structure
 
 ```json
 {
-  "version": "1.0",
-  "type": "workout",
+  "version": "2.0",
+  "type": "recorded_activity",
   "metadata": {},
   "sessions": [],
   "laps": [],
@@ -31,9 +46,9 @@ description: "KRD (Kaiord Representation Definition) is a JSON-based canonical f
 
 ### Required fields
 
-- **version** (string): KRD schema version, e.g. `"1.0"`
-- **type** (string): `"workout"`, `"activity"`, or `"course"`
-- **metadata** (object): file-level metadata
+- **version** (string): the format version, e.g. `"2.0"`
+- **type** (string): `"structured_workout"`, `"recorded_activity"` or `"course"`, or one of the six health types of [KRD 2.0](/formats/krd/2.0/#types)
+- **metadata** (object): file-level metadata; `created` is required, and `sport` too for the three workout-like types
 
 ### Optional fields
 
@@ -41,7 +56,7 @@ description: "KRD (Kaiord Representation Definition) is a JSON-based canonical f
 - **laps** (array): lap/interval data
 - **records** (array): time-series data points
 - **events** (array): workout events (start, stop, pause)
-- **extensions** (object): format-specific extensions
+- **extensions** (object): the structured workout, health records and format-specific data
 
 ## Metadata
 
@@ -59,7 +74,7 @@ description: "KRD (Kaiord Representation Definition) is a JSON-based canonical f
 
 ## Workout steps
 
-Workouts are stored in `extensions.workout.steps`:
+Workouts are stored in `extensions.structured_workout.steps`:
 
 ```json
 {
@@ -219,7 +234,7 @@ FIT developer fields and unknown messages are preserved during round-trip conver
 
 ## Validation rules
 
-1. All KRD files MUST validate against the Zod schema
+1. All KRD files MUST validate against the JSON Schema of the format version they declare
 2. Timestamps MUST be in ISO 8601 format with UTC timezone
 3. Numeric values MUST be finite (no NaN or Infinity)
 4. Arrays MUST be sorted by timestamp where applicable
@@ -243,8 +258,8 @@ length) must come back exactly.
 
 ```json
 {
-  "version": "1.0",
-  "type": "workout",
+  "version": "2.0",
+  "type": "structured_workout",
   "metadata": {
     "created": "2025-01-15T10:30:00Z",
     "sport": "running"
@@ -256,8 +271,8 @@ length) must come back exactly.
 
 ```json
 {
-  "version": "1.0",
-  "type": "workout",
+  "version": "2.0",
+  "type": "structured_workout",
   "metadata": {
     "created": "2025-01-15T10:30:00Z",
     "manufacturer": "garmin",
@@ -266,7 +281,7 @@ length) must come back exactly.
     "subSport": "indoor_cycling"
   },
   "extensions": {
-    "workout": {
+    "structured_workout": {
       "name": "FTP Intervals",
       "sport": "cycling",
       "steps": [
