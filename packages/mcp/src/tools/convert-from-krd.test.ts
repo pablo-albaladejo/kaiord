@@ -1,3 +1,4 @@
+import { CURRENT_KRD_VERSION } from "@kaiord/core";
 import { createMockLogger } from "@kaiord/core/test-utils";
 import { createFitReader } from "@kaiord/fit";
 import { mkdtemp, readFile, rm } from "fs/promises";
@@ -42,7 +43,7 @@ describe("convertFromKrd", () => {
     const parsed = JSON.parse(result.content);
 
     // Assert
-    expect(parsed.version).toBe("1.0");
+    expect(parsed.version).toBe(CURRENT_KRD_VERSION);
     expect(result.writtenTo).toBeNull();
   });
 
