@@ -458,6 +458,11 @@
       "step_ends": "cómo acaban los pasos",
       "step_targets": "objetivos de paso",
       "step_intensities": "intensidades de paso"
+    },
+    "send": {
+      "title": "Este envío a {{destination}} pierde datos",
+      "message": "{{destination}} recibe un archivo {{format}}, que no puede guardar: {{items}}.",
+      "confirm": "Enviar igualmente"
     }
   }
 }

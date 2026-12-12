@@ -99,9 +99,10 @@ export const cellState = (
     case "not-supported":
       return "aspirational";
     case "api-key":
-      // No cabled flows for the sole api-key provider (intervals.icu) yet;
-      // the column header still surfaces its connection state.
-      return s.isConnected(entry.id) ? "na" : "not-connected";
+      // The sole api-key provider (intervals.icu) takes workouts, sent with
+      // the athlete's key whenever the Connection is linked (no route).
+      if (!s.isConnected(entry.id)) return "not-connected";
+      return direction === "export" && dataType === "workout" ? "active" : "na";
     case "bridge":
       return bridgeCellState(entry, token, s, dataType, direction);
     default:

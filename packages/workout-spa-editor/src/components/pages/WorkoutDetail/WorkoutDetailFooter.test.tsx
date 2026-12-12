@@ -7,6 +7,17 @@ import { WorkoutDetailFooter } from "./WorkoutDetailFooter";
 
 let mockGate: TrainingPeaksGate = "no-extension";
 let mockHint: string | null = null;
+let mockIntervals: ReadonlyMap<string, { status: string }> = new Map();
+
+vi.mock("../../../hooks/use-connection-status", () => ({
+  useConnectionStatus: () => mockIntervals,
+}));
+
+vi.mock("../../molecules/IntervalsSendButton/IntervalsSendButton", () => ({
+  IntervalsSendButton: () => (
+    <button type="button">Send to intervals.icu</button>
+  ),
+}));
 
 vi.mock("wouter", () => ({
   useLocation: () => ["/workout/view/w1", vi.fn()],
@@ -50,6 +61,30 @@ describe("WorkoutDetailFooter", () => {
   beforeEach(() => {
     mockGate = "no-extension";
     mockHint = null;
+    mockIntervals = new Map();
+  });
+
+  it("should offer the intervals.icu send only while its Connection is connected", () => {
+    // Arrange
+    mockIntervals = new Map([["intervals", { status: "connected" }]]);
+
+    // Act
+    render(<WorkoutDetailFooter workout={WORKOUT} onEdit={vi.fn()} />);
+
+    // Assert
+    expect(columnOf("Send to intervals.icu")).toHaveClass("min-w-48");
+  });
+
+  it("should not offer the intervals.icu send without its Connection", () => {
+    // Arrange
+
+    // Act
+    render(<WorkoutDetailFooter workout={WORKOUT} onEdit={vi.fn()} />);
+
+    // Assert
+    expect(
+      screen.queryByRole("button", { name: "Send to intervals.icu" })
+    ).not.toBeInTheDocument();
   });
 
   it("should keep Edit and Adjust with AI at their own height beside the send hint", () => {

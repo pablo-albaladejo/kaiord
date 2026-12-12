@@ -390,7 +390,7 @@
     },
     {
       "id": "llms.data",
-      "text": "The Kaiord App is free, needs no sign-up, and stores its data in the browser (IndexedDB). Data leaves the device only to destinations the athlete sets up: the AI provider whose key they enter, the platforms they connect through browser extensions, intervals.icu to check the API key they add for it, and their own Google Drive if they turn on sync. Separately, every page loads Umami analytics, which records anonymous page views and product events, never workouts, health data or keys. Kaiord keeps no accounts and stores no user data on its servers.",
+      "text": "The Kaiord App is free, needs no sign-up, and stores its data in the browser (IndexedDB). Data leaves the device only to destinations the athlete sets up: the AI provider whose key they enter, the platforms they connect through browser extensions, intervals.icu, with the API key they add, to check it and to receive the workouts they send there, and their own Google Drive if they turn on sync. Separately, every page loads Umami analytics, which records anonymous page views and product events, never workouts, health data or keys. Kaiord keeps no accounts and stores no user data on its servers.",
       "proof": [
         {
           "file": "packages/workout-spa-editor/src/adapters/dexie/dexie-database.ts",
@@ -462,6 +462,10 @@
         {
           "test": "packages/workout-spa-editor/src/adapters/connections/intervals-icu-validate.test.ts",
           "title": "should send Basic auth with the API_KEY username and report success"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/intervals/send-to-intervals-icu.test.ts",
+          "title": "should send the workout to the intervals.icu calendar as a ZWO with the athlete's key"
         },
         {
           "test": "packages/workout-spa-editor/src/adapters/analytics/umami-analytics.test.ts",

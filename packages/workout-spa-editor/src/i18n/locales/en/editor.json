@@ -458,6 +458,11 @@
       "step_ends": "how steps end",
       "step_targets": "step targets",
       "step_intensities": "step intensities"
+    },
+    "send": {
+      "title": "This Send to {{destination}} drops data",
+      "message": "{{destination}} gets a {{format}} file, which cannot carry: {{items}}.",
+      "confirm": "Send anyway"
     }
   }
 }

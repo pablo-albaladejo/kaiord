@@ -514,11 +514,15 @@
     },
     {
       "id": "readme.root.intervals-icu-if-you",
-      "text": "**intervals.icu, if you save its API key.** The App sends the key to intervals.icu to check it.",
+      "text": "**intervals.icu, if you save its API key.** The App sends the key to intervals.icu to check it, and with it the workouts you send there.",
       "proof": [
         {
           "test": "packages/workout-spa-editor/src/adapters/connections/intervals-icu-validate.test.ts",
           "title": "should send Basic auth with the API_KEY username and report success"
+        },
+        {
+          "test": "packages/workout-spa-editor/src/application/intervals/send-to-intervals-icu.test.ts",
+          "title": "should send the workout to the intervals.icu calendar as a ZWO with the athlete's key"
         },
         {
           "file": "scripts/lib/site-csp-policy.mjs",
