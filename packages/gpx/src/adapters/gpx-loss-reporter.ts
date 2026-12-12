@@ -1,8 +1,4 @@
-import {
-  groupFindings,
-  type LossItem,
-  type LossReporter,
-} from "@kaiord/core";
+import { groupFindings, type LossItem, type LossReporter } from "@kaiord/core";
 
 import { gpxLossFindings } from "./gpx-loss-findings";
 import { hasGpxTrack } from "./gpx-track";
