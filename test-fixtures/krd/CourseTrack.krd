@@ -1,0 +1,14 @@
+{
+  "version": "2.1",
+  "type": "course",
+  "metadata": {
+    "created": "2026-01-15T10:00:00Z",
+    "sport": "cycling"
+  },
+  "track": [
+    { "lat": 40.0, "lon": -3.0, "distance": 0, "altitude": 600 },
+    { "lat": 40.001, "lon": -3.0, "distance": 111.2, "altitude": 604.5 },
+    { "lat": 40.002, "lon": -3.0, "distance": 222.4 },
+    { "lat": 40.003, "lon": -3.0, "distance": 333.6, "altitude": 611 }
+  ]
+}

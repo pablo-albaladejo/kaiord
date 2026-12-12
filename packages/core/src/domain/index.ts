@@ -9,6 +9,30 @@ export type {
   ManagedDataType,
 } from "./managed-data-type";
 export { MANAGED_DATA_REGISTRY, managedDataTypes } from "./managed-data-type";
+export { describeRoute } from "./route/describe-route";
+export { greatCircleDistance } from "./route/great-circle-distance";
+export type { ReliefClass } from "./route/relief-class";
+export { reliefClassSchema } from "./route/relief-class";
+export type {
+  RouteDescription,
+  RouteRelief,
+  RouteShape,
+} from "./route/route-description";
+export {
+  routeDescriptionSchema,
+  routeReliefSchema,
+  routeShapeSchema,
+} from "./route/route-description";
+export type { RouteStretch, StretchKind } from "./route/route-stretch";
+export { routeStretchSchema, stretchKindSchema } from "./route/route-stretch";
+export { MAX_ROUTE_LENGTH_M } from "./route/route-thresholds";
+export type { TerrainTrait, TerrainTraitId } from "./route/terrain-trait";
+export {
+  TERRAIN_TRAIT_IDS,
+  TERRAIN_TRAIT_LIST_VERSION,
+  terrainTraitIdSchema,
+  terrainTraitSchema,
+} from "./route/terrain-trait";
 export type {
   Activity,
   ActivitySummary,
@@ -37,6 +61,8 @@ export type {
   KRDMetadata,
   KRDRecord,
   KRDSession,
+  KRDTrack,
+  KRDTrackPoint,
   LengthUnit,
   MacroNutrients,
   MealSlot,
@@ -98,6 +124,8 @@ export {
   krdRecordSchema,
   krdSchema,
   krdSessionSchema,
+  krdTrackPointSchema,
+  krdTrackSchema,
   lengthUnitSchema,
   macroNutrientsSchema,
   mealSlotSchema,
@@ -140,13 +168,20 @@ export {
   STEP_NOTE_MAX,
 } from "./step-note";
 export { isRepetitionBlock } from "./type-guards";
-export type { ToleranceViolation, ValidationError } from "./types/errors";
+export type {
+  GpxParsingReason,
+  RouteDescriptionRejection,
+  ToleranceViolation,
+  ValidationError,
+} from "./types/errors";
 export {
   createFitParsingError,
   createGarminParsingError,
+  createGpxParsingError,
   createKrdValidationError,
   createMissingFtpError,
   createMissingMaxHeartRateError,
+  createRouteDescriptionError,
   createServiceApiError,
   createServiceAuthError,
   createTcxParsingError,
@@ -156,9 +191,11 @@ export {
   createZwiftValidationError,
   FitParsingError,
   GarminParsingError,
+  GpxParsingError,
   KrdValidationError,
   MissingFtpError,
   MissingMaxHeartRateError,
+  RouteDescriptionError,
   ServiceApiError,
   ServiceAuthError,
   TcxParsingError,

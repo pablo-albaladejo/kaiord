@@ -13,6 +13,8 @@ TypeScript source for `@kaiord/core`. Organised by hexagonal layer: `domain` (pu
 | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | `index.ts` | Public API barrel — explicit named re-exports for tree-shaking. Imports must not introduce side effects (package is `"sideEffects": false`). |
 
+| `route.ts` | The `@kaiord/core/route` entry: the Route description alone, for a consumer that loads it apart from the rest of the core. Everything it exports is also exported from `index.ts`; add a Route export to both. |
+
 ## Subdirectories
 
 | Directory      | Purpose                                                                                                                                                                 |
@@ -30,7 +32,7 @@ TypeScript source for `@kaiord/core`. Organised by hexagonal layer: `domain` (pu
 ### Working In This Directory
 
 - Import direction is strict: `domain` ← `ports` ← `application` / `adapters`. `domain` never imports `ports`/`application`/`adapters`. `application` never imports `adapters`.
-- `index.ts` is the only allowed surface for `@kaiord/core` consumers. Add new public exports here; don't ask consumers to deep-import from subpaths (except `./test-utils`, which has its own entry).
+- `index.ts` is the only allowed surface for `@kaiord/core` consumers. Add new public exports here; don't ask consumers to deep-import from subpaths (except `./test-utils` and `./route`, which have their own entries).
 - Keep file size ≤100 lines (tests exempt). Split into a folder of focused modules when growing.
 
 ### Testing Requirements

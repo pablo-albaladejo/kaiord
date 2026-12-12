@@ -9,12 +9,13 @@
 
 ## Key Files
 
-| File               | Description                                                                                                                             |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/index.ts`     | Public API barrel — re-exports schemas, types, errors, ports, application functions, round-trip validator, and profile-snapshot DTO.    |
-| `package.json`     | Declares dual exports (`.` and `./test-utils`), `zod ^4.4.3` runtime dep, faker/rosie/tsdown/vitest devDeps, the JSON Schema generator. |
-| `README.md`        | Public-facing API documentation with quick-start, schema validation, error types, and tree-shaking guidance.                            |
-| `tsdown.config.ts` | Build configuration (referenced by `package.json` build script — produces `dist/`).                                                     |
+| File               | Description                                                                                                                                                                        |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/route.ts`     | The `./route` entry: the Route description alone (`describeRoute`, its schemas, types, error, `MAX_ROUTE_LENGTH_M` and the Terrain trait list), also exported from the root entry. |
+| `src/index.ts`     | Public API barrel — re-exports schemas, types, errors, ports, application functions, round-trip validator, and profile-snapshot DTO.                                               |
+| `package.json`     | Declares three exports (`.`, `./route` and `./test-utils`), `zod ^4.4.3` runtime dep, faker/rosie/tsdown/vitest devDeps, the JSON Schema generator.                                |
+| `README.md`        | Public-facing API documentation with quick-start, schema validation, error types, and tree-shaking guidance.                                                                       |
+| `tsdown.config.ts` | Build configuration (referenced by `package.json` build script — produces `dist/`).                                                                                                |
 
 ## Subdirectories
 

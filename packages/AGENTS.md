@@ -23,6 +23,7 @@ types, schemas, ports, and use cases; every other package is an outer adapter
 | `garmin/`             | `@kaiord/garmin` — GCN (Garmin Connect Native JSON) workout adapter (see `garmin/AGENTS.md`)                                |
 | `garmin-bridge/`      | Private Chrome extension bridging SPA editor to Garmin Connect (see `garmin-bridge/AGENTS.md`)                              |
 | `garmin-connect/`     | `@kaiord/garmin-connect` — Garmin Connect HTTP client (SSO, push/list workouts) (see `garmin-connect/AGENTS.md`)            |
+| `gpx/`                | `@kaiord/gpx` — GPX reader via `fast-xml-parser`: a GPX track becomes a KRD course (see `gpx/AGENTS.md`)                    |
 | `landing/`            | `@kaiord/landing` — marketing landing page at kaiord.com (see `landing/AGENTS.md`)                                          |
 | `mcp/`                | `@kaiord/mcp` — Model Context Protocol server exposing conversions to AI clients (see `mcp/AGENTS.md`)                      |
 | `mcp-worker/`         | Private Cloudflare Worker serving the remote MCP tools at kaiord.com/mcp (see `mcp-worker/AGENTS.md`)                       |

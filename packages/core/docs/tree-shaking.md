@@ -15,6 +15,9 @@ Tree-shaking is a technique used by modern bundlers (webpack, rollup, esbuild, v
 import { krdSchema, sportSchema } from "@kaiord/core";
 import type { KRD, Sport } from "@kaiord/core";
 
+// Import the Route description alone, without the rest of the core
+import { describeRoute } from "@kaiord/core/route";
+
 // Import test utilities separately (not included in production bundles)
 import { loadKrdFixture } from "@kaiord/core/test-utils";
 
@@ -129,6 +132,10 @@ Excludes the Garmin FIT SDK if `@kaiord/fit` is not imported.
       "import": "./dist/index.js",
       "types": "./dist/index.d.ts"
     },
+    "./route": {
+      "import": "./dist/route.js",
+      "types": "./dist/route.d.ts"
+    },
     "./test-utils": {
       "import": "./dist/test-utils/index.js",
       "types": "./dist/test-utils/index.d.ts"
@@ -139,18 +146,18 @@ Excludes the Garmin FIT SDK if `@kaiord/fit` is not imported.
 
 - **`type: "module"`**: Uses ES modules
 - **`sideEffects: false`**: No side effects, safe to tree-shake
-- **`exports`**: Explicit entry points (main package + test utilities)
+- **`exports`**: Explicit entry points (main package, the Route description alone, test utilities)
 
 ### tsdown.config.ts
 
-Excerpt of the main-entry build (the real config has a second entry for
+Excerpt of the main build (the real config has a second build for
 `test-utils`):
 
 ```typescript
 import { defineConfig } from "tsdown";
 
 export default defineConfig({
-  entry: { index: "src/index.ts" },
+  entry: { index: "src/index.ts", route: "src/route.ts" },
   format: ["esm"],
   dts: true,
   treeshake: true,
