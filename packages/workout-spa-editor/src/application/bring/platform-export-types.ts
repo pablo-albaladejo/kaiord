@@ -34,13 +34,22 @@ export type PlatformExportReader = {
   read: (files: ReadonlyArray<File>) => Promise<PlatformExportReading>;
 };
 
-/** Thrown by a file reader to say why a file could not be read. */
-export class UnreadableFileError extends Error {
-  public readonly reason: UnreadableReason;
+const UNREADABLE_FILE = "UnreadableFileError";
 
-  constructor(reason: UnreadableReason) {
-    super(`Unreadable file: ${reason}`);
-    this.name = "UnreadableFileError";
-    this.reason = reason;
-  }
-}
+/** Thrown by a file reader to say why a file could not be read. */
+export const unreadableFileError = (reason: UnreadableReason) =>
+  Object.assign(new Error(`Unreadable file: ${reason}`), {
+    name: UNREADABLE_FILE,
+    reason,
+  });
+
+type UnreadableFileError = ReturnType<typeof unreadableFileError>;
+
+const isUnreadableFileError = (error: unknown): error is UnreadableFileError =>
+  error instanceof Error && error.name === UNREADABLE_FILE && "reason" in error;
+
+/** The reason an `unreadableFileError` carries, or undefined. */
+export const unreadableReasonOf = (
+  error: unknown
+): UnreadableReason | undefined =>
+  isUnreadableFileError(error) ? error.reason : undefined;

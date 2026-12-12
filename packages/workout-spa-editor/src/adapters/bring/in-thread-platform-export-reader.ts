@@ -3,12 +3,12 @@ import type {
   PlatformExportEntry,
   PlatformExportReader,
 } from "../../application/bring/platform-export-types";
-import { UnreadableFileError } from "../../application/bring/platform-export-types";
+import { unreadableFileError } from "../../application/bring/platform-export-types";
 import { readPlatformExport } from "../../application/bring/read-platform-export";
 import { ImportError, importWorkout } from "../../utils/import-workout";
 
 const readFile = async (entry: PlatformExportEntry) => {
-  if (isJsonNotKrd(entry)) throw new UnreadableFileError("jsonNotKrd");
+  if (isJsonNotKrd(entry)) throw unreadableFileError("jsonNotKrd");
   try {
     return await importWorkout(new File([entry.bytes as BlobPart], entry.name));
   } catch (error) {
@@ -16,7 +16,7 @@ const readFile = async (entry: PlatformExportEntry) => {
       error instanceof ImportError
         ? (error.copy?.key ?? "unsupportedFile")
         : "importFailed";
-    throw new UnreadableFileError(reason);
+    throw unreadableFileError(reason);
   }
 };
 

@@ -6,13 +6,13 @@ import {
   type BringKind,
   type PlatformExportEntry,
   type PlatformExportReading,
-  UnreadableFileError,
+  unreadableReasonOf,
 } from "./platform-export-types";
 
 export type ReadPlatformExportDeps = {
   /** Lists a ZIP's files; throws when the archive is damaged. */
   unzip: (bytes: Uint8Array) => ReadonlyArray<PlatformExportEntry>;
-  /** Reads one file into KRD; throws `UnreadableFileError` with the reason. */
+  /** Reads one file into KRD; throws `unreadableFileError` with the reason. */
   readFile: (entry: PlatformExportEntry) => Promise<KRD>;
 };
 
@@ -29,7 +29,7 @@ const kindOf = (krd: KRD): BringKind =>
   isHealthFileType(krd.type) ? "health" : classifyImportedKrd(krd).kind;
 
 const reasonOf = (error: unknown) =>
-  error instanceof UnreadableFileError ? error.reason : "importFailed";
+  unreadableReasonOf(error) ?? "importFailed";
 
 // A lone ZIP is the export's root; any other ZIP keeps its own path.
 const expandArchive = (
