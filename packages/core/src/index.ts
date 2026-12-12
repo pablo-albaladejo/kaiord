@@ -194,6 +194,7 @@ export type { AuthProvider, TokenData } from "./ports/auth-provider";
 export type {
   BinaryReader,
   BinaryWriter,
+  TableWriter,
   TextReader,
   TextWriter,
 } from "./ports/format-strategy";

@@ -7,13 +7,15 @@
 import type { LossReport } from "@kaiord/core";
 
 import { useTranslate } from "../../../i18n/use-translate";
-import type { WorkoutFileFormat } from "../../../utils/file-format-detector";
-import { getFormatName } from "../../../utils/file-format-metadata";
+import {
+  getFormatName,
+  type TakeFormat,
+} from "../../../utils/file-format-metadata";
 import { ConfirmationModal } from "../ConfirmationModal";
 
 export type LossNoticeProps = {
   /** The Export held for confirmation, or null when none is. */
-  pending: { notice: LossReport; format: WorkoutFileFormat } | null;
+  pending: { notice: LossReport; format: TakeFormat } | null;
   onConfirm: () => void;
   onCancel: () => void;
 };

@@ -10,6 +10,7 @@ on:
       - "packages/fit/**"
       - "packages/tcx/**"
       - "packages/zwo/**"
+      - "packages/csv/**"
       - "packages/garmin/**"
       - "packages/garmin-connect/**"
       - "packages/cli/**"

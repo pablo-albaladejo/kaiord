@@ -464,7 +464,13 @@
       "step_notes": "notas de paso",
       "step_ends": "cómo acaban los pasos",
       "step_targets": "objetivos de paso",
-      "step_intensities": "intensidades de paso"
+      "step_intensities": "intensidades de paso",
+      "samples": "muestras por segundo",
+      "laps": "vueltas",
+      "events": "eventos",
+      "extra_sessions": "sesiones después de la primera",
+      "device": "el dispositivo que la grabó",
+      "format_extensions": "datos propios de un formato"
     }
   }
 }

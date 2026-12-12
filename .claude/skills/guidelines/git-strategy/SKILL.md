@@ -43,6 +43,7 @@ core
 fit
 tcx
 zwo
+csv
 tanita
 garmin
 garmin-connect

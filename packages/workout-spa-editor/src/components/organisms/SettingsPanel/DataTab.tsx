@@ -2,6 +2,7 @@ import { Link } from "wouter";
 
 import { useTranslate } from "../../../i18n/use-translate";
 import { Button } from "../../atoms/Button";
+import { ActivitiesCsvSection } from "./ActivitiesCsvSection";
 import { BackupImportSection } from "./BackupImportSection";
 import { ClearApiKeysSection } from "./ClearApiKeysSection";
 import { FullExportSection } from "./FullExportSection";
@@ -10,7 +11,7 @@ import { WipeAllDataSection } from "./WipeAllDataSection";
 
 const HEADING_CLASS = "mb-3 text-sm font-semibold text-ink-body";
 
-/** Full export, backup in and out, the Drive copy, and deleting this browser's data. */
+/** Full export, backup in and out, Export to CSV, the Drive copy, and deleting this browser's data. */
 export const DataTab: React.FC = () => {
   const t = useTranslate("settings");
   const exportData = useExportBackup();
@@ -26,6 +27,7 @@ export const DataTab: React.FC = () => {
         <p className="mb-4 mt-2 text-xs text-ink-muted">
           {t("privacy.exportHint")}
         </p>
+        <ActivitiesCsvSection />
         <BackupImportSection />
         <Link
           href="/settings/sync"

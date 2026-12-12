@@ -464,7 +464,13 @@
       "step_notes": "step notes",
       "step_ends": "how steps end",
       "step_targets": "step targets",
-      "step_intensities": "step intensities"
+      "step_intensities": "step intensities",
+      "samples": "per-second samples",
+      "laps": "laps",
+      "events": "events",
+      "extra_sessions": "sessions after the first",
+      "device": "the recording device",
+      "format_extensions": "data kept for one format"
     }
   }
 }
