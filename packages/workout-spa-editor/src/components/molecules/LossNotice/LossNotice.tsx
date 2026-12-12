@@ -7,14 +7,16 @@
 import type { LossReport } from "@kaiord/core";
 
 import { useTranslate } from "../../../i18n/use-translate";
-import type { WorkoutFileFormat } from "../../../utils/file-format-detector";
-import { getFormatName } from "../../../utils/file-format-metadata";
+import {
+  getFormatName,
+  type TakeFormat,
+} from "../../../utils/file-format-metadata";
 import { ConfirmationModal } from "../ConfirmationModal";
 import type { SendPlatform } from "./send-platform";
 
 /** An Export to a format, or a Send to a Platform, held for confirmation. */
 export type HeldTake =
-  | { notice: LossReport; format: WorkoutFileFormat }
+  | { notice: LossReport; format: TakeFormat }
   | { notice: LossReport; platform: SendPlatform };
 
 export type LossNoticeProps = {

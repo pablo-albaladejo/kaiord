@@ -18,6 +18,7 @@ const PUBLISHABLE_DIRS = [
   "fit",
   "tcx",
   "zwo",
+  "csv",
   "garmin",
   "garmin-connect",
   "cli",

@@ -312,11 +312,20 @@ const config = {
         text: "Formats",
         collapsed: false,
         items: [
-          { text: "KRD (Canonical)", link: "/formats/krd" },
+          {
+            text: "KRD (Standard)",
+            link: "/formats/krd",
+            collapsed: true,
+            items: [
+              { text: "KRD 2.0 (current)", link: "/formats/krd/2.0/" },
+              { text: "KRD 1.0", link: "/formats/krd/1.0/" },
+            ],
+          },
           { text: "FIT", link: "/formats/fit" },
           { text: "TCX", link: "/formats/tcx" },
           { text: "ZWO", link: "/formats/zwo" },
           { text: "GCN (Garmin Connect)", link: "/formats/gcn" },
+          { text: "CSV", link: "/formats/csv" },
         ],
       },
       {

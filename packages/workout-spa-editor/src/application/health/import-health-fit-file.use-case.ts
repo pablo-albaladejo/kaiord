@@ -46,6 +46,8 @@ export type ImportHealthFitFileDeps = {
 export type ImportHealthFitFileResult = {
   type: HealthFileType;
   recordId: string;
+  /** False when the same reading was already kept: nothing was written. */
+  created: boolean;
 };
 
 const readHealth = (krd: KRD): HealthExtensions => {
@@ -70,7 +72,7 @@ export const importHealthFitFile = async (
     deriveExternalId({ payload, measuredAt })
   );
 
-  const { kaiordRecordId } = await upsertImportedRecord(
+  const { kaiordRecordId, created } = await upsertImportedRecord(
     { recordRepo: deps.persistence.importedRecords },
     {
       profileId: deps.profileId,
@@ -81,5 +83,5 @@ export const importHealthFitFile = async (
       ...provenance,
     }
   );
-  return { type: krd.type, recordId: kaiordRecordId };
+  return { type: krd.type, recordId: kaiordRecordId, created };
 };

@@ -1,18 +1,16 @@
-import type { ConvertedFile } from "../../application/bring/convert-only";
+import type { ZipEntry } from "../../utils/zip-files";
+import { zipFiles } from "../../utils/zip-files";
 
 /**
- * Packs the converted files into one ZIP and hands it to the browser as a
- * download. The ZIP writer is loaded on demand; the object URL is revoked
- * as soon as the download starts, so nothing is left behind.
+ * Packs the files into one ZIP and hands it to the browser as a download.
+ * The object URL is revoked as soon as the download starts, so nothing is
+ * left behind.
  */
 export const downloadArchive = async (
-  files: ReadonlyArray<ConvertedFile>,
+  files: ReadonlyArray<ZipEntry>,
   filename: string
 ): Promise<void> => {
-  const { zipSync } = await import("fflate");
-  const archive = zipSync(
-    Object.fromEntries(files.map((file) => [file.name, file.bytes]))
-  );
+  const archive = await zipFiles(files);
   const blob = new Blob([archive as BlobPart], { type: "application/zip" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
