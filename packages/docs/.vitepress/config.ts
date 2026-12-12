@@ -326,6 +326,7 @@ const config = {
           { text: "ZWO", link: "/formats/zwo" },
           { text: "GCN (Garmin Connect)", link: "/formats/gcn" },
           { text: "CSV", link: "/formats/csv" },
+          { text: "GPX", link: "/formats/gpx" },
         ],
       },
       {

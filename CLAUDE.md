@@ -13,6 +13,7 @@ Kaiord is an open-source health & fitness data framework. A TypeScript monorepo 
 - `@kaiord/tcx` - TCX format adapter (fast-xml-parser)
 - `@kaiord/zwo` - ZWO format adapter (fast-xml-parser, XSD validation)
 - `@kaiord/csv` - CSV writer, write only (one row per item with its totals)
+- `@kaiord/gpx` - GPX format adapter, writer of an Activity's track (fast-xml-parser)
 - `@kaiord/garmin` - Garmin Connect API (GCN) format adapter
 - `@kaiord/garmin-connect` - unofficial Garmin Connect client (SSO auth, send/list workouts)
 - `@kaiord/cli` - Command-line interface

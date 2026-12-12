@@ -11,6 +11,7 @@ on:
       - "packages/tcx/**"
       - "packages/zwo/**"
       - "packages/csv/**"
+      - "packages/gpx/**"
       - "packages/garmin/**"
       - "packages/garmin-connect/**"
       - "packages/cli/**"

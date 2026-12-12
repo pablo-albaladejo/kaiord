@@ -470,7 +470,10 @@
       "events": "eventos",
       "extra_sessions": "sesiones después de la primera",
       "device": "el dispositivo que la grabó",
-      "format_extensions": "datos propios de un formato"
+      "format_extensions": "datos propios de un formato",
+      "activity_totals": "los totales de la actividad",
+      "sample_values": "valores de las muestras",
+      "unplaced_samples": "muestras sin posición"
     },
     "send": {
       "title": "Este envío a {{format}} pierde datos",

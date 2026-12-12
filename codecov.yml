@@ -82,6 +82,9 @@ flags:
   csv:
     paths:
       - packages/csv/src/
+  gpx:
+    paths:
+      - packages/gpx/src/
     carryforward: true
   garmin:
     paths:

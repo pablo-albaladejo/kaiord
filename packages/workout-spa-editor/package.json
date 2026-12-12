@@ -44,6 +44,7 @@
     "@kaiord/csv": "workspace:^",
     "@kaiord/fit": "workspace:^",
     "@kaiord/garmin": "workspace:^",
+    "@kaiord/gpx": "workspace:^",
     "@kaiord/i18n": "workspace:^",
     "@kaiord/tanita": "workspace:^",
     "@kaiord/tcx": "workspace:^",

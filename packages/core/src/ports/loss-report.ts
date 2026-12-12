@@ -19,7 +19,10 @@ export type LossKind =
   | "events"
   | "extra_sessions"
   | "device"
-  | "format_extensions";
+  | "format_extensions"
+  | "activity_totals"
+  | "sample_values"
+  | "unplaced_samples";
 
 /**
  * One concept a writer drops from a KRD: how many values or steps, why, and

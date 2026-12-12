@@ -470,7 +470,10 @@
       "events": "events",
       "extra_sessions": "sessions after the first",
       "device": "the recording device",
-      "format_extensions": "data kept for one format"
+      "format_extensions": "data kept for one format",
+      "activity_totals": "the activity totals",
+      "sample_values": "sample values",
+      "unplaced_samples": "samples without a position"
     },
     "send": {
       "title": "This send to {{format}} drops data",

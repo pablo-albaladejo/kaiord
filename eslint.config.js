@@ -35,6 +35,7 @@ const adapterPackages = [
   "tcx",
   "zwo",
   "csv",
+  "gpx",
   "garmin",
   "garmin-connect",
 ];
@@ -207,6 +208,7 @@ export default tseslint.config(
       "packages/tcx/**/*.ts",
       "packages/zwo/**/*.ts",
       "packages/csv/**/*.ts",
+      "packages/gpx/**/*.ts",
       "packages/garmin/**/*.ts",
       "packages/garmin-connect/**/*.ts",
       "packages/cli/**/*.ts",

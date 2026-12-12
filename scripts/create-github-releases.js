@@ -19,6 +19,7 @@ const PUBLISHABLE_DIRS = [
   "tcx",
   "zwo",
   "csv",
+  "gpx",
   "garmin",
   "garmin-connect",
   "cli",

@@ -44,6 +44,7 @@ fit
 tcx
 zwo
 csv
+gpx
 tanita
 garmin
 garmin-connect

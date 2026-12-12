@@ -23,6 +23,7 @@ export const SCOPE_ENUM = [
   "tcx",
   "zwo",
   "csv",
+  "gpx",
   "tanita",
   "garmin",
   "garmin-connect",
