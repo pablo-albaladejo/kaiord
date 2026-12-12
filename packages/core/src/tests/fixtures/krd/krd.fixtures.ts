@@ -2,6 +2,7 @@ import { faker } from "@faker-js/faker";
 import { Factory } from "rosie";
 
 import type { KRD } from "../../../domain/schemas/krd";
+import { CURRENT_KRD_VERSION } from "../../../domain/schemas/krd/format-version";
 import { buildKRDEvent } from "./event.fixtures";
 import { buildKRDLap } from "./lap.fixtures";
 import { buildKRDMetadata } from "./metadata.fixtures";
@@ -9,7 +10,7 @@ import { buildKRDRecord } from "./record.fixtures";
 import { buildKRDSession } from "./session.fixtures";
 
 export const buildKRD = new Factory<KRD>()
-  .attr("version", () => "1.0")
+  .attr("version", () => CURRENT_KRD_VERSION)
   .attr("type", () =>
     faker.helpers.arrayElement([
       "structured_workout",

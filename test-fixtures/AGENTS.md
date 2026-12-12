@@ -19,13 +19,14 @@ can be verified with the canonical tolerances: time ±1s, power ±1W or
 
 ## Subdirectories
 
-| Directory | Purpose                                                                         |
-| --------- | ------------------------------------------------------------------------------- |
-| `fit/`    | Binary FIT files (`*.fit`) — Garmin-native workouts                             |
-| `tcx/`    | TCX XML files (`*.tcx`) — TrainingPeaks-style export                            |
-| `zwo/`    | Zwift workout XML files (`*.zwo`)                                               |
-| `gcn/`    | Garmin Connect Native JSON payloads (`*.gcn`); paired `Input`/`Output` variants |
-| `krd/`    | KRD JSON (canonical) — the round-trip pivot format                              |
+| Directory                 | Purpose                                                                                                                               |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `fit/`                    | Binary FIT files (`*.fit`) — Garmin-native workouts                                                                                   |
+| `tcx/`                    | TCX XML files (`*.tcx`) — TrainingPeaks-style export                                                                                  |
+| `zwo/`                    | Zwift workout XML files (`*.zwo`)                                                                                                     |
+| `gcn/`                    | Garmin Connect Native JSON payloads (`*.gcn`); paired `Input`/`Output` variants                                                       |
+| `krd/`                    | KRD JSON (canonical) — the round-trip pivot format                                                                                    |
+| `krd/versions/<version>/` | One synthetic KRD per type for each published KRD format version (see `packages/core/schema/AGENTS.md`). Never edited once published. |
 
 Each subdirectory contains 4–5 files. Pairings are by base name:
 e.g. `WorkoutIndividualSteps.{fit,krd,tcx,zwo}` are intended to be

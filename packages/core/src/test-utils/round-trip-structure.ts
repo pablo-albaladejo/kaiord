@@ -2,6 +2,7 @@ import type { Duration } from "../domain/schemas/duration";
 import type { KRD } from "../domain/schemas/krd";
 import type { Target } from "../domain/schemas/target";
 import type { RepetitionBlock, WorkoutStep } from "../domain/schemas/workout";
+import { CURRENT_KRD_VERSION } from "../domain/schemas/krd/format-version";
 
 export const roundTripStep = (
   duration: Duration,
@@ -22,7 +23,7 @@ export const roundTripWorkout = (
   steps: Array<WorkoutStep | RepetitionBlock>,
   extra: Record<string, unknown> = {}
 ): KRD => ({
-  version: "1.0",
+  version: CURRENT_KRD_VERSION,
   type: "structured_workout",
   metadata: { created: "2024-01-01T00:00:00.000Z", sport },
   extensions: {
@@ -82,7 +83,7 @@ export const buildSwimWorkout = (): KRD =>
 
 /** A recorded activity: what a workout writer refuses, so no Round-trip covers it. */
 export const buildRecordedActivity = (): KRD => ({
-  version: "1.0",
+  version: CURRENT_KRD_VERSION,
   type: "recorded_activity",
   metadata: { created: "2024-01-01T00:00:00.000Z", sport: "cycling" },
   records: [{ timestamp: "2024-01-01T00:00:01.000Z", heartRate: 120 }],
