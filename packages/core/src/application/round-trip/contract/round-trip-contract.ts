@@ -2,6 +2,7 @@ import type { DurationType } from "../../../domain/schemas/duration-type";
 import type { Intensity } from "../../../domain/schemas/intensity";
 import type { Sport } from "../../../domain/schemas/sport";
 import type { TargetType } from "../../../domain/schemas/target-type";
+import type { LossKind } from "../../../ports/loss-report";
 
 /**
  * A KRD field, as a dotted path from the KRD root. Array items are numbered
@@ -22,7 +23,16 @@ export type FieldTolerance = {
   units?: ReadonlyArray<string>;
 };
 
-export type DeclaredField = { field: FieldPattern; reason: string };
+/**
+ * A declared field and its reason. A field the format cannot carry names the
+ * `loss` it is reported as; one without it is not athlete data (an ordering
+ * index the reader rebuilds).
+ */
+export type DeclaredField = {
+  field: FieldPattern;
+  reason: string;
+  loss?: LossKind;
+};
 
 export type UnsupportedTarget = {
   type: TargetType;

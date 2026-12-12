@@ -84,3 +84,23 @@ When the SPA imports a TCX file, every warning the reader logs SHALL be collecte
 
 - **WHEN** the user imports `WorkoutRepeatBlocks.tcx`
 - **THEN** no warning toast is shown
+
+### Requirement: Each format writer SHALL report what it cannot carry before writing
+
+Each format writer in the Kaiord SDK (FIT, TCX, ZWO, Garmin Connect) SHALL expose a loss reporter (`LossReporter`, from `@kaiord/core`) that states, for a KRD input and before writing it, every concept the format will drop: the kind of loss (`LossKind`), how many values or steps, the reasons, and the dotted KRD paths that will not come back. The report SHALL be read from the format's Round-trip contract, never from a hand-written list, and SHALL be proven against a real trip through the writer and reader. Point-of-loss warnings stay; the report is additive.
+
+#### Scenario: Step notes to TCX
+
+- **GIVEN** a structured workout whose warm-up step carries notes
+- **WHEN** the TCX loss reporter reads it
+- **THEN** the report names `step_notes` with a count of 1 and the path of those notes
+
+#### Scenario: The report matches the trip
+
+- **WHEN** every Round-trip case of a format and every fixture goes KRD → format → KRD
+- **THEN** every reported path has lost a value, and every lost value sits under a reported path
+
+#### Scenario: A KRD the writer does not carry
+
+- **WHEN** a recorded activity is given to the TCX, ZWO, Garmin Connect or FIT loss reporter
+- **THEN** the report names `whole_item`

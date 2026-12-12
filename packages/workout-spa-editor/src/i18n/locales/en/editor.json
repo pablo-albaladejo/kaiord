@@ -429,12 +429,6 @@
   "exportFormat": {
     "selectAria": "Select export format",
     "cannotExport": "Cannot export structured workout:",
-    "warnings": {
-      "fit": "FIT format may not support all workout features",
-      "tcx": "TCX format has limited support for advanced targets",
-      "zwo": "ZWO format only supports cycling workouts",
-      "gcn": "GCN format is designed for the Garmin Connect API and may not preserve all features"
-    },
     "descriptions": {
       "fit": "Garmin FIT format - Binary format for fitness devices",
       "tcx": "Training Center XML - Garmin's XML workout format",
@@ -447,6 +441,23 @@
       "version": "Missing version",
       "type": "Missing type",
       "metadata": "Missing metadata"
+    }
+  },
+  "lossNotice": {
+    "title": "This Export to {{format}} drops data",
+    "message": "{{format}} cannot carry: {{items}}.",
+    "confirm": "Export anyway",
+    "cancel": "Cancel",
+    "items": {
+      "whole_item": "this item",
+      "sport": "the sport",
+      "sub_sport": "the sub-sport",
+      "created_time": "the creation date",
+      "step_names": "step names",
+      "step_notes": "step notes",
+      "step_ends": "how steps end",
+      "step_targets": "step targets",
+      "step_intensities": "step intensities"
     }
   }
 }

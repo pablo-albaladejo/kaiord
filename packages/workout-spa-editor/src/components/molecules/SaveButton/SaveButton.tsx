@@ -8,6 +8,7 @@ import { Download } from "lucide-react";
 import { useTranslate } from "../../../i18n/use-translate";
 import type { KRD } from "../../../types/krd";
 import { ExportFormatSelector } from "../ExportFormatSelector/ExportFormatSelector";
+import { LossNotice } from "../LossNotice/LossNotice";
 import { SaveErrorDialog } from "../SaveErrorDialog/SaveErrorDialog";
 import { ProgressBar } from "./ProgressBar";
 import { SaveButtonToasts } from "./SaveButtonToasts";
@@ -37,6 +38,7 @@ export function SaveButton({
     exportProgress,
     downloadAs,
     clearErrors,
+    lossNotice,
     selectedFormat,
     toast: { toasts, dismiss },
   } = useSaveWorkout(workout, ownerProfileId);
@@ -75,6 +77,7 @@ export function SaveButton({
           onRetry={clearErrors}
         />
       )}
+      <LossNotice {...lossNotice} />
       <SaveButtonToasts toasts={toasts} onDismiss={dismiss} />
     </div>
   );

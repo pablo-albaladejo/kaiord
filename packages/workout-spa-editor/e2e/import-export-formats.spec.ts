@@ -365,7 +365,7 @@ test.describe("Import/Export Multiple Formats", () => {
     }
   });
 
-  test("should show a format's warning before it downloads", async ({
+  test("should show the Loss notice before a lossy Export and download on confirmation", async ({
     page,
   }) => {
     // Arrange - Load workout
@@ -386,16 +386,17 @@ test.describe("Import/Export Multiple Formats", () => {
       downloaded = true;
     });
 
-    // Act - Open the download menu without picking a format
+    // Act - Pick GCN, which holds a watt target only as a band
     await page.getByTestId("export-format-selector-button").click();
+    await page.getByTestId("export-format-option-gcn").click();
 
-    // Assert - The FIT option carries its warning before anything downloads
-    const fitOption = page.getByTestId("export-format-option-fit");
-    await expect(fitOption).toBeVisible({ timeout: 2000 });
-    await expect(
-      fitOption.getByText(/FIT format may not support all workout features/i)
-    ).toBeVisible();
+    // Assert - The Loss notice names it before anything downloads
+    const notice = page.getByRole("dialog");
+    await expect(notice).toContainText("step targets (1)");
     expect(downloaded).toBe(false);
+    const downloadPromise = page.waitForEvent("download");
+    await notice.getByRole("button", { name: "Export anyway" }).click();
+    expect((await downloadPromise).suggestedFilename()).toMatch(/\.gcn$/);
   });
 
   test("should handle keyboard shortcuts for import/export", async ({
