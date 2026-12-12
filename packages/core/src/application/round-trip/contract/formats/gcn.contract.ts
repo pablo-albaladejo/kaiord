@@ -20,14 +20,17 @@ export const GCN_ROUND_TRIP: RoundTripContract = {
       field: "metadata.created",
       reason:
         "Garmin Connect stamps createdDate on its server; the writer sends none and the reader stamps the time it reads",
+      loss: "created_time",
     },
     {
       field: "extensions.structured_workout.steps.**.name",
       reason: "a Garmin Connect step has a description but no name",
+      loss: "step_names",
     },
     {
       field: "extensions.structured_workout.subSport",
       reason: "the Garmin Connect workout API takes no sub-sport",
+      loss: "sub_sport",
     },
   ],
   filledIn: [

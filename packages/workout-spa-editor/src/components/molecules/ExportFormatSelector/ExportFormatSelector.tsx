@@ -1,5 +1,6 @@
 /**
- * Dropdown selector for choosing workout export format with descriptions and warnings.
+ * Dropdown selector for choosing workout export format with descriptions.
+ * What a format drops is said by the Loss notice, from the writer's report.
  */
 
 import { type ReactNode, useState } from "react";
@@ -7,10 +8,10 @@ import { type ReactNode, useState } from "react";
 import { useTranslate } from "../../../i18n/use-translate";
 import type { KRD, ValidationError } from "../../../types/krd";
 import type { WorkoutFileFormat } from "../../../utils/file-format-detector";
-import { getFormatWarnings, validateWorkoutForExport } from "./format-helpers";
+import { ExportValidationErrors } from "./ExportValidationErrors";
+import { validateWorkoutForExport } from "./format-helpers";
 import { formatOptions } from "./format-options";
 import { FormatDropdown } from "./FormatDropdown";
-import { FormatWarnings } from "./FormatWarnings";
 
 export type ExportFormatSelectorProps = {
   currentFormat: WorkoutFileFormat;
@@ -26,7 +27,7 @@ export type ExportFormatSelectorProps = {
 };
 
 /**
- * Dropdown selector for export format with descriptions and warnings
+ * Dropdown selector for export format with descriptions
  */
 export function ExportFormatSelector({
   currentFormat,
@@ -70,15 +71,8 @@ export function ExportFormatSelector({
         onFormatSelect={handleFormatSelect}
         disabled={disabled}
         label={label}
-        warningFor={(format) => getFormatWarnings(format, workout, t)}
       />
-      <FormatWarnings
-        // As the download control, a format is read in its option before
-        // the click; repeating it after the download would come too late.
-        format={label ? null : currentFormat}
-        workout={workout}
-        validationErrors={validationErrors}
-      />
+      <ExportValidationErrors validationErrors={validationErrors} />
     </div>
   );
 }

@@ -391,11 +391,10 @@ describe("ExportFormatSelector", () => {
     });
   });
 
-  describe("warnings", () => {
-    it("should show warning for FIT format", () => {
+  describe("loss", () => {
+    it("should name no per-format loss in the options: the Loss notice says it", async () => {
       // Arrange
-
-      // Act
+      const user = userEvent.setup();
       render(
         <ExportFormatSelector
           currentFormat="fit"
@@ -404,82 +403,13 @@ describe("ExportFormatSelector", () => {
         />
       );
 
-      // Assert
-      expect(
-        screen.getByText(/FIT format may not support all workout features/i)
-      ).toBeInTheDocument();
-    });
-
-    it("should show warning for TCX format", () => {
-      // Arrange
-
       // Act
-      render(
-        <ExportFormatSelector
-          currentFormat="tcx"
-          onFormatChange={vi.fn()}
-          workout={mockWorkout}
-        />
+      await user.click(
+        screen.getByRole("button", { name: /select export format/i })
       );
 
       // Assert
-      expect(
-        screen.getByText(/TCX format has limited support for advanced targets/i)
-      ).toBeInTheDocument();
-    });
-
-    it("should show warning for ZWO format", () => {
-      // Arrange
-
-      // Act
-      render(
-        <ExportFormatSelector
-          currentFormat="zwo"
-          onFormatChange={vi.fn()}
-          workout={mockWorkout}
-        />
-      );
-
-      // Assert
-      expect(
-        screen.getByText(/ZWO format only supports cycling workouts/i)
-      ).toBeInTheDocument();
-    });
-
-    it("should show warning for GCN format", () => {
-      // Arrange
-
-      // Act
-      render(
-        <ExportFormatSelector
-          currentFormat="gcn"
-          onFormatChange={vi.fn()}
-          workout={mockWorkout}
-        />
-      );
-
-      // Assert
-      expect(
-        screen.getByText(/GCN format is designed for the Garmin Connect API/i)
-      ).toBeInTheDocument();
-    });
-
-    it("should not show warning for KRD format", () => {
-      // Arrange
-
-      // Act
-      render(
-        <ExportFormatSelector
-          currentFormat="krd"
-          onFormatChange={vi.fn()}
-          workout={mockWorkout}
-        />
-      );
-
-      // Assert
-      expect(
-        screen.queryByText(/may not support all workout features/i)
-      ).not.toBeInTheDocument();
+      expect(screen.queryByRole("note")).not.toBeInTheDocument();
     });
   });
 

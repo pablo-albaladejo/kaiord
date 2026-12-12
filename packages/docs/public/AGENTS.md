@@ -16,7 +16,7 @@ Static assets served by the VitePress documentation site. Contains logos and Ope
 
 ## Subdirectories
 
-None. All assets are in this directory.
+- `fonts/` and `schema/` are GENERATED at build and gitignored: the brand font (`scripts/copy-brand-font.mjs`) and the frozen KRD JSON Schemas served at `/docs/schema/krd/<version>/` (`scripts/publish-krd-schemas.mjs`). Never commit or hand-edit them.
 
 ## For AI Agents
 

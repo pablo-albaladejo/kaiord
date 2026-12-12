@@ -111,6 +111,7 @@ export {
   unsupportedButCarried,
   unusedDeclarations,
 } from "./round-trip-report";
+export { lossReportMismatches } from "./loss-report-check";
 export type {
   FirstReadFixture,
   SourceField,

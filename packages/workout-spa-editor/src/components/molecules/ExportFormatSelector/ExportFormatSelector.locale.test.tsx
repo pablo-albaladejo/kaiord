@@ -20,7 +20,7 @@ describe("ExportFormatSelector in Spanish", () => {
   beforeAll(() => setActiveLocale("es"));
   afterAll(() => appI18n.changeLanguage("en"));
 
-  it("should name the control, describe each format and warn in Spanish", async () => {
+  it("should name the control and describe each format in Spanish", async () => {
     // Arrange
     const user = userEvent.setup();
     render(
@@ -41,11 +41,6 @@ describe("ExportFormatSelector in Spanish", () => {
     expect(
       within(fit).getByText(
         "Formato FIT de Garmin: binario, para dispositivos de entrenamiento"
-      )
-    ).toBeVisible();
-    expect(
-      within(fit).getByText(
-        "Puede que el formato FIT no admita todas las funciones del entreno"
       )
     ).toBeVisible();
   });

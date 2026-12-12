@@ -2,8 +2,10 @@
  * The converter's GCN download goes through the editor's export pipeline
  * with no owning record, so a %FTP workout resolves against the active
  * profile's FTP, and without one it is refused, never written as watts.
+ * Garmin Connect holds a share of FTP only as a watt band, so the Export
+ * waits on its Loss notice.
  */
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -82,6 +84,10 @@ describe("ConvertExport with %FTP power targets", () => {
 
     // Act
     await download();
+    const notice = await screen.findByRole("dialog");
+    await userEvent
+      .setup()
+      .click(within(notice).getByRole("button", { name: "Export anyway" }));
 
     // Assert
     await vi.waitFor(() => expect(downloadWorkout).toHaveBeenCalled());

@@ -14,6 +14,7 @@ import {
   weightMeasurementSchema,
 } from "../health";
 import { krdEventSchema } from "./event";
+import { KRD_VERSION_PATTERN } from "./format-version";
 import { krdLapSchema } from "./lap";
 import { krdMetadataSchema } from "./metadata";
 import { krdRecordSchema } from "./record";
@@ -90,7 +91,7 @@ export type KRDExtensions = z.infer<typeof krdExtensionsSchema>;
  */
 export const krdSchema = z
   .object({
-    version: z.string().regex(/^\d+\.\d+$/),
+    version: z.string().regex(KRD_VERSION_PATTERN),
     type: fileTypeSchema,
     metadata: krdMetadataSchema,
     sessions: z.array(krdSessionSchema).optional(),

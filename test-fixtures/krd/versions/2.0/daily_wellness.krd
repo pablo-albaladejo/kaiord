@@ -1,0 +1,25 @@
+{
+  "version": "2.0",
+  "type": "daily_wellness",
+  "metadata": {
+    "created": "2026-01-08T23:59:00.000Z",
+    "manufacturer": "kaiord"
+  },
+  "extensions": {
+    "health": {
+      "daily": {
+        "kind": "daily",
+        "version": "2.0",
+        "date": "2026-01-08",
+        "steps": 8000,
+        "activeCalories": 400,
+        "restingCalories": 1650,
+        "intensityMinutes": {
+          "moderate": 20,
+          "vigorous": 10
+        },
+        "floorsClimbed": 8
+      }
+    }
+  }
+}

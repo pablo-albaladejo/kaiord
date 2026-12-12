@@ -1,5 +1,5 @@
 import type { KRD, Logger } from "@kaiord/core";
-import { fileTypeSchema } from "@kaiord/core";
+import { CURRENT_KRD_VERSION, fileTypeSchema } from "@kaiord/core";
 
 import { fitMessageKeySchema } from "../../schemas/fit-message-keys";
 import type { FitMessages } from "../../shared/types";
@@ -11,8 +11,6 @@ import {
   fitMonitoringSchema,
 } from "./fit-monitoring.schema";
 import { mapFitMonitoringToKrdDaily } from "./health-daily.converter";
-
-const KRD_VERSION = "2.0" as const;
 
 const parseMonitoringInfo = (
   raw: unknown[],
@@ -63,7 +61,7 @@ export const convertFitToKrdHealthDaily = (
   const daily = mapFitMonitoringToKrdDaily(info, monitoring);
 
   return {
-    version: KRD_VERSION,
+    version: CURRENT_KRD_VERSION,
     type: fileTypeSchema.enum.daily_wellness,
     metadata: buildHealthMetadata(fileId),
     extensions: daily ? { health: { daily } } : undefined,

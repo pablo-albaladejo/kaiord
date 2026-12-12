@@ -12,6 +12,7 @@ Interface-only definitions ("ports" in hexagonal terminology). Pure `type` decla
 | File | Description |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------ | ---------- |
 | `format-strategy.ts` | The four conversion port types: `BinaryReader`/`BinaryWriter` (Uint8Array ↔ KRD) and `TextReader`/`TextWriter` (string ↔ KRD). |
+| `loss-report.ts` | `LossReporter = (krd) => LossReport`: what a format writer drops of a KRD, before writing it. `LossItem { what: LossKind; count; reasons; fields }` names the concept once for every format (`step_notes`, `step_targets`, `whole_item`, …) so a Loss notice is worded per concept. Built by `application/loss/report-losses.ts` from a Round-trip contract; each adapter exports its reporter (`fitLossReporter`, `tcxLossReporter`, `zwiftLossReporter`, `garminLossReporter`). |
 | `logger.ts` | `Logger` interface (`debug`/`info`/`warn`/`error`, each taking a message and optional context record) and `LogLevel` union. |
 | `auth-provider.ts` | `AuthProvider` port (`login`/`is_authenticated`/`export_tokens`/`restore_tokens`/`logout`) and opaque `TokenData = Record<string, unknown>`. |
 | `token-store.ts` | `TokenStore` port (`save`/`load`/`clear`) for persisting `TokenData` between sessions. |

@@ -27,11 +27,13 @@ export type {
   KRD,
   KRDEvent,
   KRDExtensions,
+  KrdFormatVersion,
   KRDLap,
   KRDLapTrigger,
   KRDMetadata,
   KRDRecord,
   KRDSession,
+  KrdVersionParts,
   LengthUnit,
   MacroNutrients,
   MealSlot,
@@ -72,6 +74,7 @@ export {
   BODY_FAT_TOLERANCE_PERCENT,
   bodyCompositionSchema,
   clearNoteOrigin,
+  compareKrdVersions,
   convertLengthToMeters,
   createFitParsingError,
   createGarminParsingError,
@@ -88,6 +91,7 @@ export {
   createWorkoutKRD,
   createZwiftParsingError,
   createZwiftValidationError,
+  CURRENT_KRD_VERSION,
   DAILY_KCAL_TOLERANCE,
   DAILY_STEPS_TOLERANCE,
   dailyWellnessSchema,
@@ -130,11 +134,13 @@ export {
   mealSlotSchema,
   MissingFtpError,
   MissingMaxHeartRateError,
+  parseKrdVersion,
   percentFtpToZone,
   plannedSessionSchema,
   plannedSessionStatusSchema,
   POWER_ZONE_PERCENT_FTP,
   POWER_ZONES,
+  PUBLISHED_KRD_VERSIONS,
   repetitionBlockSchema,
   ServiceApiError,
   ServiceAuthError,
@@ -164,6 +170,7 @@ export {
   trainingZoneSetSchema,
   trainingZonesSchema,
   UnsupportedKrdTypeError,
+  upcastKrd,
   validateKrd,
   VITALS_RESPIRATORY_RATE_TOLERANCE,
   VITALS_RESTING_HEART_RATE_TOLERANCE,
@@ -191,6 +198,12 @@ export type {
   TextWriter,
 } from "./ports/format-strategy";
 export type { Logger, LogLevel } from "./ports/logger";
+export type {
+  LossItem,
+  LossKind,
+  LossReport,
+  LossReporter,
+} from "./ports/loss-report";
 export type { TokenStore } from "./ports/token-store";
 export type {
   ListOptions,
@@ -264,6 +277,7 @@ export type { ComputePeriodizedTargetInput } from "./application/energy/periodiz
 export { computePeriodizedTarget } from "./application/energy/periodized-target";
 
 // Round-Trip Validation
+export { reportLosses } from "./application/loss/report-losses";
 export { compareKRDs } from "./application/round-trip/compare-krds";
 export { DECLARED_TOLERANCES } from "./application/round-trip/contract/declared-tolerances";
 export { diffRoundTrip } from "./application/round-trip/contract/diff-round-trip";

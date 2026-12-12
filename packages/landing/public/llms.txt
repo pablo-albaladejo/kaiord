@@ -17,7 +17,7 @@ Key facts:
   product events, never workouts, health data or keys. Kaiord keeps no
   accounts and stores no user data on its servers.
 - The Kaiord SDK converts workout files between FIT, TCX, ZWO and GCN
-  (Garmin Connect) through KRD, the SDK's internal canonical model.
+  (Garmin Connect) through KRD, a public, versioned standard.
 - A CLI (`kaiord convert`) and an MCP server (`@kaiord/mcp`) expose the same
   conversion pipeline to scripts and AI agents.
 
@@ -58,8 +58,9 @@ Key facts:
   between FIT, TCX, ZWO, and Garmin Connect (with per-pair fidelity notes)
 - [Why Kaiord?](https://kaiord.com/docs/guide/why-kaiord.md): one SDK for
   every workout file format
-- [KRD format](https://kaiord.com/docs/formats/krd.md): the SDK's internal
-  canonical model, which every conversion goes through
+- [KRD format](https://kaiord.com/docs/formats/krd.md): the public, versioned
+  standard every conversion goes through, with a JSON Schema for each format
+  version
 - [MCP tools](https://kaiord.com/docs/mcp/tools.md): use Kaiord tools from
   AI assistants via the Model Context Protocol
 - [Docs index for LLMs](https://kaiord.com/docs/llms.txt): per-page markdown

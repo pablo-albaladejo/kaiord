@@ -27,4 +27,5 @@ export const tcxWriter: TextWriter = createTcxWriter();
 
 export { createFastXmlTcxReader, createFastXmlTcxWriter };
 export { createXsdTcxValidator };
+export { tcxLossReporter } from "./adapters/tcx-loss-reporter";
 export type { TcxValidationResult, TcxValidator } from "./types";

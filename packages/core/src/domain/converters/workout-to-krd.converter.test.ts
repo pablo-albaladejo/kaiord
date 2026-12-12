@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { POOL_LENGTH_25 } from "../../test-utils/tolerance-constants";
+import { CURRENT_KRD_VERSION } from "../schemas/krd/format-version";
 import { KrdValidationError } from "../types/errors";
 import { createWorkoutKRD } from "./workout-to-krd.converter";
 
@@ -30,7 +31,7 @@ describe("createWorkoutKRD", () => {
     });
 
     // Assert
-    expect(krd.version).toBe("1.0");
+    expect(krd.version).toBe(CURRENT_KRD_VERSION);
     expect(krd.type).toBe("structured_workout");
     expect(krd.extensions?.structured_workout).toEqual(validWorkout);
   });

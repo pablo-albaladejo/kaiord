@@ -1,4 +1,5 @@
 import type { Logger } from "@kaiord/core";
+import { CURRENT_KRD_VERSION } from "@kaiord/core";
 import { describe, expect, it, vi } from "vitest";
 
 import { PARSER_NUMERICS } from "../test-utils";
@@ -41,7 +42,7 @@ describe("createFastXmlZwiftReader", () => {
       // Assert
       expect(mockValidator).toHaveBeenCalledWith(validXml);
       expect(result).toBeDefined();
-      expect(result.version).toBe("1.0");
+      expect(result.version).toBe(CURRENT_KRD_VERSION);
       expect(result.type).toBe("structured_workout");
     });
 
