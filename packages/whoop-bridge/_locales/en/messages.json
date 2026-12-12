@@ -4,7 +4,7 @@
     "description": "Extension name shown in the Chrome Web Store, the toolbar and the popup header. The product name: never translated."
   },
   "extDescription": {
-    "message": "Connects the Kaiord editor to your WHOOP recovery & sleep data through your open WHOOP session — no developer app, no passwords.",
+    "message": "Connects the Kaiord App to your WHOOP recovery & sleep data via your own browser session",
     "description": "Extension description shown in the Chrome Web Store."
   },
   "checking": {
