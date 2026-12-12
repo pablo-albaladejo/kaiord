@@ -39,4 +39,27 @@ describe("browser entry", () => {
     expect(krd.type).toBe("structured_workout");
     expect(written).toContain("<workout_file");
   });
+
+  it("should report what a ZWO Export drops, as the Node entry does", async () => {
+    // Arrange
+    spyOnConsole();
+    const { zwiftLossReporter, zwiftReader } = await import("./browser");
+    const krd = await zwiftReader(loadZwoFixture("WorkoutIndividualSteps.zwo"));
+    const lossy = {
+      ...krd,
+      extensions: {
+        ...krd.extensions,
+        structured_workout: {
+          ...(krd.extensions?.structured_workout as object),
+          subSport: "indoor_cycling",
+        },
+      },
+    };
+
+    // Act
+    const report = await zwiftLossReporter(lossy);
+
+    // Assert
+    expect(report.items.map((item) => item.what)).toContain("sub_sport");
+  });
 });

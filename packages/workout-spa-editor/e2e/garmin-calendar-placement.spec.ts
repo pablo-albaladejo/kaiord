@@ -33,6 +33,7 @@ import {
   seedDefaultProfile,
   seedWorkouts,
 } from "./helpers/seed-dexie";
+import { sendThroughLossNotice } from "./helpers/send-loss-notice";
 
 const GARMIN_BRIDGE_STORE_URL =
   "https://chromewebstore.google.com/detail/kaiord-garmin-bridge/innelncjhkdokailkinkchppgekennoe";
@@ -80,7 +81,10 @@ test.describe("Garmin calendar placement", () => {
     await openReadyWorkout(page, page, { features: null });
 
     // Act
-    await page.getByTestId("send-to-garmin-button").click();
+    await sendThroughLossNotice(
+      page,
+      page.getByTestId("send-to-garmin-button")
+    );
 
     // Assert
     await expect(ribbon(page)).toContainText(
@@ -100,7 +104,10 @@ test.describe("Garmin calendar placement", () => {
     await page.route(/garmin-workout-operations/, (route) => route.abort());
 
     // Act
-    await page.getByTestId("send-to-garmin-button").click();
+    await sendThroughLossNotice(
+      page,
+      page.getByTestId("send-to-garmin-button")
+    );
 
     // Assert
     await expect(ribbon(page)).toContainText(
@@ -123,7 +130,10 @@ test.describe("Garmin calendar placement", () => {
       features: ["calendar-write-v1"],
       failures: { schedule: [AMBIGUOUS_500] },
     });
-    await page.getByTestId("send-to-garmin-button").click();
+    await sendThroughLossNotice(
+      page,
+      page.getByTestId("send-to-garmin-button")
+    );
     await expect.poll(() => garminStubActions(page)).toContain("schedule");
     await page.clock.fastForward(SETTLE_MS);
     await expect(ribbon(page)).toContainText("Garmin did not confirm");
@@ -151,11 +161,17 @@ test.describe("Garmin calendar placement", () => {
     const second = await context.newPage();
     await second.goto(appUrl(`/workout/${workoutId}`));
     await expect(second.getByTestId("send-to-garmin-button")).toBeVisible();
-    await page.getByTestId("send-to-garmin-button").click();
+    await sendThroughLossNotice(
+      page,
+      page.getByTestId("send-to-garmin-button")
+    );
     await expect.poll(() => garminStubActions(page)).toContain("push");
 
     // Act
-    await second.getByTestId("send-to-garmin-button").click();
+    await sendThroughLossNotice(
+      second,
+      second.getByTestId("send-to-garmin-button")
+    );
 
     // Assert
     await expect(ribbon(second)).toContainText("already being sent");
@@ -174,7 +190,10 @@ test.describe("Garmin calendar placement", () => {
     const workoutId = await openReadyWorkout(page, page, {
       holds: ["schedule"],
     });
-    await page.getByTestId("send-to-garmin-button").click();
+    await sendThroughLossNotice(
+      page,
+      page.getByTestId("send-to-garmin-button")
+    );
     await expect.poll(() => garminStubActions(page)).toContain("schedule");
     await page.reload();
     // The reload is the subject and already booted the app on the seeded
@@ -188,7 +207,7 @@ test.describe("Garmin calendar placement", () => {
     await expect(send).toBeEnabled();
 
     // Act
-    await send.click();
+    await sendThroughLossNotice(page, send);
 
     // Assert
     await expect(
