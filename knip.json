@@ -23,6 +23,11 @@
       "project": ["src/**/*.ts"],
       "ignore": ["src/**/*.test.ts"]
     },
+    "packages/csv": {
+      "entry": ["src/index.ts"],
+      "project": ["src/**/*.ts"],
+      "ignore": ["src/**/*.test.ts"]
+    },
     "packages/garmin": {
       "entry": ["src/index.ts"],
       "project": ["src/**/*.ts"],

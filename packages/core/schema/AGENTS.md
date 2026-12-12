@@ -39,6 +39,7 @@ Any change to what `krdSchema` accepts is a new format version: a new minor (`2.
 4. Add one synthetic fixture per KRD type the new frozen schema accepts, under `test-fixtures/krd/versions/<new>/`. Synthetic data only; never anyone's real export.
 5. Add an upcast step for the previous version in `UPCAST_STEPS` (`src/domain/validation/upcast-krd.ts`). It returns a new document one version up and never mutates its input. For an additive minor the step only restamps `version`.
 6. Add a changeset for `@kaiord/core` and every adapter whose output changes.
+7. Publish it: add the specification page `packages/docs/formats/krd/<new>/index.md` (linking `https://kaiord.com/docs/schema/krd/<new>/krd.json`), a row in the "Format versions" table of `packages/docs/formats/krd.md` and of `docs/krd-format.md`, and the register entry for that row in `claims/docs.json`. The docs build copies every `krd/<version>/` to `https://kaiord.com/docs/schema/krd/<version>/` with that address as its `$id` (`packages/docs/scripts/publish-krd-schemas.mjs`); `packages/docs/scripts/publish-krd-schemas.test.mjs` fails while a frozen version has no page.
 
 Never delete or edit a published version's frozen schema or fixtures to make a test pass. If an older fixture stops upcasting to valid current KRD, the change broke files people already have: fix the change or the upcast step.
 

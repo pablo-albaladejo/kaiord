@@ -27,7 +27,7 @@ export function IntervalsSendButton({
   full = false,
 }: IntervalsSendButtonProps) {
   const t = useTranslate("workout-detail");
-  const { status, start, confirm, cancel } = useIntervalsSendFlow(workout);
+  const { status, start, lossNotice } = useIntervalsSendFlow(workout);
   const failed = status.step === "failed" ? status.state : null;
   const notice = useConnectionNotice(failed, PLATFORM);
   const widthClass = full ? "w-full" : "";
@@ -68,16 +68,7 @@ export function IntervalsSendButton({
           {t("footer.intervalsNotWritten")}
         </p>
       )}
-      <LossNotice
-        pending={
-          status.step === "notice"
-            ? { notice: status.notice, format: "zwo" }
-            : null
-        }
-        destination={PLATFORM}
-        onConfirm={confirm}
-        onCancel={cancel}
-      />
+      <LossNotice {...lossNotice} />
     </div>
   );
 }

@@ -8,6 +8,7 @@ import type { GarminPlacementNotice } from "../../../hooks/use-garmin-placement-
 import { useTranslate } from "../../../i18n/use-translate";
 import type { WorkoutRecord } from "../../../types/calendar-record";
 import { Button } from "../../atoms/Button";
+import { LossNotice } from "../LossNotice/LossNotice";
 import { PlacementFeedback } from "./PlacementFeedback";
 import { PushFeedback } from "./PushFeedback";
 import { useGarminPlacement } from "./useGarminPlacement";
@@ -69,6 +70,7 @@ export const GarminPushButton: React.FC<{
           onReset={() => setPushing({ status: "idle" })}
         />
       )}
+      <LossNotice {...placement.lossNotice} />
     </div>
   );
 };

@@ -1,55 +1,48 @@
 /**
- * The Loss notice: before an Export, or a Send to a Platform, in a format
+ * The Loss notice: before an Export to a format, or a Send to a Platform,
  * that cannot carry everything, it names what will be dropped and how many,
- * built from the writer's loss report. Nothing goes until the athlete
- * confirms.
+ * built from the loss report. Nothing goes until the athlete confirms.
  */
 
 import type { LossReport } from "@kaiord/core";
 
 import { useTranslate } from "../../../i18n/use-translate";
-import type { WorkoutFileFormat } from "../../../utils/file-format-detector";
-import { getFormatName } from "../../../utils/file-format-metadata";
+import {
+  getFormatName,
+  type TakeFormat,
+} from "../../../utils/file-format-metadata";
 import { ConfirmationModal } from "../ConfirmationModal";
+import type { SendPlatform } from "./send-platform";
+
+/** An Export to a format, or a Send to a Platform, held for confirmation. */
+export type HeldTake =
+  | { notice: LossReport; format: TakeFormat }
+  | { notice: LossReport; platform: SendPlatform };
 
 export type LossNoticeProps = {
-  /** The Export held for confirmation, or null when none is. */
-  pending: { notice: LossReport; format: WorkoutFileFormat } | null;
+  /** The Export or Send held for confirmation, or null when none is. */
+  pending: HeldTake | null;
   onConfirm: () => void;
   onCancel: () => void;
-  /** The Platform a Send goes to; without it the notice is for an Export. */
-  destination?: string;
 };
 
-export function LossNotice({
-  pending,
-  onConfirm,
-  onCancel,
-  destination,
-}: LossNoticeProps) {
+export function LossNotice({ pending, onConfirm, onCancel }: LossNoticeProps) {
   const t = useTranslate("editor");
   if (!pending) return null;
-  const format = getFormatName(pending.format);
+  const isSend = "platform" in pending;
+  const format = isSend
+    ? t(`lossNotice.platforms.${pending.platform}`)
+    : getFormatName(pending.format);
+  const copy = isSend ? "lossNotice.send" : "lossNotice";
   const items = pending.notice.items
     .map((i) => `${t(`lossNotice.items.${i.what}`)} (${i.count})`)
     .join(", ");
-  const words = destination
-    ? {
-        title: t("lossNotice.send.title", { destination }),
-        message: t("lossNotice.send.message", { destination, format, items }),
-        confirm: t("lossNotice.send.confirm"),
-      }
-    : {
-        title: t("lossNotice.title", { format }),
-        message: t("lossNotice.message", { format, items }),
-        confirm: t("lossNotice.confirm"),
-      };
   return (
     <ConfirmationModal
       isOpen
-      title={words.title}
-      message={words.message}
-      confirmLabel={words.confirm}
+      title={t(`${copy}.title`, { format })}
+      message={t("lossNotice.message", { format, items })}
+      confirmLabel={t(`${copy}.confirm`)}
       cancelLabel={t("lossNotice.cancel")}
       onConfirm={onConfirm}
       onCancel={onCancel}

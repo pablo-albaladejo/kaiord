@@ -79,6 +79,10 @@ flags:
     paths:
       - packages/zwo/src/
     carryforward: true
+  csv:
+    paths:
+      - packages/csv/src/
+    carryforward: true
   garmin:
     paths:
       - packages/garmin/src/

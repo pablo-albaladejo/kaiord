@@ -55,12 +55,14 @@ export const prepareIntervalsSend = async (
     if (!key) return { ok: false, state: "signed-out", sent: 0 };
     let sent = 0;
     for (const [i, { w, krd }] of items.entries()) {
+      const file = files[i];
+      if (!file) break;
       const answer = await deps.post(key, {
         date: w.date,
         name: nameOf(krd),
         sport: w.sport,
-        fileName: files[i].name,
-        zwo: new TextDecoder().decode(files[i].bytes),
+        fileName: file.name,
+        zwo: new TextDecoder().decode(file.bytes),
       });
       if (answer !== "sent")
         return { ok: false, state: STATE_FOR[answer], sent };

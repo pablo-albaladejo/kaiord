@@ -70,7 +70,7 @@ describe("IntervalsSendButton", () => {
 
     // Assert
     expect(
-      await screen.findByText(/lossNotice\.send\.message intervals\.icu ZWO/)
+      await screen.findByText(/lossNotice\.message lossNotice\.platforms\.intervals/)
     ).toHaveTextContent("lossNotice.items.step_notes (2)");
     expect(send).not.toHaveBeenCalled();
   });
