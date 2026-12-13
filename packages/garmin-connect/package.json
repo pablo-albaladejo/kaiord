@@ -1,6 +1,6 @@
 {
   "name": "@kaiord/garmin-connect",
-  "version": "10.5.0",
+  "version": "10.6.0",
   "description": "Unofficial Garmin Connect client for the Kaiord SDK, not a Garmin API",
   "type": "module",
   "main": "./dist/index.js",

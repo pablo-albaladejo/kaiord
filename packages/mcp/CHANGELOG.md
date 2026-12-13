@@ -1,5 +1,22 @@
 # @kaiord/mcp
 
+## 10.6.0
+
+### Patch Changes
+
+- 1ff45ff: The MCP server's instructions describe the Kaiord SDK instead of a "fitness data framework". `@kaiord/garmin-connect` says it is an unofficial Garmin Connect client, not a Garmin API. The landing's data statement names every destination of the athlete's data, intervals.icu included, and says separately what Umami analytics records. The App's page description no longer says data never leaves the browser or that it syncs with Garmin and WHOOP: it sends workouts to Garmin Connect and reads WHOOP recovery and sleep. The docs home, getting started and converters pages drop "framework", "lossless" and "round-trip safe".
+- Updated dependencies [6ed56a4]
+- Updated dependencies [e1b6176]
+- Updated dependencies [b11935e]
+- Updated dependencies [222a105]
+- Updated dependencies [1ff45ff]
+  - @kaiord/core@10.6.0
+  - @kaiord/garmin@10.6.0
+  - @kaiord/fit@10.6.0
+  - @kaiord/tcx@10.6.0
+  - @kaiord/zwo@10.6.0
+  - @kaiord/garmin-connect@10.6.0
+
 ## 10.5.1
 
 ### Patch Changes

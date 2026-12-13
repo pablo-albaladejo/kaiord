@@ -1,6 +1,6 @@
 {
   "name": "@kaiord/i18n",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "description": "Framework-agnostic i18n mechanism (locales, dictionaries, translator factory) shared across Kaiord surfaces",
   "type": "module",

@@ -1,5 +1,25 @@
 # Changelog
 
+## 10.6.0
+
+### Patch Changes
+
+- b11935e: The landing and the READMEs say only what the code makes true, and every claim on them points to its proof in the claims register (`claims/landing.json`, `claims/readme.json`). Kaiord is described as two products, the Kaiord SDK and the Kaiord App, and KRD as the SDK's internal canonical model. "No backend" and "nothing leaves your device" give way to the real statement: no accounts and no user data stored on Kaiord's servers, and data leaves the device only to destinations the athlete set up. "Lossless" and "round-trip safe" are withdrawn until each format has a Round-trip test. The landing's code example now imports `fromBinary` and `toText` from `@kaiord/core`, where they live.
+- Updated dependencies [fbca74d]
+- Updated dependencies [6ed56a4]
+- Updated dependencies [4c46bd3]
+- Updated dependencies [e1b6176]
+- Updated dependencies [b11935e]
+- Updated dependencies [222a105]
+- Updated dependencies [1ff45ff]
+  - @kaiord/i18n@0.0.1
+  - @kaiord/core@10.6.0
+  - @kaiord/garmin@10.6.0
+  - @kaiord/fit@10.6.0
+  - @kaiord/tcx@10.6.0
+  - @kaiord/zwo@10.6.0
+  - @kaiord/garmin-connect@10.6.0
+
 ## 10.5.1
 
 ### Patch Changes

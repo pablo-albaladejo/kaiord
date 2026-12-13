@@ -1,6 +1,6 @@
 {
   "name": "@kaiord/core",
-  "version": "10.5.2",
+  "version": "10.6.0",
   "description": "Core library for the Kaiord SDK",
   "type": "module",
   "main": "./dist/index.js",

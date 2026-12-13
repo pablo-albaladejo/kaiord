@@ -1,5 +1,16 @@
 # @kaiord/core
 
+## 10.6.0
+
+### Minor Changes
+
+- 6ed56a4: A Workout built from a Coaching Activity keeps the coach's cue for each stretch as that step's note. The AI parser's output carries each step's note and whether the coach or the AI wrote it (prompt 1.4.0). A Workout read from the coach's steps table keeps the table's steps and, when an AI is configured, a notes-only call adds the cue before each step's HR range; it can only add notes, and when it fails the Workout keeps its HR ranges and a notice says so. The editor labels a note the AI wrote on its own "AI" until it is edited. `@kaiord/core` exports `markAiNote`, `isAiNote`, `clearNoteOrigin` and `STEP_NOTE_MAX`; `@kaiord/ai/agents` exports the step-notes agent. The Garmin bridge admits a workout description up to 1024 characters, and the Garmin writer cuts a longer one to fit.
+- 222a105: Every format the Kaiord SDK reads and writes has a Round-trip test. `@kaiord/core` exports `diffRoundTrip`, which compares every value of two KRDs within `DECLARED_TOLERANCES` (time ±1 s, distance ±1 m, power ±1 W or ±1 % FTP, heart rate ±1 bpm or ±0.5 % of maximum, cadence ±1 rpm, pace ±0.01 m/s), and one Round-trip contract per format (`FIT_ROUND_TRIP`, `TCX_ROUND_TRIP`, `ZWO_ROUND_TRIP`, `GCN_ROUND_TRIP`) naming, with a reason, each field the format cannot carry; `@kaiord/core/test-utils` exports `buildRoundTripCases` and `roundTripReport` to run them. The tests found and fixed: FIT wrote the manufacturer `dynastream` as `dynastreamOem`, dropped a Garmin product name, did not write workout notes to the workout description, and failed to write a note longer than the 254 bytes of a FIT string (it is now cut on a character boundary); TCX and Garmin Connect dropped workout notes, now written as the TCX `Notes` and the Garmin Connect workout `description`. `@kaiord/core/test-utils` also exports `firstReadReport` and `sourceValuesOf`, which check that the first read of a real file keeps every field KRD can hold; that check found and fixed: TCX skipped lap-button (`UserInitiated_t`), calorie and heart-rate-below steps and read a custom heart-rate zone in beats per minute and a `Cadence_t` target as no target; Garmin Connect read a `cadence.zone` target as no target, dropped a stroke or equipment given only by its id, and replaced the workout's `createdDate` with the time it was read.
+
+### Patch Changes
+
+- b11935e: The landing and the READMEs say only what the code makes true, and every claim on them points to its proof in the claims register (`claims/landing.json`, `claims/readme.json`). Kaiord is described as two products, the Kaiord SDK and the Kaiord App, and KRD as the SDK's internal canonical model. "No backend" and "nothing leaves your device" give way to the real statement: no accounts and no user data stored on Kaiord's servers, and data leaves the device only to destinations the athlete set up. "Lossless" and "round-trip safe" are withdrawn until each format has a Round-trip test. The landing's code example now imports `fromBinary` and `toText` from `@kaiord/core`, where they live.
+
 ## 10.5.2
 
 ### Patch Changes
