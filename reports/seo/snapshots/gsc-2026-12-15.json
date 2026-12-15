@@ -1,0 +1,792 @@
+{
+  "entry": {
+    "date": "2026-12-15",
+    "source": "gsc",
+    "window": {
+      "start": "2026-12-06",
+      "end": "2026-12-12"
+    },
+    "clicks": 8,
+    "impressions": 148,
+    "ctr": 0.05405405405405406,
+    "position": 10.8,
+    "indexed": 31,
+    "sitemapUrlCount": 53,
+    "sitemapSubmitted": true,
+    "topQueries": [
+      {
+        "query": "1 recovery whoop",
+        "clicks": 0,
+        "impressions": 1,
+        "position": 31
+      },
+      {
+        "query": "conver-fit",
+        "clicks": 0,
+        "impressions": 1,
+        "position": 20
+      },
+      {
+        "query": "editor free workout",
+        "clicks": 0,
+        "impressions": 1,
+        "position": 7
+      },
+      {
+        "query": "editor workout",
+        "clicks": 0,
+        "impressions": 3,
+        "position": 5
+      },
+      {
+        "query": "fit file converter",
+        "clicks": 0,
+        "impressions": 1,
+        "position": 6
+      },
+      {
+        "query": "healthy course editor",
+        "clicks": 0,
+        "impressions": 1,
+        "position": 7
+      },
+      {
+        "query": "kaicord",
+        "clicks": 0,
+        "impressions": 1,
+        "position": 10
+      },
+      {
+        "query": "kaiord",
+        "clicks": 0,
+        "impressions": 2,
+        "position": 1
+      },
+      {
+        "query": "laptop workout editor",
+        "clicks": 0,
+        "impressions": 1,
+        "position": 1
+      },
+      {
+        "query": "login workout editor",
+        "clicks": 0,
+        "impressions": 1,
+        "position": 33
+      }
+    ]
+  },
+  "byQuery": [
+    {
+      "keys": [
+        "1 recovery whoop"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 31
+    },
+    {
+      "keys": [
+        "conver-fit"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 20
+    },
+    {
+      "keys": [
+        "editor free workout"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "keys": [
+        "editor workout"
+      ],
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "keys": [
+        "fit file converter"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "healthy course editor"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "keys": [
+        "kaicord"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "keys": [
+        "kaiord"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "keys": [
+        "laptop workout editor"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "keys": [
+        "login workout editor"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 33
+    },
+    {
+      "keys": [
+        "online editor workout"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "keys": [
+        "workout editor"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 34
+    },
+    {
+      "keys": [
+        "workout editor download"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "keys": [
+        "workout editor flight"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 15
+    },
+    {
+      "keys": [
+        "workout editor free"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 22
+    },
+    {
+      "keys": [
+        "workout editor login"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "keys": [
+        "workout game editor"
+      ],
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 4.333333333333334
+    },
+    {
+      "keys": [
+        "workout laptop editor"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "keys": [
+        "workout ticket editor"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "ガーミン fit 変換"
+      ],
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 25.8
+    }
+  ],
+  "byPage": [
+    {
+      "keys": [
+        "https://kaiord.com/docs/convert/fit-to-zwo"
+      ],
+      "clicks": 2,
+      "impressions": 12,
+      "ctr": 0.16666666666666666,
+      "position": 6.5
+    },
+    {
+      "keys": [
+        "https://kaiord.com/docs/convert/garmin-to-fit"
+      ],
+      "clicks": 2,
+      "impressions": 22,
+      "ctr": 0.09090909090909091,
+      "position": 15.454545454545455
+    },
+    {
+      "keys": [
+        "https://kaiord.com/docs/"
+      ],
+      "clicks": 1,
+      "impressions": 10,
+      "ctr": 0.1,
+      "position": 14.1
+    },
+    {
+      "keys": [
+        "https://kaiord.com/docs/convert/fit-to-garmin"
+      ],
+      "clicks": 1,
+      "impressions": 3,
+      "ctr": 0.3333333333333333,
+      "position": 5.666666666666667
+    },
+    {
+      "keys": [
+        "https://kaiord.com/docs/convert/tcx-to-fit"
+      ],
+      "clicks": 1,
+      "impressions": 5,
+      "ctr": 0.2,
+      "position": 4.6
+    },
+    {
+      "keys": [
+        "https://kaiord.com/docs/convert/tcx-to-garmin"
+      ],
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 1,
+      "position": 1
+    },
+    {
+      "keys": [
+        "https://kaiord.com/"
+      ],
+      "clicks": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 3.6923076923076925
+    },
+    {
+      "keys": [
+        "https://kaiord.com/app/"
+      ],
+      "clicks": 0,
+      "impressions": 31,
+      "ctr": 0,
+      "position": 11.709677419354838
+    },
+    {
+      "keys": [
+        "https://kaiord.com/docs/convert/"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3.5
+    },
+    {
+      "keys": [
+        "https://kaiord.com/docs/convert/fit-to-zwo#_3-sdk"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "keys": [
+        "https://kaiord.com/docs/convert/fit-to-zwo#three-ways-to-convert"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "keys": [
+        "https://kaiord.com/docs/convert/zwo-to-fit"
+      ],
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 5.636363636363637
+    },
+    {
+      "keys": [
+        "https://kaiord.com/docs/convert/zwo-to-garmin"
+      ],
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 2.75
+    },
+    {
+      "keys": [
+        "https://kaiord.com/docs/convert/zwo-to-tcx"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4.5
+    },
+    {
+      "keys": [
+        "https://kaiord.com/docs/es/guide/move-coach-sessions"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "keys": [
+        "https://kaiord.com/docs/es/guide/whoop-recovery-in-plan"
+      ],
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 36.4
+    },
+    {
+      "keys": [
+        "https://kaiord.com/docs/formats/fit.html"
+      ],
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 7.777777777777778
+    },
+    {
+      "keys": [
+        "https://kaiord.com/docs/formats/zwo"
+      ],
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 8.25
+    },
+    {
+      "keys": [
+        "https://kaiord.com/docs/guide/kaiord-vs-trainingpeaks-intervals-garmin"
+      ],
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 7.25
+    },
+    {
+      "keys": [
+        "https://kaiord.com/docs/guide/whoop-recovery-in-plan"
+      ],
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 19
+    },
+    {
+      "keys": [
+        "https://kaiord.com/es/"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 29
+    }
+  ],
+  "sitemaps": {
+    "sitemap": [
+      {
+        "path": "https://kaiord.com/sitemap.xml",
+        "lastSubmitted": "2026-08-10T08:24:57.160Z",
+        "isPending": false,
+        "isSitemapsIndex": true,
+        "lastDownloaded": "2026-12-13T15:04:09.350Z",
+        "warnings": "0",
+        "errors": "0",
+        "contents": [
+          {
+            "type": "web",
+            "submitted": "53",
+            "indexed": "0"
+          }
+        ]
+      }
+    ]
+  },
+  "inspections": [
+    {
+      "url": "https://kaiord.com/",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-12-09T15:17:11Z"
+    },
+    {
+      "url": "https://kaiord.com/es/",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-12-10T21:04:32Z"
+    },
+    {
+      "url": "https://kaiord.com/app/",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-28T00:38:57Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/api/cli/",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "lastCrawlTime": null
+    },
+    {
+      "url": "https://kaiord.com/docs/api/core/README",
+      "verdict": "NEUTRAL",
+      "coverageState": "Crawled - currently not indexed",
+      "lastCrawlTime": "2026-08-30T03:34:31Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/api/fit/README",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-17T09:11:50Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/api/garmin-connect/README",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-16T02:06:32Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/api/garmin/README",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-10-12T00:27:40Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/api/",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "lastCrawlTime": null
+    },
+    {
+      "url": "https://kaiord.com/docs/api/mcp/README",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "lastCrawlTime": null
+    },
+    {
+      "url": "https://kaiord.com/docs/api/tcx/README",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "lastCrawlTime": null
+    },
+    {
+      "url": "https://kaiord.com/docs/api/zwo/README",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-30T18:50:30Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/cli/commands",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-12-11T07:43:08Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/convert/fit-to-garmin",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-09-27T09:29:35Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/convert/fit-to-tcx",
+      "verdict": "NEUTRAL",
+      "coverageState": "Crawled - currently not indexed",
+      "lastCrawlTime": "2026-07-22T05:21:58Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/convert/fit-to-zwo",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-08-30T02:22:47Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/convert/garmin-to-fit",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-25T20:24:01Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/convert/garmin-to-tcx",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "lastCrawlTime": null
+    },
+    {
+      "url": "https://kaiord.com/docs/convert/garmin-to-zwo",
+      "verdict": "NEUTRAL",
+      "coverageState": "URL is unknown to Google",
+      "lastCrawlTime": null
+    },
+    {
+      "url": "https://kaiord.com/docs/convert/",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-09-11T09:03:54Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/convert/tcx-to-fit",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-10-09T03:08:03Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/convert/tcx-to-garmin",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-09-11T08:43:49Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/convert/tcx-to-zwo",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "lastCrawlTime": null
+    },
+    {
+      "url": "https://kaiord.com/docs/convert/zwo-to-fit",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-09-26T12:12:20Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/convert/zwo-to-garmin",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-12-11T09:02:25Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/convert/zwo-to-tcx",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-15T07:38:12Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/es/guide/ai-planning-byok",
+      "verdict": "NEUTRAL",
+      "coverageState": "URL is unknown to Google",
+      "lastCrawlTime": null
+    },
+    {
+      "url": "https://kaiord.com/docs/guide/ai-planning-byok",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "lastCrawlTime": null
+    },
+    {
+      "url": "https://kaiord.com/docs/es/guide/install-extensions",
+      "verdict": "NEUTRAL",
+      "coverageState": "URL is unknown to Google",
+      "lastCrawlTime": null
+    },
+    {
+      "url": "https://kaiord.com/docs/guide/install-extensions",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "lastCrawlTime": null
+    },
+    {
+      "url": "https://kaiord.com/docs/es/guide/kaiord-vs-trainingpeaks-intervals-garmin",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-12-11T12:43:10Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/guide/kaiord-vs-trainingpeaks-intervals-garmin",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-25T21:01:42Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/es/guide/move-coach-sessions",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-25T23:17:26Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/guide/move-coach-sessions",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-12-07T20:31:23Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/es/guide/whoop-recovery-in-plan",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-29T21:29:08Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/guide/whoop-recovery-in-plan",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-30T01:05:05Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/es/",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-12-11T10:13:09Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-30T06:05:05Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/formats/fit",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "lastCrawlTime": null
+    },
+    {
+      "url": "https://kaiord.com/docs/formats/gcn",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-12-11T04:34:54Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/formats/krd",
+      "verdict": "NEUTRAL",
+      "coverageState": "Crawled - currently not indexed",
+      "lastCrawlTime": "2026-08-29T04:58:04Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/formats/tcx",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-29T18:59:08Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/formats/zwo",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-08T02:23:36Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/guide/architecture",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "lastCrawlTime": null
+    },
+    {
+      "url": "https://kaiord.com/docs/guide/contributing",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "lastCrawlTime": null
+    },
+    {
+      "url": "https://kaiord.com/docs/guide/getting-started",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-25T21:39:01Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/guide/quick-start",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "lastCrawlTime": null
+    },
+    {
+      "url": "https://kaiord.com/docs/guide/testing",
+      "verdict": "NEUTRAL",
+      "coverageState": "Crawled - currently not indexed",
+      "lastCrawlTime": "2026-09-05T16:01:44Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/guide/why-kaiord",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-02T21:38:26Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/legal/platform-access",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "lastCrawlTime": null
+    },
+    {
+      "url": "https://kaiord.com/docs/legal/privacy-policy",
+      "verdict": "NEUTRAL",
+      "coverageState": "Crawled - currently not indexed",
+      "lastCrawlTime": "2026-11-07T10:48:03Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/mcp/tools",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-10-15T06:03:43Z"
+    },
+    {
+      "url": "https://kaiord.com/docs/project/how-kaiord-is-built",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "lastCrawlTime": null
+    }
+  ]
+}
