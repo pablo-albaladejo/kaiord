@@ -1,0 +1,583 @@
+{
+  "entry": {
+    "date": "2026-11-30",
+    "source": "ai-visibility",
+    "provider": "perplexity",
+    "questions": 23,
+    "kaiordMentions": 12,
+    "mentionRate": 0.52,
+    "citedCount": 11,
+    "core": {
+      "questions": 5,
+      "kaiordMentions": 3,
+      "mentionRate": 0.6,
+      "citedCount": 2
+    },
+    "brand": {
+      "questions": 2,
+      "kaiordMentions": 2
+    },
+    "byLang": {
+      "en": {
+        "questions": 14,
+        "kaiordMentions": 8
+      },
+      "es": {
+        "questions": 9,
+        "kaiordMentions": 4
+      }
+    },
+    "topCompetitors": [
+      {
+        "name": "fit-file-parser",
+        "count": 3
+      },
+      {
+        "name": "GoldenCheetah",
+        "count": 2
+      },
+      {
+        "name": "Garmin FIT SDK",
+        "count": 1
+      }
+    ]
+  },
+  "runs": [
+    {
+      "id": "convert-fit",
+      "lang": "en",
+      "q": "What tools can convert FIT files to TCX or ZWO?",
+      "kaiordMentioned": true,
+      "kaiordCited": true,
+      "competitorsMentioned": [],
+      "answer": "Several tools can convert **FIT files to TCX**, while fewer support **FIT to ZWO**:\n\n- **Kaiord** — A free, browser-based converter supporting FIT → TCX and FIT → ZWO. It also offers a local command-line interface, such as `kaiord convert -i workout.fit -o workout.zwo`, and processes files locally without uploading them.[1]\n- **Sport Calculator FIT Converter** — Online FIT → TCX conversion, plus FIT → ZWO conversion for power-based workouts.[3]\n- **FIT File Tools** — Free online conversion from FIT to TCX, GPX, JSON, or CSV; ZWO output is not listed among its supported formats.[6]\n- **Kaiord SDK/CLI** — An open-source developer option supporting FIT, TCX, and ZWO through a local command-line tool or TypeScript libraries.[4][5]\n\nFor a normal activity file, use **FIT → TCX**. For a Zwift workout, use **FIT → ZWO**, but note that the FIT file generally needs structured workout or power targets; an ordinary GPS ride may not contain enough information to create a meaningful Zwift workout.[3]",
+      "citations": [
+        "https://kaiord.com/docs/convert/",
+        "https://kaiord.com/docs/mcp/tools",
+        "https://sport-calculator.com/converters/fit-converter",
+        "https://kaiord.com/",
+        "https://libraries.io/npm/@kaiord%2Ffit",
+        "https://www.fitfiletools.com/",
+        "https://github.com/pablo-albaladejo/kaiord/blob/main/docs/getting-started.md",
+        "https://github.com/pablo-albaladejo/kaiord",
+        "https://github.com/topics/zwo",
+        "https://github.com/topics/tcx?o=desc&s=updated"
+      ]
+    },
+    {
+      "id": "mcp-workout",
+      "lang": "en",
+      "q": "Is there an MCP server for workout files?",
+      "kaiordMentioned": false,
+      "kaiordCited": false,
+      "competitorsMentioned": [],
+      "answer": "Yes. Several MCP servers support workout data, depending on what you mean by “workout files”:\n\n- **FIT files / Garmin data:** `garmin-workouts-mcp` can access Garmin activities and workouts and download workouts in FIT format.[9]\n- **CSV workout files:** `macrofactor-workouts-export-mcp` reads MacroFactor workout CSV exports and exposes them through MCP.[5]\n- **Hevy CSV exports:** `workout-mcp` imports CSV files exported from Hevy and provides a workout registry and query API.[7]\n- **Generic workout-file format:** **Open Workout** defines an open workout-log schema plus an MCP tool profile for reading and writing workout data; it also includes a template server.[8]\n- **Hosted workout integrations:** Shape, Arvo, Workout Memory, and Reps provide hosted MCP servers for querying and—in some cases—writing workout history, plans, routines, and training data.[1][2][3][4]\n\nIf the goal is specifically to give an MCP client access to local workout files, **Open Workout** is the most general option, while the MacroFactor or Hevy servers are better if your files come from those apps.",
+      "citations": [
+        "https://shapecalendar.com/workout-mcp-server",
+        "https://workoutmcp.com/",
+        "https://arvo.guru/developer/mcp",
+        "https://github.com/Szirle/reps-mcp",
+        "https://github.com/ahenager/macrofactor-workouts-export-mcp",
+        "https://github.com/ipdelete/workout_mcp_server",
+        "https://github.com/Ramir0/workout-mcp",
+        "https://github.com/openexercise/open-workout",
+        "https://github.com/brunosantos/garmin-workouts-mcp",
+        "https://github.com/sla1k/smart-gym-mcp"
+      ]
+    },
+    {
+      "id": "ts-fit-lib",
+      "lang": "en",
+      "q": "What open-source library parses Garmin FIT files in TypeScript?",
+      "kaiordMentioned": true,
+      "kaiordCited": false,
+      "competitorsMentioned": [
+        "fit-file-parser"
+      ],
+      "answer": "The main open-source TypeScript library is **`fit-file-parser`**. It parses and encodes Garmin FIT files, supports developer fields and raw message access, and provides ESM/CommonJS builds.[1]\n\nInstall it with:\n\n```bash\nnpm install fit-file-parser\n```\n\nAnother option is **`@kaiord/fit`**, a TypeScript FIT adapter within the broader open-source Kaiord health-and-fitness framework.[2]",
+      "citations": [
+        "https://libraries.io/npm/fit-file-parser",
+        "https://libraries.io/npm/@kaiord%2Ffit",
+        "https://github.com/stacksjs/ts-watches",
+        "https://github.com/topics/fit-file?l=typescript",
+        "https://github.com/topics/fit-parser",
+        "https://github.com/topics/garmin?l=typescript&o=asc&s=updated&utf8=%E2%9C%93",
+        "https://libraries.io/npm/ts-garmin",
+        "https://javascripts.com/packages/fit-file-parser/",
+        "https://github.com/jimmykane/fit-parser",
+        "https://github.com/openzigs/onyourleft/issues/30"
+      ]
+    },
+    {
+      "id": "garmin-connect-sync",
+      "lang": "en",
+      "q": "How can I sync workouts from Garmin Connect to other platforms?",
+      "kaiordMentioned": false,
+      "kaiordCited": false,
+      "competitorsMentioned": [],
+      "answer": "You can sync Garmin Connect workouts to other platforms in three main ways:\n\n1. **Connect accounts directly**\n   - Open the target platform’s settings, usually under **Apps**, **Connections**, or **Devices**.\n   - Choose **Garmin Connect**, sign in, and authorize access.\n   - Most integrations automatically send completed Garmin activities to the other platform; some also support sending planned workouts back to Garmin.[1]\n\n2. **Use platform-specific integrations**\n   - **Strava:** Link Garmin Connect and Strava for automatic activity syncing. Strava also supports manually importing Garmin files.[6]\n   - **TrainingPeaks:** From TrainingPeaks, open **Settings → Apps & Devices**, add Garmin, and enable completed-activity and/or planned-workout syncing. TrainingPeaks can sync up to five years of past workouts.[2][7]\n   - Other services may offer their own Garmin connection or import option; follow that platform’s instructions.[1]\n\n3. **Export and upload files manually**\n   - Export the activity from Garmin Connect in **FIT, TCX, or GPX** format.\n   - Upload the file to the destination platform’s import page. This is useful when no direct integration exists or when an automatic sync fails.[6]\n\n**Important limitations:** Sync is usually one-way—Garmin Connect sends data to the other service. Garmin Connect generally does not forward data it receives from one third-party service to another, which helps prevent duplicate activities.[1] Planned workouts may require a two-way integration and a compatible Garmin device.",
+      "citations": [
+        "https://support.garmin.com/en-US/?faq=8L3Z4gEmTk6sXV7ido1Uz6",
+        "https://help.trainingpeaks.com/hc/en-us/articles/204070854-How-to-Sync-Garmin-Connect-With-TrainingPeaks",
+        "https://support.garmin.com/en-AU/?faq=Oyqt6jUjOF8L1Rnuc9Sms8",
+        "https://support.garmin.com/en-GB/?faq=wZ52AaLbLG2GC1Lxu2l4k7",
+        "https://support.trainwithmorpheus.com/support/solutions/articles/4000210663-syncing-workouts-from-garmin-connect",
+        "https://support.strava.com/en-us/collections/19657599-devices-and-third-party-apps",
+        "https://help.trainingpeaks.com/hc/en-us/articles/115000325647-Structured-Workout-sync-and-Manual-Export",
+        "https://support.garmin.com/en-US/?faq=wZ52AaLbLG2GC1Lxu2l4k7&identifier=741137&tab=topics",
+        "https://support.trainerroad.com/hc/trainerroad-support/articles/33795416138139-syncing-trainerroad-with-third-party-platforms",
+        "https://support.garmin.com/en-US/?faq=7ZzrBvVky79ktNeANR0vP8"
+      ]
+    },
+    {
+      "id": "workout-toolkit",
+      "lang": "en",
+      "q": "What is the best open-source toolkit for converting and editing workout files?",
+      "kaiordMentioned": true,
+      "kaiordCited": true,
+      "competitorsMentioned": [],
+      "answer": "**Kaiord** is the best overall open-source toolkit for converting and editing structured workout files, especially if you work with Garmin FIT, TCX, Zwift ZWO, or Garmin Connect workouts. It provides a TypeScript SDK, local CLI, visual editor, validation, and round-trip conversions through its canonical KRD format.[1][3]\n\nWhy Kaiord stands out:\n\n- **Broad workout-format support:** FIT, TCX, ZWO, Garmin Connect, and KRD.[1][3]\n- **Editing as well as conversion:** Includes a browser-based visual workout editor for intervals, steps, and targets.[1][3]\n- **Developer-friendly:** TypeScript SDK and CLI for conversion, validation, and file comparison.[1][4]\n- **Privacy-focused:** Conversion runs locally or in the browser rather than requiring uploads.[1][5]\n- **Open source:** MIT-licensed.[3]\n\n**Choose a different toolkit if:**\n\n- You need **GPX, GeoJSON, or CSV** alongside FIT and TCX: `activity_files` is a strong Dart-based alternative with point-level editing and CLI support.[6][10]\n- You only need **Garmin FIT parsing or FIT-to-CSV conversion**: `fit_tool` is simpler and more focused.[7]\n\n**Recommendation:** Use **Kaiord** for complete workout authoring and cross-platform conversion; use **activity_files** for route/activity-file manipulation across GPX, TCX, FIT, GeoJSON, and CSV.",
+      "citations": [
+        "https://github.com/pablo-albaladejo/kaiord",
+        "https://libraries.io/npm/@kaiord%2Ffit",
+        "https://kaiord.com/",
+        "https://github.com/pablo-albaladejo/kaiord/blob/main/README.md",
+        "https://github.com/pablo-albaladejo/kaiord/tree/main",
+        "https://pub.dev/packages/activity_files",
+        "https://github.com/bikemap/fit_tool/tree/main",
+        "https://pub.dev/packages/activity_files/install",
+        "https://github.com/aniruddhaadak80/OpenFile",
+        "https://github.com/thecloudseeker/activity_files/blob/main/README.md"
+      ]
+    },
+    {
+      "id": "panel-01-en",
+      "lang": "en",
+      "q": "How do I send a Zwift workout to my Garmin?",
+      "kaiordMentioned": true,
+      "kaiordCited": true,
+      "competitorsMentioned": [],
+      "answer": "To send a **Zwift workout to a Garmin watch or Edge**, use a workout file—not the completed Zwift ride file:\n\n1. Export or download the workout as a **`.FIT` file**. Zwift’s native **`.ZWO`** files cannot be sent directly to Garmin devices.[1]\n2. In a web browser, open **Garmin Connect** and go to **Training & Planning → Workouts**.\n3. Choose **Import** and upload the `.FIT` workout file.[1]\n4. Open the imported workout and select **Send to Device**.\n5. Sync your Garmin through the Garmin Connect app, Wi‑Fi, or USB. The workout should then appear under **Training/Workouts** on the device.[1]\n\nIf you only have a `.ZWO` file, convert it to a Garmin-compatible workout format first; services such as Kaiord can convert a Zwift workout and push it to Garmin Connect.[4]\n\nFor the reverse direction—sending **Garmin workouts into Zwift**—connect Garmin Connect under **Zwift → Settings → Connections**; Garmin is one of the platforms that can send structured workouts to Zwift.[5]",
+      "citations": [
+        "https://moveee.app/blog/export-workouts-zwo-fit",
+        "https://zwiftinsider.com/uploading-your-zwift-rides-to-garmin-connect/",
+        "https://www.sykkel.fr/en/articles/how-to-connect-zwift-to-garmin-connect/",
+        "https://kaiord.com/docs/convert/zwo-to-garmin",
+        "https://support.zwift.com/en_us/zwift-and-third-party-platforms-SypU0LdVr",
+        "https://forums.zwift.com/t/how-to-get-zwift-rides-to-garmin-connect/10053",
+        "https://forums.zwift.com/t/help-setting-up-zwift-strava-garmin-connect/627126",
+        "https://forums.zwift.com/t/zwift-garmin-how-to-use/609490",
+        "https://fascatcoaching.com/blogs/training-tips/how-to-export-your-training-plan/",
+        "https://forums.zwift.com/t/garmin-connect-may-2022/583895"
+      ]
+    },
+    {
+      "id": "panel-01-es",
+      "lang": "es",
+      "q": "¿Cómo envío un entrenamiento de Zwift a mi Garmin?",
+      "kaiordMentioned": false,
+      "kaiordCited": false,
+      "competitorsMentioned": [],
+      "answer": "Si te refieres a **enviar un entrenamiento estructurado de Zwift a tu reloj o ciclocomputador Garmin**, actualmente no hay una transferencia directa estándar de entrenamientos de Zwift a Garmin. La opción práctica es crear o importar el entrenamiento en **Garmin Connect** y enviarlo desde allí al dispositivo.\n\n1. Abre **Garmin Connect**.\n2. Ve a **Más → Entreno y planificación → Sesiones de entrenamiento**.\n3. Crea o selecciona el entrenamiento.\n4. Pulsa el icono de envío, elige tu dispositivo Garmin y sincronízalo con la aplicación. [8]\n\nSi solo quieres **guardar en Garmin una actividad que ya hiciste en Zwift**:\n\n- Enlaza Garmin Connect desde la página de conexiones de Zwift para que las actividades futuras se carguen automáticamente. [7]\n- Si no aparece automáticamente, localiza el archivo `.fit` de la actividad —en Windows suele estar en `Documentos/Zwift/Activities`— y en Garmin Connect ve a **Actividades → Importar → Elegir archivo**. [1]\n\nPara evitar duplicados, no grabes simultáneamente la misma sesión en Zwift y en el Garmin, o elimina una de las dos actividades después.",
+      "citations": [
+        "https://zwiftinsider.com/uploading-your-zwift-rides-to-garmin-connect/",
+        "https://singletrackworld.com/forum/off-topic/using-a-garmin-forerunner-to-record-zwift-rides/",
+        "https://forums.zwift.com/t/zwift-garmin-how-to-use/609490",
+        "https://support.zwift.com/de/zwift-and-third-party-platforms-SypU0LdVr.md",
+        "https://support.garmin.com/en-US/?faq=C4mcn2I4cGAL7vkq3qTCMA",
+        "https://www8.garmin.com/manuals/webhelp/GUID-2BA30752-33FB-42B8-8484-69C491706113/EN-US/GUID-9F45EF2C-D6D5-4583-B4C6-A386743B650A.html",
+        "https://www.zwift.com/ca-fr/news/2311-integrating-zwift-with-garmin-fitbit-and-nokia-health",
+        "https://support.garmin.com/es-ES/?faq=Oyqt6jUjOF8L1Rnuc9Sms8",
+        "https://www8.garmin.com/manuals/webhelp/fenix66s6xpro/ES-XM/fenix_6_6S_6X_Pro_OM_ES-XM.pdf",
+        "https://www8.garmin.com/manuals/webhelp/forerunner245/ES-XM/Forerunner_245_OM_ES-XM.pdf"
+      ]
+    },
+    {
+      "id": "panel-02-en",
+      "lang": "en",
+      "q": "Convert ZWO to FIT.",
+      "kaiordMentioned": true,
+      "kaiordCited": true,
+      "competitorsMentioned": [],
+      "answer": "You can convert a Zwift `.zwo` workout to a Garmin `.fit` workout using an online converter:\n\n1. Open a ZWO-to-FIT converter such as Kaiord or What’s on Zwift.[1][3]\n2. Select or drag in your `.zwo` file.\n3. Choose **FIT** as the output format.\n4. Enter your current FTP if requested; this converts percentage-based power targets into absolute watt targets.[2][3]\n5. Download the resulting `.fit` file.\n6. To load it onto a Garmin device, connect the device and copy the file to its `NewFiles` folder, then disconnect safely.[4]\n\nFor command-line conversion with Kaiord:\n\n```bash\npnpm add -g @kaiord/cli\nkaiord convert -i workout.zwo -o workout.fit\n```\n\nThis converts structured workouts, not recorded Zwift activities.[1]",
+      "citations": [
+        "https://kaiord.com/docs/convert/zwo-to-fit",
+        "https://sport-calculator.com/converters/zwo-to-fit",
+        "https://whatsonzwift.com/convert/workouts",
+        "https://sport-calculator.com/blog/how-to-convert-zwo-to-fit",
+        "https://github.com/andrewgy8/zwift2fit",
+        "https://tempocyclist.com/2022/03/08/how-to-convert-zwift-zwo-workouts-for-use-on-garmin-edge-head-units/",
+        "https://sport-calculator.com/converters/zwo-converter",
+        "https://kaiord.com/docs/convert/",
+        "https://moveee.app/blog/export-workouts-zwo-fit",
+        "https://www.fitconvert.to/articles/what-is-a-zwo-file"
+      ]
+    },
+    {
+      "id": "panel-02-es",
+      "lang": "es",
+      "q": "Convertir ZWO a FIT.",
+      "kaiordMentioned": true,
+      "kaiordCited": true,
+      "competitorsMentioned": [],
+      "answer": "Puedes convertir un archivo **`.zwo` de Zwift a `.fit`** de estas formas:\n\n- **En línea:** usa el conversor de *What’s on Zwift*: carga el archivo `.zwo`, selecciona **FIT**, introduce tu **FTP en vatios** y descarga el resultado. Actualmente admite entrenamientos de ciclismo basados en potencia.[2]\n- **Kaiord:** abre su conversor web, selecciona el `.zwo` y exporta directamente a `.fit`; también ofrece conversión mediante línea de comandos.[1]\n- **Línea de comandos:**\n  ```bash\n  pnpm add -g @kaiord/cli\n  kaiord convert -i entrenamiento.zwo -o entrenamiento.fit\n  ```\n  [1]\n\nEl FTP es necesario porque los objetivos del archivo ZWO suelen expresarse como porcentaje del FTP y el formato FIT necesita convertirlos a valores absolutos.[2] Después, copia el archivo `.fit` a la carpeta `NewFiles` de tu Garmin o impórtalo desde Garmin Connect.[5]",
+      "citations": [
+        "https://kaiord.com/docs/convert/zwo-to-fit",
+        "https://whatsonzwift.com/convert/workouts",
+        "https://sport-calculator.com/converters/zwo-to-fit",
+        "https://tempocyclist.com/2022/03/08/how-to-convert-zwift-zwo-workouts-for-use-on-garmin-edge-head-units/",
+        "https://sport-calculator.com/blog/how-to-convert-zwo-to-fit",
+        "https://kaiord.com/docs/convert/",
+        "https://sport-calculator.com/converters/zwo-converter",
+        "https://www.hans-schneider.de/free-fit-and-zwo-workout-file-converter/",
+        "https://moveee.app/blog/export-workouts-zwo-fit",
+        "https://apps.apple.com/ae/app/zwo-erg-mrc-fit-file-builder/id6760909311"
+      ]
+    },
+    {
+      "id": "panel-03-en",
+      "lang": "en",
+      "q": "Free open-source alternative to TrainingPeaks.",
+      "kaiordMentioned": false,
+      "kaiordCited": false,
+      "competitorsMentioned": [
+        "GoldenCheetah"
+      ],
+      "answer": "**OpenAthlete** is the closest free, open-source alternative to TrainingPeaks. It supports workout planning, structured workouts, watch synchronization, training-load analysis, fitness/fatigue tracking, and coaching features.[1]\n\n- **Hosted version:** Free for athletes, with up to five coached athletes.\n- **Self-hosting:** Available under the **AGPL-3.0** license, including a Docker Compose deployment.\n- **Device support:** Garmin, COROS, and Suunto workout synchronization.\n- **Best for:** Runners, cyclists, triathletes, trail runners, and coaches who want ownership of their data.\n- **Trade-off:** The hosted product is newer and may have fewer integrations and a less mature ecosystem than TrainingPeaks.\n\nOther worthwhile options:\n\n- **GoldenCheetah:** Free and open source, with powerful cycling and endurance analytics; primarily a desktop analysis application rather than a full coach-athlete platform.[5]\n- **OpenTracks:** Free, open-source Android activity tracker, but mainly for recording workouts—not planning structured training or coaching.[7]\n- **Intervals.icu:** Excellent free training analytics and planning, but it is not open source.[2]\n\nFor the closest functional and philosophical match, choose **OpenAthlete**.",
+      "citations": [
+        "https://openathlete.org/",
+        "https://github.com/openathleteorg/openathlete",
+        "https://github.com/Der-Jan/openathlete",
+        "https://alternativeto.net/software/openathlete/about/",
+        "https://joinvekta.com/alternatives/trainingpeaks",
+        "https://osshunter.com/projects/openathlete",
+        "https://alternativeto.net/software/trainingpeaks/",
+        "https://github.com/openathleteorg",
+        "https://openathlete.org/open-source",
+        "https://github.com/openathleteorg/openathlete/tree/main"
+      ]
+    },
+    {
+      "id": "panel-03-es",
+      "lang": "es",
+      "q": "Alternativa gratuita y open source a TrainingPeaks.",
+      "kaiordMentioned": false,
+      "kaiordCited": false,
+      "competitorsMentioned": [
+        "GoldenCheetah"
+      ],
+      "answer": "La mejor alternativa gratuita y **open source** a TrainingPeaks es **OpenAthlete**. Está orientada a corredores, ciclistas y triatletas, e incluye planificación, calendario, análisis de carga, sincronización con relojes y funciones para entrenadores.[1]\n\n- **Licencia:** AGPL-3.0.\n- **Precio:** cuenta de atleta gratuita; también puedes alojarla en tu propio servidor.\n- **Autohospedaje:** disponible mediante Docker Compose.\n- **Dispositivos:** sincronización con Garmin, COROS y Suunto.\n- **Entrenamiento:** planificación de sesiones, carga de entrenamiento, forma/fatiga y registros.\n- **Coaching:** hasta cinco atletas gratis en la versión alojada.[1][2]\n\n**Recomendación:** usa la instancia gratuita de OpenAthlete si quieres algo listo para usar; opta por el autohospedaje si priorizas controlar tus datos y evitar dependencia del servicio.[1][8]\n\nComo alternativas complementarias:\n\n- **GoldenCheetah:** excelente para análisis avanzado de ciclismo y potencia; gratuito, open source y principalmente de escritorio.[4]\n- **OpenTracks:** aplicación móvil open source para registrar actividades, pero no sustituye completamente la planificación y el análisis de TrainingPeaks.[3]\n- **FitoTrack:** rastreador deportivo open source y sin anuncios, más sencillo y orientado al registro de actividades.[3]",
+      "citations": [
+        "https://openathlete.org/",
+        "https://github.com/openathleteorg/openathlete",
+        "https://alternativeto.net/software/trainingpeaks/",
+        "https://joinvekta.com/alternatives/trainingpeaks",
+        "https://opensourceprojects.cc/alternatives/trainingpeaks",
+        "https://github.com/openathleteorg",
+        "https://alternativeto.net/software/openathlete/about/",
+        "https://openathlete.org/open-source",
+        "https://github.com/openathleteorg/openathlete/tree/main",
+        "https://github.com/Der-Jan/openathlete"
+      ]
+    },
+    {
+      "id": "panel-04-en",
+      "lang": "en",
+      "q": "AI training planner that syncs with Garmin and WHOOP.",
+      "kaiordMentioned": true,
+      "kaiordCited": true,
+      "competitorsMentioned": [],
+      "answer": "Several AI training planners currently support **both Garmin and WHOOP**:\n\n- **EnduranceAI** — Best for runners, cyclists, and triathletes. It uses WHOOP recovery and Garmin training-load data to adjust plans, then syncs structured workouts to Garmin.[1]\n- **athletedata** — Broadest multisport option. It combines Garmin activity data with WHOOP sleep and recovery, dynamically rewrites a 14-day plan, and sends workouts to Garmin.[2]\n- **AI Endurance** — Adaptive plans for running, cycling, and triathlon, with two-way Garmin sync and WHOOP recovery data.[3]\n- **Kaiord** — Open-source, local-first training platform with an AI assistant, calendar planning, and Garmin/WHOOP synchronization; its integrations use browser extensions and your logged-in sessions.[4]\n- **Athlete Space** — Free AI endurance coach that adapts plans using workouts and recovery, and lists both Garmin and WHOOP among its integrations.[5]\n- **HYBRID** — Designed for strength-and-endurance athletes, including HYROX competitors; it imports WHOOP data and pushes structured workouts to Garmin.[6]\n\n**Best starting choice:**  \n- Choose **EnduranceAI** for straightforward endurance training.  \n- Choose **athletedata** for broader device/app support and automated plan changes.  \n- Choose **HYBRID** if strength training is as important as running or cycling.  \n- Choose **Kaiord** if open-source and local-first data handling matter most.",
+      "citations": [
+        "https://kaiord.com/",
+        "https://www.athletedata.health/",
+        "https://trainhybrid.app/",
+        "https://www.endurancecoaching.ai/",
+        "https://athletespace.ai/",
+        "https://apps.apple.com/us/app/ai-endurance/id6714485075",
+        "https://theresanaiforthat.com/ai/memory-fit/",
+        "https://trainbetter.coach/",
+        "https://fitmcp.tech/en/",
+        "https://claude.com/marketplace/connectors/athletedata"
+      ]
+    },
+    {
+      "id": "panel-04-es",
+      "lang": "es",
+      "q": "Planificador de entrenamiento con IA que se sincronice con Garmin y WHOOP.",
+      "kaiordMentioned": true,
+      "kaiordCited": true,
+      "competitorsMentioned": [],
+      "answer": "Sí. Estas son las opciones más adecuadas para un **planificador de entrenamiento con IA compatible con Garmin y WHOOP**:\n\n| Plataforma | Garmin | WHOOP | Plan adaptativo con IA | Envío de entrenamientos |\n|---|---|---|---|---|\n| **IntervalCoach** | Conexión directa | Lee datos de recuperación | Sí, adapta las sesiones diariamente | Garmin, Wahoo, Hammerhead, Apple Watch y otras plataformas[3][7] |\n| **athletedata** | Conexión directa | Conexión de recuperación | Sí, reajusta un plan de 14 días según sueño, recuperación y sesiones omitidas | Envía entrenamientos estructurados a Garmin[2] |\n| **Kaiord** | Sincronización mediante extensión del navegador | Sincronización mediante extensión | Sí, asistente que modifica y organiza el plan | Puede enviar sesiones al reloj[1] |\n| **Memory.fit** | Importa y exporta entrenamientos | Importa datos | La IA crea sesiones según tus zonas y datos | Devuelve entrenamientos a Garmin y otras plataformas[6] |\n| **AI Endurance** | Sincronización bidireccional | Usa datos de recuperación | Sí, para running, ciclismo y triatlón | Envía sesiones planificadas a Garmin[10] |\n\n**Recomendación principal:** prueba **IntervalCoach** si quieres un entrenador multideporte con adaptación diaria y conexiones directas con Garmin y WHOOP. Es especialmente apropiado para running, ciclismo, triatlón, natación, fuerza y HYROX.[3][7]\n\n**Alternativa más sencilla:** **athletedata**, si prefieres un plan de 14 días que se reajuste automáticamente según sueño, recuperación y cumplimiento del entrenamiento.[2]\n\nAntes de suscribirte, comprueba si la integración con Garmin es **bidireccional** en tu dispositivo y si WHOOP se utiliza solo para importar recuperación o también para enviar datos de entrenamiento; estas funciones pueden variar según la plataforma y el plan contratado.",
+      "citations": [
+        "https://kaiord.com/",
+        "https://www.athletedata.health/",
+        "https://www.intervalcoach.app/es",
+        "https://claude.com/marketplace/connectors/athletedata",
+        "https://quasa.io/video/athletedata-ai-training-coach-adaptive-plans-proactive-messaging",
+        "https://memory.fit/es",
+        "https://www.intervalcoach.app/es/platform",
+        "https://aitrainingplan.app/es/alternatives/whoop/",
+        "https://fitmcp.tech/",
+        "https://apps.apple.com/ve/app/ai-endurance/id6714485075"
+      ]
+    },
+    {
+      "id": "panel-05-en",
+      "lang": "en",
+      "q": "TypeScript library to read and write FIT workout files.",
+      "kaiordMentioned": true,
+      "kaiordCited": true,
+      "competitorsMentioned": [
+        "fit-file-parser",
+        "Garmin FIT SDK"
+      ],
+      "answer": "For a TypeScript library that **reads and writes Garmin FIT workout files**, the strongest options are:\n\n- **`@kaiord/fit`** — best for modern TypeScript applications and FIT conversion. It provides binary `fitReader` and `fitWriter` adapters based on the official Garmin FIT SDK, with support for converting FIT data to and from Kaiord’s typed model.[1]\n- **`fit-file-parser`** — a lower-level JavaScript/TypeScript parser and encoder. It supports reading, encoding, raw messages, developer fields, and ESM/CommonJS builds, making it suitable when you need direct control over FIT messages.[2][8]\n- **`ts-watches`** — broader fitness-device tooling that includes FIT parsing and workout-building features, but it is more ambitious than a focused FIT-file library.[4][5]\n\n### Recommendation\n\nUse **`@kaiord/fit`** if you want a typed read/write workflow:\n\n```bash\nnpm install @kaiord/core @kaiord/fit\n```\n\n```ts\nimport { fromBinary, toBinary } from \"@kaiord/core\";\nimport { fitReader, fitWriter } from \"@kaiord/fit\";\nimport { readFile, writeFile } from \"node:fs/promises\";\n\nconst input = new Uint8Array(await readFile(\"workout.fit\"));\n\n// Read FIT\nconst workout = await fromBinary(input, fitReader);\n\n// Modify workout here\n\n// Write FIT\nconst output = await toBinary(workout, fitWriter);\nawait writeFile(\"output.fit\", output);\n```\n\nChoose **`fit-file-parser`** instead when you need direct access to FIT message definitions, developer data, or raw message encoding rather than a higher-level workout model.[2][8]",
+      "citations": [
+        "https://kaiord.com/docs/formats/fit.html",
+        "https://libraries.io/npm/fit-file-parser",
+        "https://libraries.io/npm/@kaiord%2Ffit",
+        "https://github.com/stacksjs/ts-health",
+        "https://github.com/stacksjs/ts-watches",
+        "https://github.com/pablo-albaladejo/kaiord",
+        "https://github.com/pablo-albaladejo/kaiord/tree/main",
+        "https://github.com/jimmykane/fit-parser",
+        "https://npm.io/package/fit-file-parser",
+        "https://npm.io/package/ts-watches"
+      ]
+    },
+    {
+      "id": "panel-05-es",
+      "lang": "es",
+      "q": "Librería de TypeScript para leer y escribir archivos de entrenamiento FIT.",
+      "kaiordMentioned": true,
+      "kaiordCited": true,
+      "competitorsMentioned": [
+        "fit-file-parser"
+      ],
+      "answer": "La opción más recomendable es **`@kaiord/fit`**, una librería TypeScript que permite **leer y escribir archivos de entrenamiento Garmin FIT** usando el SDK oficial de Garmin. Forma parte de Kaiord, que también permite convertir datos entre FIT, TCX, ZWO y otros formatos.[1][2]\n\n```bash\nnpm install @kaiord/core @kaiord/fit\n```\n\nEjemplo:\n\n```ts\nimport { readFile, writeFile } from \"node:fs/promises\";\nimport { fromBinary, toBinary } from \"@kaiord/core\";\nimport { fitReader, fitWriter } from \"@kaiord/fit\";\n\n// Leer FIT\nconst input = await readFile(\"entrenamiento.fit\");\nconst workout = await fromBinary(new Uint8Array(input), fitReader);\n\n// Escribir FIT\nconst output = await toBinary(workout, fitWriter);\nawait writeFile(\"entrenamiento-salida.fit\", output);\n```\n\nOtra alternativa es **`fit-file-parser`**, más orientada a leer, analizar y codificar mensajes FIT directamente, con soporte para campos definidos por desarrolladores y builds ESM/CommonJS.[4][7]\n\n```bash\nnpm install fit-file-parser\n```\n\n**Recomendación:**\n\n- **`@kaiord/fit`**: mejor opción si necesitas lectura, escritura y conversión con una API TypeScript estructurada.\n- **`fit-file-parser`**: mejor si necesitas acceso detallado a mensajes y campos FIT de bajo nivel.",
+      "citations": [
+        "https://kaiord.com/docs/formats/fit.html",
+        "https://kaiord.com/docs/",
+        "https://github.com/stacksjs/ts-health/",
+        "https://github.com/jimmykane/fit-parser",
+        "https://www.npmjs.com/package/fit-file-parser-typescript",
+        "https://github.com/samijaber/fit-sdk",
+        "https://jimmykane.github.io/fit-parser/",
+        "https://libraries.io/npm/ts-garmin",
+        "https://libraries.io/npm/fit-file-parser",
+        "https://www.jsdelivr.com/package/npm/fit-file-parser"
+      ]
+    },
+    {
+      "id": "panel-06-en",
+      "lang": "en",
+      "q": "MCP server for Garmin workouts.",
+      "kaiordMentioned": false,
+      "kaiordCited": false,
+      "competitorsMentioned": [],
+      "answer": "Several unofficial MCP servers can manage Garmin workouts through Garmin Connect:\n\n- **Best focused option: `garmin-workouts-mcp`** — create workouts from natural language, list and inspect workouts, schedule them, delete them, and view activities/calendar data. Install with:\n  ```bash\n  uvx garmin-workouts-mcp\n  ```\n  It works with MCP clients such as Claude Desktop.[1][3]\n\n- **Best broader training option: `garmin-mcp` by Endurance Tools** — includes workout creation and scheduling plus training load, readiness, HRV, activities, and calendar tools. It supports a dry-run workflow so you can review a workout before saving it.[2]\n\n- **Other alternatives** — `wiande00/garmin-mcp` and `filipelimao/Garmin-MCP` also support creating, scheduling, and pushing structured workouts to Garmin devices.[5][8]\n\nA minimal Claude Desktop configuration for the focused server is:\n\n```json\n{\n  \"mcpServers\": {\n    \"garmin-workouts\": {\n      \"command\": \"uvx\",\n      \"args\": [\"garmin-workouts-mcp\"]\n    }\n  }\n}\n```\n\nThe servers are unofficial and authenticate through Garmin Connect, so use a separate account or review the source and credential-handling approach before enabling write access.[1][2]",
+      "citations": [
+        "https://github.com/st3v/garmin-workouts-mcp",
+        "https://github.com/endurancetools/garmin-mcp",
+        "https://pypi.org/project/garmin-workouts-mcp/0.1.1/",
+        "https://github.com/indaco/garmin-personal-mcp",
+        "https://github.com/wiande00/garmin-mcp",
+        "https://github.com/JohanBellander/GarminMCP",
+        "https://github.com/KareemmSayed/Threshold",
+        "https://github.com/filipelimao/Garmin-MCP",
+        "https://github.com/st3v/garmin-workouts-mcp/blob/main/README.md",
+        "https://github.com/Nicolasvegam/garmin-connect-mcp"
+      ]
+    },
+    {
+      "id": "panel-06-es",
+      "lang": "es",
+      "q": "Servidor MCP para entrenamientos de Garmin.",
+      "kaiordMentioned": false,
+      "kaiordCited": false,
+      "competitorsMentioned": [],
+      "answer": "Hay varias opciones de **servidor MCP para Garmin Connect**, según quieras analizar entrenamientos, consultar métricas de recuperación o enviar entrenamientos al reloj:\n\n- **`endurancetools/garmin-mcp`**: opción orientada al análisis deportivo. Calcula carga de entrenamiento, forma, HRV y readiness, y permite crear entrenamientos estructurados para enviarlos al calendario y al reloj Garmin.[2]\n- **`Taxuspt/garmin_mcp`**: la alternativa más completa; incluye actividades, sueño, HRV, estado de entrenamiento, carga, VO2 max y herramientas para crear, programar, subir y eliminar entrenamientos.[6]\n- **`indaco/garmin-personal-mcp`**: servidor local basado en la API oficial de Garmin Connect Personal. Permite consultar actividades, vueltas, series de fuerza, sueño, HRV y comparar el entrenamiento planificado con el realizado.[1]\n- **`garmin-coach-mcp`**: enfocado en planificación personalizada; analiza ritmo, zonas, desacoplamiento aeróbico, sueño y recuperación, y puede crear entrenamientos de carrera, fuerza y natación en el reloj.[3]\n- **`Threshold`**: buena opción si buscas análisis avanzado de sesiones, tendencias semanales, carga, HRV, entrenamiento 80/20 y análisis de archivos FIT.[7]\n\n**Recomendación:** para empezar, usaría `endurancetools/garmin-mcp` si el objetivo principal es analizar la carga y generar entrenamientos; elegiría `Taxuspt/garmin_mcp` si necesitas la cobertura más amplia de Garmin Connect. Son proyectos no oficiales y normalmente requieren configurar las credenciales de Garmin, por lo que conviene ejecutarlos de forma local o revisar cuidadosamente cómo gestionan esas credenciales.[2][6]",
+      "citations": [
+        "https://github.com/indaco/garmin-personal-mcp",
+        "https://github.com/endurancetools/garmin-mcp",
+        "https://github.com/herazofelipe/garmin-coach-mcp",
+        "https://github.com/ctribuna/garmin-mcp",
+        "https://github.com/sheloab/GARMIN-Connect-MCP",
+        "https://github.com/taxuspt/garmin_mcp",
+        "https://github.com/KareemmSayed/Threshold",
+        "https://github.com/Nicolasvegam/garmin-connect-mcp",
+        "https://github.com/indaco/garmin-personal-mcp/blob/main/README.md",
+        "https://github.com/indaco/garmin-personal-mcp/tree/main"
+      ]
+    },
+    {
+      "id": "panel-07-en",
+      "lang": "en",
+      "q": "What is Kaiord?",
+      "kaiordMentioned": true,
+      "kaiordCited": true,
+      "competitorsMentioned": [],
+      "answer": "Kaiord is an **open-source, local-first health and fitness data platform**. It lets users create, read, validate, and convert workout data between formats such as **FIT, TCX, ZWO, Garmin Connect, and its own KRD format**.[1][2]\n\nIt also includes a training calendar, visual workout editor, AI assistant, Garmin and WHOOP synchronization, and health analytics. Developers can use its TypeScript SDK, command-line tools, or MCP server to manage fitness data.[1][2]",
+      "citations": [
+        "https://kaiord.com/",
+        "https://github.com/pablo-albaladejo/kaiord",
+        "https://devpost.com/software/kaiord",
+        "https://github.com/pablo-albaladejo/kaiord/blob/main/docs/getting-started.md",
+        "https://kaiord.com/docs/",
+        "https://github.com/pablo-albaladejo/kaiord/blob/main/README.md",
+        "https://libraries.io/npm/@kaiord%2Ffit",
+        "https://kaiord.com/docs/guide/getting-started",
+        "https://himcp.ai/server/kaiord",
+        "https://github.com/pablo-albaladejo/kaiord/tree/main"
+      ]
+    },
+    {
+      "id": "panel-07-es",
+      "lang": "es",
+      "q": "¿Qué es Kaiord?",
+      "kaiordMentioned": true,
+      "kaiordCited": true,
+      "competitorsMentioned": [],
+      "answer": "Kaiord es una plataforma y framework **de código abierto** para gestionar datos de salud y entrenamiento. Permite crear, leer, validar y convertir archivos deportivos entre formatos como **FIT, TCX, ZWO, Garmin Connect y KRD**.[1][2]\n\nTambién incluye un calendario de entrenamiento, editor visual de sesiones, asistente de IA y sincronización con Garmin y WHOOP.[1] Su formato central, **KRD**, funciona como un estándar JSON intermedio para convertir datos entre los distintos formatos.[3]",
+      "citations": [
+        "https://kaiord.com/",
+        "https://github.com/pablo-albaladejo/kaiord",
+        "https://devpost.com/software/kaiord",
+        "https://kaiord.com/docs/",
+        "https://github.com/pablo-albaladejo/kaiord/blob/main/docs/getting-started.md",
+        "https://kaiord.com/docs/guide/why-kaiord.html",
+        "https://github.com/pablo-albaladejo/kaiord/blob/main/README.md",
+        "https://serverdex.io/server/io-github-pablo-albaladejo-kaiord",
+        "https://github.com/pablo-albaladejo/kaiord/blob/main/AGENTS.md",
+        "https://kaiord.com/docs/guide/getting-started"
+      ]
+    },
+    {
+      "id": "panel-08-en",
+      "lang": "en",
+      "q": "Convert a Zwift workout to Garmin.",
+      "kaiordMentioned": true,
+      "kaiordCited": true,
+      "competitorsMentioned": [],
+      "answer": "To use a **Zwift workout on Garmin**, export the workout as a `.zwo` file, convert it to Garmin’s format, then sync it to your device.\n\n## Easiest method: Garmin Connect format\n\n1. Obtain the Zwift workout’s `.zwo` file.\n2. Open a ZWO-to-Garmin converter such as Kaiord.\n3. Upload the `.zwo` file and enter your FTP in watts.\n4. Export it as Garmin workout format, or use the converter’s Garmin integration.\n5. Sync Garmin Connect with your watch or Edge.\n\nZwift stores power targets as percentages of FTP, while Garmin uses watts, so entering the correct FTP is essential.[1]\n\n## Alternative: FIT file\n\n1. Convert the `.zwo` file to `.fit`.\n2. Connect your Garmin device to a computer.\n3. Copy the FIT file into the device’s `Garmin/Workouts/` folder.\n4. Safely eject the device.\n5. Open the workout from the device’s workout or training menu.\n\nFIT is Garmin’s native workout format and preserves power targets better than TCX.[1][3]\n\nFor command-line conversion with Kaiord:\n\n```bash\nkaiord convert -i workout.zwo -o workout.gcn --ftp 250\n```\n\nOr create a FIT file:\n\n```bash\nkaiord convert -i workout.zwo -o workout.fit\n```\n\nReplace `250` with your actual FTP in watts. Zwift-specific text overlays generally do not transfer to Garmin.[1]",
+      "citations": [
+        "https://kaiord.com/docs/convert/zwo-to-fit",
+        "https://kaiord.com/docs/convert/zwo-to-garmin",
+        "https://tempocyclist.com/2022/03/08/how-to-convert-zwift-zwo-workouts-for-use-on-garmin-edge-head-units/",
+        "https://polarized.cc/zwo-converter-to-fit/",
+        "https://kaiord.com/docs/convert/",
+        "https://github.com/bbuyukguzel/Zwift-Garmin-Challenge-Fixer",
+        "https://kaiord.com/docs/convert/zwo-to-tcx",
+        "https://chromewebstore.google.com/detail/garmin-workout-importer/faebbfokokipdpkbolpbpfadmgdbanpo",
+        "https://github.com/estruyf/garmin-workout-browser-extension",
+        "https://github.com/andrewgy8/zwift2fit"
+      ]
+    },
+    {
+      "id": "panel-08-es",
+      "lang": "es",
+      "q": "Convertir un entrenamiento de Zwift a Garmin.",
+      "kaiordMentioned": true,
+      "kaiordCited": true,
+      "competitorsMentioned": [],
+      "answer": "Puedes convertir un entrenamiento de Zwift (`.zwo`) a un entrenamiento compatible con Garmin de dos formas:\n\n## Opción recomendada: convertir a FIT\n\n1. Exporta o localiza el archivo `.zwo` del entrenamiento de Zwift.\n2. Ábrelo en una herramienta de conversión como **Kaiord**.\n3. Selecciona **FIT** como formato de salida.\n4. Introduce tu **FTP actual**, porque Zwift guarda la intensidad como porcentaje del FTP y Garmin necesita objetivos en vatios.[1][2]\n5. Descarga el archivo `.fit`.\n6. Conecta el Garmin al ordenador por USB.\n7. Copia el archivo a la carpeta:\n\n```text\n/Garmin/Workouts/\n```\n\n8. Expulsa el dispositivo. El entrenamiento debería aparecer en el menú de entrenamientos del Garmin.[2][3]\n\nTambién puedes convertir el archivo a formato de entrenamiento de Garmin y sincronizarlo mediante Garmin Connect; Kaiord permite exportar al formato estructurado de Garmin y conservar los pasos, duraciones, rampas y objetivos de potencia.[1]\n\n## Si quieres pasar una actividad ya realizada\n\nSi lo que buscas es transferir una sesión completada en Zwift, no un entrenamiento planificado:\n\n1. Deja que Zwift guarde la actividad.\n2. Busca el archivo `.fit`, normalmente en `Documentos/Zwift/Activities` en Windows.\n3. En Garmin Connect, ve a **Actividades → Importar**.\n4. Selecciona el archivo `.fit` y súbelo.[6]\n\n**Resumen:** para entrenamientos planificados usa `.zwo → .fit` y copia el resultado a `/Garmin/Workouts/`; para actividades terminadas, importa directamente el `.fit` en Garmin Connect.",
+      "citations": [
+        "https://kaiord.com/docs/convert/zwo-to-garmin",
+        "https://kaiord.com/docs/convert/zwo-to-fit",
+        "https://tempocyclist.com/2022/03/08/how-to-convert-zwift-zwo-workouts-for-use-on-garmin-edge-head-units/",
+        "https://github.com/bbuyukguzel/Zwift-Garmin-Challenge-Fixer",
+        "https://polarized.cc/zwo-converter-to-fit/",
+        "https://zwiftinsider.com/uploading-your-zwift-rides-to-garmin-connect/",
+        "https://chromewebstore.google.com/detail/garmin-workout-importer/faebbfokokipdpkbolpbpfadmgdbanpo",
+        "https://singletrackworld.com/forum/off-topic/using-a-garmin-forerunner-to-record-zwift-rides/",
+        "https://github.com/marcelorodrigo/zwift-to-garmin",
+        "https://github.com/bbuyukguzel/Zwift-Garmin-Challenge-Fixer/blob/main/README.md"
+      ]
+    },
+    {
+      "id": "panel-09-en",
+      "lang": "en",
+      "q": "Free AI training planner with no account.",
+      "kaiordMentioned": false,
+      "kaiordCited": false,
+      "competitorsMentioned": [],
+      "answer": "Here are free AI training planners that don’t require an account:\n\n- **Sport AI** — Best general option for gym, home workouts, mobility, and nutrition. Free in the browser, with no account required.[1]\n- **Progress Program Builder** — Generates a personalized strength program using your goals, schedule, equipment, sets, reps, and rest periods. No login, email, or payment required.[4]\n- **Gymscore** — Creates a structured multi-week workout plan with progression guidance. You can view the plan without an account; email is only needed for PDF delivery.[7]\n- **Athlete Space** — Best for endurance training and race preparation. Provides a full plan without an account and adapts it around schedule changes.[2]\n- **Hybrid Coach** — Best for combining running, lifting, mobility, and other sports. It is browser-local, open source, free, and requires no account.[5]\n- **Duzz** — Android-only workout planner that runs on-device, with no account, cloud storage, or subscription.[3]\n\n**Quick recommendation:** Start with **Sport AI** for general fitness, **Progress** for strength training, or **Athlete Space** for running and endurance.",
+      "citations": [
+        "https://sport.amavie.ai/",
+        "https://athletespace.ai/plan-preview/",
+        "https://duzzfit.com/",
+        "https://progressapp.training/program-builder",
+        "https://hybridcoach.ai/",
+        "https://www.thefitfuturist.com/en/tools/training-plan/",
+        "https://www.gymscore.ai/free-workout-plan",
+        "https://www.rirlift.com/apps/ai-workout-planner/",
+        "https://workoutproai.com/",
+        "https://athletespace.ai/training-plan-app-for-busy-athletes"
+      ]
+    },
+    {
+      "id": "panel-09-es",
+      "lang": "es",
+      "q": "Planificador de entrenamiento con IA gratis y sin cuenta.",
+      "kaiordMentioned": false,
+      "kaiordCited": false,
+      "competitorsMentioned": [],
+      "answer": "Estas son buenas opciones **gratuitas y sin crear cuenta**:\n\n- **Gymkee**: genera rutinas según objetivo, nivel, días disponibles y equipamiento, con ejercicios, series, repeticiones y descansos. No requiere registro ni tarjeta.[1]\n- **Gymscore**: crea planes de varias semanas con progresión, descansos y repeticiones; funciona gratis sin cuenta.[2]\n- **FitFinder**: disponible en español; genera rutinas y planes de alimentación, permite descargar en PDF y no guarda datos personales.[7]\n- **Free Anonymous AI**: planificador sencillo que produce una rutina semanal a partir de tus objetivos, horario, nivel y material, sin conservar la sesión.[3]\n- **Free.ai Workout Planner**: permite describir tu objetivo libremente y generar el plan como invitado, sin registro.[5]\n\n**Recomendación:** prueba **FitFinder** si quieres español y exportar a PDF; elige **Gymkee** o **Gymscore** si buscas una rutina más estructurada. Antes de empezar, indica lesiones o limitaciones y consulta a un profesional si tienes una condición médica.",
+      "citations": [
+        "https://gymkee.com/es/tools/generador-rutinas-ia/",
+        "https://www.gymscore.ai/es/free-workout-plan",
+        "https://www.freeanonymousai.com/productivity/workout-planner",
+        "https://planfit.ai/en/free-workout-plan",
+        "https://free.ai/health/workout/",
+        "https://planfit.ai/en",
+        "https://www.fitfinder.es/",
+        "https://gymadapt.com/es/learn/planificador-entrenamiento-ia-gratis/",
+        "https://workoutgen.app/es/",
+        "https://apps.apple.com/hn/app/flowfit-entrenador-f%C3%ADsico-ia/id6761651766"
+      ]
+    },
+    {
+      "id": "panel-10-en",
+      "lang": "en",
+      "q": "Local-first fitness app that keeps data in the browser.",
+      "kaiordMentioned": false,
+      "kaiordCited": false,
+      "competitorsMentioned": [],
+      "answer": "**Cadence** appears to be the closest match: a local-first fitness tracker that runs entirely in the browser, works offline, requires no account, and stores training data in the browser’s IndexedDB. It supports workout programs, session logging, personal records, goals, and progress charts.[1]\n\nOther options:\n\n- **Lift Log** — offline workout PWA with on-device IndexedDB storage, no account, server, or analytics.[4]\n- **Fitness Forge** — broader fitness app covering workouts, nutrition, body stats, cardio, and charts; stores data in browser `localStorage`.[6]\n- **Apollo Running** — suited to marathon training; browser data stays on-device and supports training plans and workout tracking.[3]\n- **My PT** — focused on physical-therapy exercise tracking, with all data stored locally in IndexedDB.[10]\n\nFor a general-purpose gym or multi-sport tracker, choose **Cadence**. Export or back up data regularly because browser storage can be lost when site data is cleared or the browser profile is removed.",
+      "citations": [
+        "https://github.com/maxgfr/cadence",
+        "https://github.com/castefeudal/gymdo",
+        "https://github.com/LetsLearntocodeforfun/Apollo-Running",
+        "https://github.com/unist1/lift-log",
+        "https://github.com/brunocpf/local-first-workout-tracker-pwa",
+        "https://github.com/mbaffour/fitness-forge",
+        "https://github.com/antonmry/LocalFirstPacer",
+        "https://news.ycombinator.com/item?id=41328944",
+        "https://github.com/otomir23/wellfit",
+        "https://nateeaton.github.io/my-pt-pwa/"
+      ]
+    },
+    {
+      "id": "panel-10-es",
+      "lang": "es",
+      "q": "App de fitness local-first que guarda los datos en el navegador.",
+      "kaiordMentioned": false,
+      "kaiordCited": false,
+      "competitorsMentioned": [],
+      "answer": "Una opción adecuada es **Kinesis**: una PWA de entrenamiento de fuerza que funciona sin conexión, sin cuenta ni servidor. Guarda rutinas, sesiones y récords en **IndexedDB** del navegador, y las preferencias en `localStorage`; también puede instalarse como app desde el navegador.[1]\n\nAlternativas:\n\n- **Lift Log**: registro de levantamientos con almacenamiento local en IndexedDB y funcionamiento offline.[2]\n- **Local-first Workout Tracker**: PWA sin backend ni cuenta, basada en IndexedDB.[3]\n- **Rourapp Gym**: interfaz en español para rutinas, volumen y récords; almacena los datos exclusivamente en IndexedDB.[4]\n\nTen en cuenta que los datos quedan vinculados a ese navegador y dispositivo: borrar los datos del sitio puede eliminarlos, así que conviene exportar copias de seguridad si la aplicación ofrece esa opción.[1]",
+      "citations": [
+        "https://github.com/brunocpf/local-first-workout-tracker-pwa",
+        "https://github.com/unist1/lift-log",
+        "https://github.com/antonmry/LocalFirstPacer",
+        "https://github.com/LuisDuran-code/kinesis",
+        "https://news.ycombinator.com/item?id=41328944",
+        "https://github.com/otomir23/wellfit",
+        "https://github.com/jaredf96/personal-gym-tracker",
+        "https://gym.rourapp.com/",
+        "https://github.com/MadniAbdulWahab/gymtrack-core",
+        "https://github.com/Asugawara/fitness-memo"
+      ]
+    }
+  ]
+}
